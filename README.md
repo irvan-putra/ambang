@@ -29,9 +29,10 @@ browser, or read it on GitHub Pages.
   the clause it comes from and a link to it. The source is `assets/spec.js`.
   Above the list is a worked example: a plan generated from the same data, with
   the corridor drawn at exactly the required clear width, the turning circle at
-  its real diameter, and the entrance ramp at the length a real plot allows
-  rather than the length the requirement needs. It says which requirements the
-  example meets and which it misses.
+  its real diameter, and an entrance level with its path, so there is no step
+  to climb and no ramp to fit. It says which requirements the example meets and
+  which it misses, and a short note beside it says what a step at the same door
+  would have cost.
 - **`screen/`** - four step-by-step drawings for taking the measurements, then
   the same list as a form: enter what you measured, get pass or fail, and give
   each failure a fix class (cheap, expensive, cannot be fixed). Below that is
@@ -102,7 +103,7 @@ that the list was missing them: opening force on an interior door (ADA 404.2.9,
 5 lbf) and a passing space on a narrow route (ADA 403.5.3, 1525 mm). The
 Indonesian force limit of 5 kg is therefore a **looser** line, and the 1840 mm
 corridor for two wheelchair users is **stricter** than the ADA's passing space.
-The list is 41 scored requirements and 3 to record by hand.
+The list is 42 scored requirements and 3 to record by hand.
 `tools/check.mjs` tests each stricter, looser and same label against the two
 numbers, so a line cannot claim a relation its numbers do not bear out.
 

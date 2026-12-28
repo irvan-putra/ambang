@@ -206,6 +206,15 @@ const journeyHtml = existsSync(join(root, "journey/index.html"))
   }
 }
 
+/* the README quotes the count, so the count has to be the count */
+const readme = readFileSync(join(root, "README.md"), "utf8");
+const quoted = readme.match(/(\d+) scored requirements/);
+if (!quoted) {
+  problems.push("README.md no longer says how many requirements are scored");
+} else if (Number(quoted[1]) !== scored) {
+  problems.push(`README.md says ${quoted[1]} scored requirements, the spec has ${scored}`);
+}
+
 ["index.html", "spec/index.html", "screen/index.html", "journey/index.html"].forEach((page) => {
   if (!existsSync(join(root, page))) problems.push(`missing page: ${page}`);
 });

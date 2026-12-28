@@ -50,7 +50,7 @@
       </p>
       <!-- plan:begin -->
         <figure>
-          <svg viewBox="-260 -360 9760 9260" role="img" aria-label="A worked example drawn from the requirements: a complete single-storey house 9000 by 7200 millimetres in plan, with living room, kitchen, bedroom, bathroom and WC, a 915 millimetre corridor between them, 815 millimetre door openings, a 1525 millimetre turning circle in the bathroom, a 760 by 1220 millimetre clear floor at the basin, a WC room 1525 by 2275 millimetres, and an entrance ramp drawn at the 4500 millimetres the plot allows, which gives about 1 in 8 where the requirement is 1 in 12." font-family="system-ui, sans-serif">
+          <svg viewBox="-260 -360 9760 10620" role="img" aria-label="A worked example drawn from the requirements: a complete single-storey house 9000 by 7200 millimetres in plan, with living room, kitchen, bedroom, bathroom and WC, a 915 millimetre corridor between them, 815 millimetre door openings, a 1525 millimetre turning circle in the bathroom, a 760 by 1220 millimetre clear floor at the basin, a WC room 1525 by 2275 millimetres, and an entrance level with its path, so that the route in carries no step and no ramp." font-family="system-ui, sans-serif">
   <defs>
     <marker id="tick" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="9" markerHeight="9" orient="auto">
       <path d="M4,0 L4,8 M0,4 L8,4" stroke="#35544b" stroke-width="1.4" fill="none" />
@@ -128,20 +128,22 @@
   <g><line x1="3150" y1="2550" x2="4065" y2="2550" stroke="#9c1c1c" stroke-width="18" marker-start="url(#tick)" marker-end="url(#tick)" />
   <text x="3607.5" y="2450" text-anchor="middle" font-size="330" fill="#9c1c1c">915</text></g>
 
-  <!-- the entrance and its ramp, shown broken -->
-  <text x="3607.5" y="7630" text-anchor="middle" font-size="340" fill="#156c60">900 clear</text>
-  <rect x="2450" y="7820" width="2315" height="1500" fill="url(#hatch)" opacity="0.45" />
-  <line x1="2450" y1="7820" x2="4765" y2="9320" stroke="#9c1c1c" stroke-width="24" stroke-dasharray="80 55" />
-  <path d="M 2330 9400 l 150 70 l -150 70 l 150 70" stroke="#9c1c1c" stroke-width="20" fill="none" />
-  <text x="4965" y="8350" font-size="380" fill="#9c1c1c">ramp, shown broken:</text>
-  <text x="4965" y="8760" font-size="380" fill="#9c1c1c">1 in 8, not 1 in 12</text>
+  <!-- the entrance: level with its path, so there is no step and no ramp -->
+  <text x="3607.5" y="7620" text-anchor="middle" font-size="340" fill="#156c60">900 clear</text>
+  <rect x="2857.5" y="7200" width="1500" height="1520" fill="#e8e5dc" stroke="#8a8778" stroke-width="16" />
+  <line x1="150" y1="8720" x2="8850" y2="8720" stroke="#8a8778" stroke-width="26" stroke-dasharray="150 100" />
+  <text x="3607.5" y="9100" text-anchor="middle" font-size="340" fill="#35544b">level path</text>
+  <text x="150" y="8600" font-size="290" fill="#8a8778">plot edge</text>
+  <text x="4677.5" y="7700" font-size="360" fill="#156c60">no step,</text>
+  <text x="4677.5" y="8100" font-size="360" fill="#156c60">no ramp</text>
+  <text x="4677.5" y="8500" font-size="310" fill="#4a4a44">13 mm lip at most, bevelled</text>
 
-  <text x="150" y="9900" font-size="330" fill="#4a4a44">outside 9000 × 7200 mm · walls 150 mm · partitions 100 mm</text>
+  <text x="150" y="9900" font-size="300" fill="#4a4a44">9000 × 7200 mm outside · walls 150 mm · partitions 100 mm</text>
 </svg>
-          <figcaption>The worked example, drawn from the requirements in the list below. A single-storey plan of 9000 by 7200 mm: the corridor is drawn at exactly the clear width the requirement asks, the turning circle at its real diameter, and the entrance ramp at the length the plot allows rather than the length the requirement needs. It is a plan of the requirements, not a design of a building.</figcaption>
+          <figcaption>The worked example, drawn from the requirements in the list below. A single-storey plan of 9000 by 7200 mm: the corridor is drawn at exactly the clear width the requirement asks, the turning circle at its real diameter, and the entrance at the level of its path, with no step to climb and no ramp to fit. It is a plan of the requirements, not a design of a building.</figcaption>
         </figure>
         <figure>
-          <img src="../assets/illustration.jpg" alt="An illustration of the same house in cutaway view: living room, kitchen, corridor, bedroom, bathroom and WC in the plan's own arrangement, with a ramp at the entrance." width="1400" height="1050" />
+          <img src="../assets/illustration.jpg" alt="An illustration of the same house in cutaway view: living room, kitchen, corridor, bedroom, bathroom and WC in the plan's own arrangement, with the same level path to the same door." width="1400" height="1050" />
           <figcaption><b>An illustration, not the drawing.</b> What the same arrangement might look like lived in. It was made from the plan above as its reference, it carries no numbers, and where the picture and the drawing disagree, the drawing is right.</figcaption>
         </figure>
         <!-- plan:end -->
@@ -151,10 +153,11 @@
             <tr><th scope="col">The example</th><th scope="col">What it does</th></tr>
           </thead>
           <tbody>
-            <tr><td class="q">Meets</td><td><ul class="plain"><li>A whole house in plan: living, kitchen, bedroom, bathroom and WC, the corridor between them, and the entrance with its ramp.</li><li>A 915 mm clear corridor, at the requirement's own width.</li><li>Every door opening 815 mm clear, measured with the leaf open.</li><li>A 1525 mm turning circle drawn at full size in the bathroom, with a 760 by 1220 mm clear floor at the basin.</li><li>A WC room 1525 by 2275 mm, the Indonesian rule's own two dimensions, with a 900 mm door.</li><li>A WC on the entrance storey, which is England's M1(1) requirement and the visitability minimum at once.</li></ul></td></tr>
-            <tr><td class="q">Misses</td><td><ul class="plain"><li>The entrance ramp. A 600 mm step needs 7200 mm of run at 1 in 12; the plot's frontage allows 4500 mm, which gives about 1 in 8. This is the requirement a house most often cannot meet, and the drawing shows why.</li><li>Nothing structural, no services, no site: this is a plan of the requirements, not a design of a building.</li></ul></td></tr>
+            <tr><td class="q">Meets</td><td><ul class="plain"><li>A whole house in plan: living, kitchen, bedroom, bathroom and WC, the corridor between them, and an entrance level with its path, so the route in has no step and no ramp.</li><li>A 915 mm clear corridor, at the requirement's own width.</li><li>Every door opening 815 mm clear, measured with the leaf open.</li><li>A 1525 mm turning circle drawn at full size in the bathroom, with a 760 by 1220 mm clear floor at the basin.</li><li>A WC room 1525 by 2275 mm, the Indonesian rule's own two dimensions, with a 900 mm door.</li><li>A WC on the entrance storey, which is England's M1(1) requirement and the visitability minimum at once.</li></ul></td></tr>
+            <tr><td class="q">Misses</td><td><ul class="plain"><li>Nothing structural, no services, no site: this is a plan of the requirements, not a design of a building.</li></ul></td></tr>
           </tbody>
         </table>
+        <p class="muted">A house with a step at this door would need 7200 mm of run at 1 in 12 for a 600 mm step, plus a landing at each end, which is more than this whole house is deep. The example has no step, so it has no ramp to fit: the path and the floor are at the same level. That is the cheapest way to meet the requirement, and the reason to look for a level entrance before anything else.</p>
         <!-- plan-table:end -->
       <!-- spec:begin -->
         <h2 id="approach">Getting to the door</h2>

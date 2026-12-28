@@ -36,10 +36,8 @@ const door = v("door-clear");                 /* 815 clear */
 const turn = v("turning-space");              /* 1525 diameter */
 const clearFloorW = v("clear-floor");         /* 760 short side */
 const rampSlope = v("ramp-slope");            /* 1:N */
-const rise = 600;                             /* the example's entrance step */
-const runNeeded = rise * rampSlope;           /* 7200 */
-const runAvailable = 4500;                    /* what the plot's frontage allows */
-const runSlope = Math.round(runAvailable / rise); /* 1 in N that run actually gives */
+const step = 600;                             /* a step this high, for the note */
+const stepRun = step * rampSlope;             /* 7200, the run a 600 mm step needs */
 
 const x0 = wall;
 const y0 = wall;
@@ -64,6 +62,9 @@ const stripWall = stripY + cw;
 const wcX2 = corrWallR + wcRoomShort;         /* 5690: WC room is 1525 wide */
 const wcWallR = wcX2 + cw;
 
+const doorCx = corrX + corridor / 2;           /* the main door, centred on the corridor */
+const pathW = mainDoor + 600;                  /* the path outside it, a margin each side */
+
 const leaf = 40;
 const swing = (hx, hy, len, a1, a2) => {
   const p = (a) => [hx + len * Math.cos((a * Math.PI) / 180), hy + len * Math.sin((a * Math.PI) / 180)];
@@ -76,7 +77,7 @@ const win = (x, y, w, h) =>
 const room = (x, y, label, size = 380) =>
   `<text x="${x}" y="${y}" font-size="${size}" fill="#202b29" font-weight="600">${esc(label)}</text>`;
 
-const plan = `<svg viewBox="-260 -360 9760 9260" role="img" aria-label="A worked example drawn from the requirements: a complete single-storey house ${outsideW} by ${outsideD} millimetres in plan, with living room, kitchen, bedroom, bathroom and WC, a ${corridor} millimetre corridor between them, ${door} millimetre door openings, a ${turn} millimetre turning circle in the bathroom, a ${clearFloorW} by 1220 millimetre clear floor at the basin, a WC room ${wcRoomShort} by ${wcRoom} millimetres, and an entrance ramp drawn at the ${runAvailable} millimetres the plot allows, which gives about 1 in ${runSlope} where the requirement is 1 in ${rampSlope}." font-family="system-ui, sans-serif">
+const plan = `<svg viewBox="-260 -360 9760 10620" role="img" aria-label="A worked example drawn from the requirements: a complete single-storey house ${outsideW} by ${outsideD} millimetres in plan, with living room, kitchen, bedroom, bathroom and WC, a ${corridor} millimetre corridor between them, ${door} millimetre door openings, a ${turn} millimetre turning circle in the bathroom, a ${clearFloorW} by 1220 millimetre clear floor at the basin, a WC room ${wcRoomShort} by ${wcRoom} millimetres, and an entrance level with its path, so that the route in carries no step and no ramp." font-family="system-ui, sans-serif">
   <defs>
     <marker id="tick" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="9" markerHeight="9" orient="auto">
       <path d="M4,0 L4,8 M0,4 L8,4" stroke="#35544b" stroke-width="1.4" fill="none" />
@@ -154,24 +155,27 @@ const plan = `<svg viewBox="-260 -360 9760 9260" role="img" aria-label="A worked
   <g><line x1="${corrX}" y1="${y0 + 2400}" x2="${corrX2}" y2="${y0 + 2400}" stroke="#9c1c1c" stroke-width="18" marker-start="url(#tick)" marker-end="url(#tick)" />
   <text x="${corrX + corridor / 2}" y="${y0 + 2300}" text-anchor="middle" font-size="330" fill="#9c1c1c">${corridor}</text></g>
 
-  <!-- the entrance and its ramp, shown broken -->
-  <text x="${corrX + corridor / 2}" y="${outsideD + 430}" text-anchor="middle" font-size="340" fill="#156c60">${mainDoor} clear</text>
-  <rect x="${corrX - 700}" y="${outsideD + 620}" width="${corridor + 1400}" height="1500" fill="url(#hatch)" opacity="0.45" />
-  <line x1="${corrX - 700}" y1="${outsideD + 620}" x2="${corrX + corridor + 700}" y2="${outsideD + 2120}" stroke="#9c1c1c" stroke-width="24" stroke-dasharray="80 55" />
-  <path d="M ${corrX - 820} ${outsideD + 2200} l 150 70 l -150 70 l 150 70" stroke="#9c1c1c" stroke-width="20" fill="none" />
-  <text x="${corrX + corridor + 900}" y="${outsideD + 1150}" font-size="380" fill="#9c1c1c">ramp, shown broken:</text>
-  <text x="${corrX + corridor + 900}" y="${outsideD + 1560}" font-size="380" fill="#9c1c1c">1 in ${runSlope}, not 1 in ${rampSlope}</text>
+  <!-- the entrance: level with its path, so there is no step and no ramp -->
+  <text x="${corrX + corridor / 2}" y="${outsideD + 420}" text-anchor="middle" font-size="340" fill="#156c60">${mainDoor} clear</text>
+  <rect x="${doorCx - pathW / 2}" y="${outsideD}" width="${pathW}" height="1520" fill="#e8e5dc" stroke="#8a8778" stroke-width="16" />
+  <line x1="${x0}" y1="${outsideD + 1520}" x2="${outsideW - wall}" y2="${outsideD + 1520}" stroke="#8a8778" stroke-width="26" stroke-dasharray="150 100" />
+  <text x="${doorCx}" y="${outsideD + 1900}" text-anchor="middle" font-size="340" fill="#35544b">level path</text>
+  <text x="${x0}" y="${outsideD + 1400}" font-size="290" fill="#8a8778">plot edge</text>
+  <text x="${doorCx + pathW / 2 + 320}" y="${outsideD + 500}" font-size="360" fill="#156c60">no step,</text>
+  <text x="${doorCx + pathW / 2 + 320}" y="${outsideD + 900}" font-size="360" fill="#156c60">no ramp</text>
+  <text x="${doorCx + pathW / 2 + 320}" y="${outsideD + 1300}" font-size="310" fill="#4a4a44">13 mm lip at most, bevelled</text>
 
-  <text x="${x0}" y="${outsideD + 2700}" font-size="330" fill="#4a4a44">outside ${outsideW} × ${outsideD} mm · walls ${wall} mm · partitions ${cw} mm</text>
+  <text x="${x0}" y="${outsideD + 2700}" font-size="300" fill="#4a4a44">${outsideW} × ${outsideD} mm outside · walls ${wall} mm · partitions ${cw} mm</text>
 </svg>`;
 
 const misses = [
-  `The entrance ramp. A ${rise} mm step needs ${runNeeded} mm of run at 1 in ${rampSlope}; the plot's frontage allows ${runAvailable} mm, which gives about 1 in ${runSlope}. This is the requirement a house most often cannot meet, and the drawing shows why.`,
   `Nothing structural, no services, no site: this is a plan of the requirements, not a design of a building.`,
 ];
 
+const note = `<p class="muted">A house with a step at this door would need ${stepRun} mm of run at 1 in ${rampSlope} for a ${step} mm step, plus a landing at each end, which is more than this whole house is deep. The example has no step, so it has no ramp to fit: the path and the floor are at the same level. That is the cheapest way to meet the requirement, and the reason to look for a level entrance before anything else.</p>`;
+
 const meets = [
-  `A whole house in plan: living, kitchen, bedroom, bathroom and WC, the corridor between them, and the entrance with its ramp.`,
+  `A whole house in plan: living, kitchen, bedroom, bathroom and WC, the corridor between them, and an entrance level with its path, so the route in has no step and no ramp.`,
   `A ${corridor} mm clear corridor, at the requirement's own width.`,
   `Every door opening ${door} mm clear, measured with the leaf open.`,
   `A ${turn} mm turning circle drawn at full size in the bathroom, with a ${clearFloorW} by 1220 mm clear floor at the basin.`,
@@ -187,7 +191,8 @@ const table = `<table>
             <tr><td class="q">Meets</td><td><ul class="plain">${meets.map((m) => `<li>${esc(m)}</li>`).join("")}</ul></td></tr>
             <tr><td class="q">Misses</td><td><ul class="plain">${misses.map((m) => `<li>${esc(m)}</li>`).join("")}</ul></td></tr>
           </tbody>
-        </table>`;
+        </table>
+        ${note}`;
 
 const figStart = "<!-- plan:begin -->";
 const figEnd = "<!-- plan:end -->";
@@ -203,7 +208,7 @@ function replaceBlock(text, start, end, body) {
 
 const page = join(root, "spec/index.html");
 const before = readFileSync(page, "utf8");
-let after = replaceBlock(before, figStart, figEnd, `<figure>\n          ${plan}\n          <figcaption>The worked example, drawn from the requirements in the list below. A single-storey plan of ${outsideW} by ${outsideD} mm: the corridor is drawn at exactly the clear width the requirement asks, the turning circle at its real diameter, and the entrance ramp at the length the plot allows rather than the length the requirement needs. It is a plan of the requirements, not a design of a building.</figcaption>\n        </figure>\n        <figure>\n          <img src="../assets/illustration.jpg" alt="An illustration of the same house in cutaway view: living room, kitchen, corridor, bedroom, bathroom and WC in the plan's own arrangement, with a ramp at the entrance." width="1400" height="1050" />\n          <figcaption><b>An illustration, not the drawing.</b> What the same arrangement might look like lived in. It was made from the plan above as its reference, it carries no numbers, and where the picture and the drawing disagree, the drawing is right.</figcaption>\n        </figure>`);
+let after = replaceBlock(before, figStart, figEnd, `<figure>\n          ${plan}\n          <figcaption>The worked example, drawn from the requirements in the list below. A single-storey plan of ${outsideW} by ${outsideD} mm: the corridor is drawn at exactly the clear width the requirement asks, the turning circle at its real diameter, and the entrance at the level of its path, with no step to climb and no ramp to fit. It is a plan of the requirements, not a design of a building.</figcaption>\n        </figure>\n        <figure>\n          <img src="../assets/illustration.jpg" alt="An illustration of the same house in cutaway view: living room, kitchen, corridor, bedroom, bathroom and WC in the plan's own arrangement, with the same level path to the same door." width="1400" height="1050" />\n          <figcaption><b>An illustration, not the drawing.</b> What the same arrangement might look like lived in. It was made from the plan above as its reference, it carries no numbers, and where the picture and the drawing disagree, the drawing is right.</figcaption>\n        </figure>`);
 after = replaceBlock(after, tabStart, tabEnd, table);
 
 if (process.argv.includes("--check")) {
