@@ -23,12 +23,67 @@
       <noscript>
         <div class="box">
           <p>
-            This page needs JavaScript to take measurements: it has no server to
-            send them to. <a href="../spec/">The spec</a> is static and readable
-            without it, and it is the same list.
+            The worked example above is static and reads without JavaScript,
+            and so does <a href="../spec/">the spec</a>. Only the form, the
+            result and the bars drawn from your own numbers need it: there is no
+            server to send anything to.
           </p>
         </div>
       </noscript>
+      <h2 id="example">A worked example, filled in end to end</h2>
+      <p class="muted">
+        One house, priced all the way through, so you can see the shape of the
+        trade before you type anything. These are not your numbers and they are
+        not a recommendation: the form below is yours, and nothing you enter
+        changes what this example says. The arithmetic is written out so you can
+        check it with a calculator.
+      </p>
+      <div class="box">
+        <p><b>The scenario.</b> A single-storey house at Rp 1,000,000,000. Fees
+        at 5 per cent of the price, which is an assumption about taxes, notary
+        and agent costs, not a sourced figure. Rp 55,000,000 of modification, the
+        cheap class of fix: a threshold, a grab bar, a light. Rent it replaces
+        Rp 5,000,000 a month. Upkeep 1 per cent of the price a year. The
+        withdrawal rate is 3.9 per cent, which is Morningstar's 2026 figure for a
+        retirement portfolio, not this project's.</p>
+
+        <ul class="plain">
+          <li>Cash to get in: <b>Rp 1.105.000.000</b> &nbsp;(1,000,000,000 price + 50,000,000 fees + 55,000,000 modification)</li>
+          <li>Upkeep a year: <b>Rp 10.000.000</b> &nbsp;(1 per cent of 1,000,000,000)</li>
+          <li>Rent avoided a year: <b>Rp 60.000.000</b> &nbsp;(5,000,000 × 12)</li>
+          <li>Net a year against renting: <b>Rp 50.000.000</b> &nbsp;(60,000,000 − 10,000,000)</li>
+          <li>Portfolio the rent would need: <b>Rp 1.538.461.538</b> &nbsp;(60,000,000 ÷ 0.039)</li>
+          <li>Portfolio the net is worth: <b>Rp 1.282.051.282</b> &nbsp;(50,000,000 ÷ 0.039)</li>
+          <li>Years to break even on the cash: <b>22,1</b> &nbsp;(1,105,000,000 ÷ 50,000,000, if nothing else changed)</li>
+        </ul>
+
+        <p class="muted" style="margin-top: 18px">
+          The three bars, drawn to scale from the numbers above and from nothing
+          else:
+        </p>
+        <div role="img" aria-label="Three bars to scale: cash to get in 1.105 billion rupiah, the portfolio the rent would need 1.538 billion, and the portfolio the net is worth 1.282 billion.">
+          <p style="margin: 6px 0 2px">Cash to get in</p>
+          <div style="background: #202b29; height: 18px; width: 71.8%; min-width: 4px; border-radius: 3px"></div>
+          <p class="muted" style="margin: 2px 0 14px">Rp 1.105.000.000</p>
+
+          <p style="margin: 6px 0 2px">Portfolio the rent would need</p>
+          <div style="background: #156c60; height: 18px; width: 100%; border-radius: 3px"></div>
+          <p class="muted" style="margin: 2px 0 14px">Rp 1.538.461.538</p>
+
+          <p style="margin: 6px 0 2px">Portfolio the net is worth</p>
+          <div style="background: #6fd1ad; height: 18px; width: 83.3%; border-radius: 3px"></div>
+          <p class="muted" style="margin: 2px 0 0">Rp 1.282.051.282</p>
+        </div>
+
+        <p style="margin-top: 18px">
+          What it says: buying with cash ties up about 72 per cent of what the
+          rent alone would need in a portfolio, and the house pays that back in a
+          little over 22 years if the rent, the upkeep and the rate all hold
+          still. They will not all hold still. That is the argument to have with
+          yourself, not a verdict.
+        </p>
+      </div>
+
       <h2>What you measured</h2>
       <p class="muted">
         From <a href="../screen/">the screening</a>. Only the failures appear

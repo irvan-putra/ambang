@@ -171,6 +171,41 @@ spec.groups
     }),
   );
 
+/* the worked example on the plan page is written by hand, so its arithmetic is
+ * checked here: the numbers it prints have to be the numbers its own scenario
+ * produces, and they have to be in the HTML rather than built by the script */
+const journeyHtml = existsSync(join(root, "journey/index.html"))
+  ? readFileSync(join(root, "journey/index.html"), "utf8")
+  : "";
+{
+  const price = 1_000_000_000;
+  const fees = 0.05;
+  const mods = 55_000_000;
+  const rentYear = 5_000_000 * 12;
+  const upkeep = price * 0.01;
+  const rate = 0.039;
+  const cashIn = price + price * fees + mods;
+  const net = rentYear - upkeep;
+  const idr = (n) => "Rp " + new Intl.NumberFormat("id-ID").format(Math.round(n));
+  const years = (Math.round((cashIn / net) * 10) / 10).toString().replace(".", ",");
+  [
+    [idr(cashIn), "cash to get in"],
+    [idr(upkeep), "upkeep a year"],
+    [idr(rentYear), "rent avoided a year"],
+    [idr(net), "net a year"],
+    [idr(rentYear / rate), "portfolio the rent would need"],
+    [idr(net / rate), "portfolio the net is worth"],
+    [years, "years to break even"],
+  ].forEach(([value, what]) => {
+    if (!journeyHtml.includes(value)) {
+      problems.push(`journey/index.html does not carry the worked example's ${what} (${value})`);
+    }
+  });
+  if (/<div id="result"[^>]*><\/div>/.test(journeyHtml) && !journeyHtml.includes("A worked example")) {
+    problems.push("journey/index.html has a result box but no static worked example above it");
+  }
+}
+
 ["index.html", "spec/index.html", "screen/index.html", "journey/index.html"].forEach((page) => {
   if (!existsSync(join(root, page))) problems.push(`missing page: ${page}`);
 });
