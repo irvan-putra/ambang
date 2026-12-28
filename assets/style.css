@@ -233,11 +233,12 @@ footer {
   vertical-align: middle;
 }
 .relation {
-  font-size: 14px;
-  color: var(--mu);
+  font-size: 1em;
+  line-height: 1.6;
+  color: var(--fg);
   border-left: 3px solid var(--ln);
-  padding-left: 10px;
-  margin: 8px 0;
+  padding-left: 12px;
+  margin: 10px 0;
 }
 .relation.rel-conflict {
   border-left-color: var(--bad);
@@ -245,4 +246,9 @@ footer {
 }
 .relation.rel-weaker {
   border-left-color: var(--warn);
+}
+.relation.rel-same,
+.relation.rel-adds,
+.relation.rel-tighter {
+  color: var(--fg);
 }
