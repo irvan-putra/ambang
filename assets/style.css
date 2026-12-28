@@ -269,6 +269,26 @@ figure svg {
   height: auto;
   display: block;
 }
+/* the illustration is a picture of the plan, not a second plan: keep it
+ * smaller than the drawing on every screen */
+figure.illustration img {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: 10px;
+}
+figure.rail-detail {
+  max-width: 620px;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (max-width: 620px) {
+  figure.illustration img {
+    max-width: 74%;
+  }
+}
 .step svg {
   width: 100%;
   max-width: 100%;
