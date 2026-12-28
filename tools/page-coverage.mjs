@@ -47,15 +47,17 @@ export async function measure({ pages, root }) {
   const tally = {};
   for (const page of pages) {
     const url = pathToFileURL(join(root, page)).href;
-    const { scripts } = await collect({ url, origin: url, settleMs: 1200 });
+    const { scripts } = await collect({ url, origin: url, settleMs: 1800 });
     for (const script of scripts) {
       const file = owned(root, script.url);
       if (!file) continue;
-      const entry = tally[file] || (tally[file] = { covered: 0, total: 0 });
+      const entry = tally[file] || (tally[file] = { ranges: new Map() });
       for (const fn of script.functions || []) {
         for (const range of fn.ranges || []) {
-          entry.total += 1;
-          if (range.count > 0) entry.covered += 1;
+          // Keyed by the range, not counted again: two pages load the same script.
+          const key = `${range.startOffset}-${range.endOffset}`;
+          const before = entry.ranges.has(key) ? entry.ranges.get(key) : -1;
+          if (range.count > before) entry.ranges.set(key, range.count);
         }
       }
     }

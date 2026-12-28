@@ -32,6 +32,9 @@ const OUT = join(ROOT, "coverage");
 /** The commands whose own execution is measured, in the order the checks run them. */
 const COMMANDS = [
   ["tools/check.mjs"],
+  // The check's failure paths: each case runs the real script against a tree with
+  // one thing broken, which is the only way those messages are ever reached.
+  ["tools/check-tests.mjs"],
   ["tools/test.mjs"],
   ["tools/build-index.mjs", "--check"],
   ["tools/build-spec.mjs", "--check"],
@@ -57,13 +60,22 @@ function owned(url) {
   return rel.split("\\").join("/");
 }
 
-/** Add one script's ranges to the tally: a range is covered when its count is not zero. */
+/**
+ * Add one script's ranges to the tally, keyed by the range itself: the same
+ * script runs in several processes here (every fixture case runs the check
+ * again), and adding the counts would report a file with twenty times its own
+ * ranges. A range counts as covered when any run covered it.
+ */
 function add(tally, file, script) {
-  const entry = tally.get(file) || { covered: 0, total: 0 };
+  const entry = tally.get(file) || { ranges: new Map() };
   for (const fn of script.functions || []) {
     for (const range of fn.ranges || []) {
-      entry.total += 1;
-      if (range.count > 0) entry.covered += 1;
+      const key = `${range.startOffset}-${range.endOffset}`;
+      // -1, not 0: a range that never ran has to be recorded as uncovered, not
+      // left out. Reading "absent" as "uncovered" would hide every gap and
+      // report a file at 100% because nothing was written down about it.
+      const before = entry.ranges.has(key) ? entry.ranges.get(key) : -1;
+      if (range.count > before) entry.ranges.set(key, range.count);
     }
   }
   tally.set(file, entry);
@@ -136,16 +148,23 @@ async function main() {
     if (pages) {
       pagesMeasured = true;
       for (const [file, entry] of Object.entries(pages)) {
-        const into = tally.get(file) || { covered: 0, total: 0 };
-        into.covered += entry.covered;
-        into.total += entry.total;
+        const into = tally.get(file) || { ranges: new Map() };
+        for (const [key, count] of entry.ranges) {
+          const before = into.ranges.get(key) || 0;
+          if (count > before) into.ranges.set(key, count);
+        }
         tally.set(file, into);
       }
     }
   }
 
   const files = [...tally.keys()].sort();
-  const rows = files.map((file) => ({ file, ...tally.get(file), pct: pct(tally.get(file)) }));
+  const counted = files.map((file) => {
+    const ranges = [...tally.get(file).ranges.values()];
+    const covered = ranges.filter((count) => count > 0).length;
+    return { file, covered, total: ranges.length };
+  });
+  const rows = counted.map((row) => ({ ...row, pct: pct(row) }));
   const covered = rows.reduce((n, r) => n + r.covered, 0);
   const total = rows.reduce((n, r) => n + r.total, 0);
   const summary = {

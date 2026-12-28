@@ -13,7 +13,15 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import vm from "node:vm";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+/* The tree to check. It is this file's own repository unless --root names
+ * another one, which is what tools/check-tests.mjs uses: it breaks one thing in
+ * a copy and runs this same script against it, so the messages those cases
+ * assert are the ones this script really prints. */
+const rootAt = process.argv.indexOf("--root");
+const root =
+  rootAt > 0 && process.argv[rootAt + 1]
+    ? process.argv[rootAt + 1]
+    : join(dirname(fileURLToPath(import.meta.url)), "..");
 const sandbox = { window: {} };
 vm.runInNewContext(readFileSync(join(root, "assets/spec.js"), "utf8"), sandbox);
 const spec = sandbox.window.AMBANG.spec;
