@@ -15,38 +15,37 @@
       </nav>
       <h1>The plan</h1>
       <p class="lead">
-        The purchase, the modification and the years of living there, costed
-        together. Every number below is one you enter; the arithmetic is shown so
-        you can check it. Two of the defaults are assumptions, marked as such,
-        and you should replace them with your own.
+        The purchase, the modification and the years after, costed together.
+        Every number is one you enter, and the arithmetic is shown so you can
+        check it.
       </p>
 
-      <noscript>
-        <div class="box">
-          <p>
-            The worked example above is static and reads without JavaScript,
-            and so does <a href="../spec/">the spec</a>. Only the form, the
-            result and the bars drawn from your own numbers need it: there is no
-            server to send anything to.
-          </p>
-        </div>
-      </noscript>
       <h2 id="example">A worked example, filled in end to end</h2>
       <p class="muted">
         One house, priced all the way through, so you can see the shape of the
-        trade before you type anything. These are not your numbers and they are
-        not a recommendation: the form below is yours, and nothing you enter
-        changes what this example says. The arithmetic is written out so you can
-        check it with a calculator.
+        trade before you type anything. These are not your numbers and not a
+        recommendation.
       </p>
       <div class="box">
-        <p><b>The scenario.</b> A single-storey house at Rp 1,000,000,000. Fees
-        at 5 per cent of the price, which is an assumption about taxes, notary
-        and agent costs, not a sourced figure. Rp 55,000,000 of modification, the
-        cheap class of fix: a threshold, a grab bar, a light. Rent it replaces
-        Rp 5,000,000 a month. Upkeep 1 per cent of the price a year. The
-        withdrawal rate is 3.9 per cent, which is Morningstar's 2026 figure for a
-        retirement portfolio, not this project's.</p>
+        <p><b>The scenario.</b> A single-storey house at Rp 1,000,000,000, fees
+        at 5 per cent, Rp 55,000,000 of light work, Rp 5,000,000 a month of rent
+        replaced, 1 per cent a year of upkeep, and a 3.9 per cent withdrawal
+        rate.</p>
+
+        <p class="muted">
+          Where each figure comes from, and the day it was read:
+          <a href="https://www.rumah123.com/properti/jakarta-selatan-jagakarsa/miliki-rumah-di-jagakarsa-ready-stock-1-m-an-kprs-shm-dekat-tol-hos18950349/">Rp 1,04 miliar asked for a house in Jagakarsa</a>,
+          read 2026-12-28, rounded to 1 miliar;
+          <a href="https://pajak.go.id/index.php/id/peraturan/bea-perolehan-hak-atas-tanah-dan-bangunan">BPHTB at 5 per cent by law</a>,
+          read 2026-12-28, with notary and agent fees on top and not in it;
+          <a href="https://www.medcom.id/properti/news-properti/JKR2jo3K-mau-renovasi-rumah-2-lantai-ini-kisaran-biaya-2026">light renovation at Rp 2,5 to 4 juta a square metre</a>,
+          published 8 January 2026, read 2026-12-28, for 22 square metres at the bottom of the range;
+          <a href="https://www.pinhome.id/disewa/rumah-sekunder/unit/disewakan-rumah-di-jalan-agung-utara-3">Rp 5 juta a month for a two-bedroom in Sunter Agung</a>,
+          read 2026-12-28;
+          upkeep is a placeholder, not sourced;
+          <a href="https://www.morningstar.com/retirement/whats-safe-retirement-withdrawal-rate-2026">3.9 per cent for a 30-year horizon at 30 to 50 per cent equity</a>,
+          read 2026-12-28.
+        </p>
 
         <ul class="plain">
           <li>Cash to get in: <b>Rp 1.105.000.000</b> &nbsp;(1,000,000,000 price + 50,000,000 fees + 55,000,000 modification)</li>
@@ -77,19 +76,17 @@
         </div>
 
         <p style="margin-top: 18px">
-          What it says: buying with cash ties up about 72 per cent of what the
-          rent alone would need in a portfolio, and the house pays that back in a
-          little over 22 years if the rent, the upkeep and the rate all hold
-          still. They will not all hold still. That is the argument to have with
-          yourself, not a verdict.
+          Buying with cash ties up about 72 per cent of what the rent alone would
+          need in a portfolio, and the house pays that back in a little over 22
+          years if the rent, the upkeep and the rate hold still. They will not.
         </p>
       </div>
 
       <h2>What you measured</h2>
       <p class="muted">
-        From <a href="../screen/">the screening</a>. Only the failures appear
-        here, with the fix class you gave them. Enter what each would cost, as a
-        quote you have or an estimate you trust. No cost is filled in for you.
+        Only the failures from <a href="../screen/">the screening</a> appear here,
+        with the fix class you gave them. Enter what each would cost; no cost is
+        filled in for you.
       </p>
       <div id="mods"></div>
 
@@ -105,8 +102,8 @@
         <div>
           <label for="fees">Fees on the purchase, percent</label>
           <p class="muted">
-            Assumption, not a sourced figure: the taxes, notary and agent costs
-            where you buy. Set it to your own number.
+            <a href="https://pajak.go.id/index.php/id/peraturan/bea-perolehan-hak-atas-tanah-dan-bangunan">BPHTB is 5 per cent by law</a>
+            (read 2026-12-28); notary and agent fees are extra and not in it.
           </p>
         </div>
         <div><input type="number" id="fees" min="0" step="0.1" value="5" /></div>
@@ -125,9 +122,8 @@
         <div>
           <label for="maint">Upkeep, percent of price per year</label>
           <p class="muted">
-            Assumption, not a sourced figure: maintenance, taxes and insurance on
-            a house you own. A common rule of thumb is one percent a year; treat
-            it as a placeholder until you have real bills.
+            A placeholder, not a sourced figure: one per cent a year for
+            maintenance, taxes and insurance. Replace it with your real bills.
           </p>
         </div>
         <div><input type="number" id="maint" min="0" step="0.1" value="1" /></div>
@@ -136,9 +132,9 @@
         <div>
           <label for="rate">Withdrawal rate, percent a year</label>
           <p class="muted">
-            3.9 percent is Morningstar's estimate of the highest safe starting
-            rate for a 30-year horizon at 90 percent success, in its December
-            2025 research. Longer horizons need less.
+            <a href="https://www.morningstar.com/retirement/whats-safe-retirement-withdrawal-rate-2026">3.9 per cent</a>
+            is Morningstar's highest safe starting rate for a 30-year horizon at
+            90 per cent success, read 2026-12-28.
           </p>
         </div>
         <div><input type="number" id="rate" min="0" step="0.1" value="3.9" /></div>
@@ -149,15 +145,12 @@
       <figure id="chart" hidden>
         <div id="chart-svg"></div>
         <figcaption>
-          The same three numbers as bars, so the shape of the trade is visible:
-          what it costs to get in, what the rent would need in portfolio, and
-          what the rent you avoid is worth once the upkeep is taken off.
+          The same three numbers as bars.
         </figcaption>
       </figure>
       <p class="muted">
-        What this does not do: it does not compound the house's value, inflate the
-        rent you avoid, or model a mortgage. It compares two numbers at today's
-        prices, which is what makes it checkable by hand.
+        It does not compound the house's value, inflate the rent you avoid, or
+        model a mortgage: two numbers at today's prices, checkable by hand.
       </p>
       <p class="muted">
         <a href="https://www.morningstar.com/retirement/whats-safe-retirement-withdrawal-rate-2026"

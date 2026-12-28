@@ -18,6 +18,9 @@ const sandbox = { window: {} };
 vm.runInNewContext(readFileSync(join(root, "assets/spec.js"), "utf8"), sandbox);
 const spec = sandbox.window.AMBANG.spec;
 
+const htmlEsc = (v) =>
+  String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
 const problems = [];
 const seen = new Set();
 const kinds = new Set(["min", "max", "ratio", "bool", "note"]);
@@ -100,6 +103,19 @@ tools.forEach((t) => {
   } else if (price.amount !== null && price.amount !== undefined) {
     problems.push(`tool ${t.id}: a price is either a number with a source and a date, or null`);
   }
+  if (t.market) {
+    const m = t.market;
+    if (!(m.amount > 0)) problems.push(`tool ${t.id}: a marketplace price needs an amount`);
+    if (!m.source || !/^https:\/\//.test(m.source)) {
+      problems.push(`tool ${t.id}: a marketplace price needs the listing it came from, as an https link`);
+    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(m.read_on || "")) {
+      problems.push(`tool ${t.id}: a marketplace price needs the day it was read, as YYYY-MM-DD`);
+    }
+    if (!m.marketplace) problems.push(`tool ${t.id}: a marketplace price needs the marketplace's name`);
+    if (!m.seller) problems.push(`tool ${t.id}: a marketplace price needs the seller's name`);
+    if (!m.model) problems.push(`tool ${t.id}: a marketplace price needs the listing's own title`);
+  }
   if (t.repair) {
     if (!(t.repair.amount > 0) || !t.repair.source || !/^https:\/\//.test(t.repair.source) || !/^\d{4}-\d{2}-\d{2}$/.test(t.repair.read_on || "")) {
       problems.push(`tool ${t.id}: a repair price needs an amount, an https source and the day it was read`);
@@ -127,7 +143,7 @@ tools.forEach((t) => {
   if (!screenHtml.includes(t.price.source)) {
     problems.push(`screen/index.html does not carry the listing link for ${t.id}`);
   }
-  if (!screenHtml.includes(t.model)) {
+  if (!screenHtml.includes(t.model) && !screenHtml.includes(htmlEsc(t.model))) {
     problems.push(`screen/index.html does not carry the model for ${t.id}`);
   }
   if (!screenHtml.includes(t.price.read_on)) {

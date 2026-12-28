@@ -430,7 +430,7 @@ window.AMBANG.spec.groups.push({
   id: "indonesia",
   title: "What Indonesia adds",
   intro:
-    "Each line below is a requirement from the annexes of Permen PUPR 14/2017, set beside the international requirement it touches. A permissive Indonesian number is not a clash: where Indonesia allows more, the international number is the one to build to and both are met. Every line says which of three things it is, or that the annex asks for something the international set does not check at all.",
+    "Each line below is a requirement from the annexes of Permen PUPR 14/2017, set beside the international line it touches. Where Indonesia allows more, the international number is the one to build to, and both are then met.",
   items: [
     {
       id: "id-door-main",

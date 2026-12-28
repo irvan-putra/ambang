@@ -15,16 +15,13 @@
       </nav>
       <h1>Screen a house</h1>
       <p class="lead">
-        Enter what you measured. Leave a field empty and it stays unknown rather
-        than passing: a house with no measurements is not a house that complies.
-        Anything that fails gets a fix class, and the fix classes become the
+        Enter what you measured; an empty field stays unknown rather than
+        passing. Every failure gets a fix class, and the fix classes become the
         modification list in the plan.
       </p>
       <h2>How to measure, in seven steps</h2>
       <p class="lead">
-        One drawing per step, in the order you would do them at a viewing. The
-        numbers are the requirements' own; the drawings are diagrams, not
-        photographs of a house.
+        One drawing per step, in the order you would do them at a viewing.
       </p>
       <div class="steps">
         <figure class="step">
@@ -122,12 +119,12 @@
         shopping list.
       </p>
       <p class="muted">
-        Prices were read on 28 December 2026 from ACE Hardware Indonesia's own
-        online catalogue, which is the retailer rather than a marketplace seller,
-        and each one carries the listing, the model and the date it was read. A
-        price without all three does not go on this page: the check refuses it.
-        No repair or replacement price has been sourced yet, and the page says so
-        rather than guessing one.
+        Each line carries the retailer's price and a marketplace price, with the
+        seller, the listing and the day it was read.
+      </p>
+      <p class="muted">
+        None of these six is repaired at retail; a broken one is replaced by
+        buying another, so the replacement price is the price shown.
       </p>
       <!-- tools:begin -->
         <div class="row" data-tool="tape">
@@ -139,7 +136,7 @@
             <label for="tool-tape">I have this</label>
             <input type="checkbox" id="tool-tape" />
             <p class="muted">Rp 51.900 · <a href="https://acehardware.co.id/products/tekiro-meteran-transparan-5m">ACE Hardware Indonesia</a> (official store) · Tekiro Meteran Transparan 5M · read 2026-12-28</p>
-            <p class="muted">no repair or replacement price sourced</p>
+            <p class="muted">Rp 54.000 · <a href="https://www.tokopedia.com/tariganzele/tekiro-meteran-5-meter-transparan-meteran-tukang-alat-ukur-manual-1730867141258676084">Tokopedia</a>, seller tariganzele · Tekiro Meteran 5 Meter Transparan · read 2026-12-28</p>
           </div>
         </div>
         <div class="row" data-tool="level">
@@ -151,7 +148,7 @@
             <label for="tool-level">I have this</label>
             <input type="checkbox" id="tool-level" />
             <p class="muted">Rp 139.900 · <a href="https://acehardware.co.id/products/ace-i-beam-level-aluminum-600mm">ACE Hardware Indonesia</a> (official store) · ACE I Beam Level Aluminum 600MM · read 2026-12-28</p>
-            <p class="muted">no repair or replacement price sourced</p>
+            <p class="muted">Rp 98.325 · <a href="https://www.tokopedia.com/mamiitoko/orange-waterpas-alumunium-magnet-60cm-waterpass-24-inch-60-cm-24-besi-1731817303161079544">Tokopedia</a>, seller mamiitoko · Orange Waterpas Alumunium Magnet 60cm · read 2026-12-28</p>
           </div>
         </div>
         <div class="row" data-tool="ladder">
@@ -163,7 +160,7 @@
             <label for="tool-ladder">I have this</label>
             <input type="checkbox" id="tool-ladder" />
             <p class="muted">Rp 859.900 · <a href="https://acehardware.co.id/products/alexander-tangga-alum-asl-h-4step110cm">ACE Hardware Indonesia</a> (official store) · Alexander Tangga Alum ASL-H 4Step (110 cm) · read 2026-12-28</p>
-            <p class="muted">no repair or replacement price sourced</p>
+            <p class="muted">Rp 1.189.100 · <a href="https://www.tokopedia.com/dkyproject/tangga-lipat-aluminium-4-wide-step-150-kg-heavy-duty">Tokopedia</a>, seller dkyproject · Tangga Lipat Aluminium 4 Wide Step 150 Kg · read 2026-12-28</p>
           </div>
         </div>
         <div class="row" data-tool="grab-bar">
@@ -175,7 +172,7 @@
             <label for="tool-grab-bar">I have this</label>
             <input type="checkbox" id="tool-grab-bar" />
             <p class="muted">Rp 429.900 · <a href="https://acehardware.co.id/products/ace-white-coated-grab-bar-36in">ACE Hardware Indonesia</a> (official store) · ACE White Coated Grab Bar 36IN · read 2026-12-28</p>
-            <p class="muted">no repair or replacement price sourced</p>
+            <p class="muted">Rp 230.000 · <a href="https://www.tokopedia.com/sinarsuryasanitari/grab-bar-stainless-100-cm-pegangan-kamar-mandi-stainless-100-cm">Tokopedia</a>, seller sinarsuryasanitari · Grab Bar Stainless 100 Cm · read 2026-12-28</p>
           </div>
         </div>
         <div class="row" data-tool="masonry-bits">
@@ -187,7 +184,7 @@
             <label for="tool-masonry-bits">I have this</label>
             <input type="checkbox" id="tool-masonry-bits" />
             <p class="muted">Rp 79.900 · <a href="https://acehardware.co.id/products/ace-masonry-concrete-drill-bits-set-5s-1">ACE Hardware Indonesia</a> (official store) · ACE Masonry Concrete Drill Bits Set 5S · read 2026-12-28</p>
-            <p class="muted">no repair or replacement price sourced</p>
+            <p class="muted">Rp 79.600 · <a href="https://www.tokopedia.com/autoperkakas/mata-bor-masonry-mansory-drill-set-5pcs">Tokopedia</a>, seller autoperkakas · Mata Bor Beton Masonry Drill Set 5pcs · read 2026-12-28</p>
           </div>
         </div>
         <div class="row" data-tool="square">
@@ -198,25 +195,19 @@
           <div>
             <label for="tool-square">I have this</label>
             <input type="checkbox" id="tool-square" />
-            <p class="muted">price not sourced yet</p>
-            <p class="muted">no repair or replacement price sourced</p>
+            <p class="muted">Rp 24.000 · <a href="https://www.tokopedia.com/techies-id/try-square-30cm-penggaris-siku-45-90-derajat">Techies ID</a> (marketplace) · Try Square 30cm (Penggaris Siku) 45 &amp; 90 Derajat · read 2026-12-28</p>
           </div>
         </div>
       <!-- tools:end -->
       <div class="box">
         <p class="muted" id="summary" aria-live="polite">Nothing measured yet.</p>
-        <p class="muted">
-          Saved in this browser only. Nothing is sent anywhere. The site has no
-          backend.
-        </p>
+        <p class="muted">Saved in this browser only; nothing is sent anywhere.</p>
       </div>
       <noscript>
         <div class="box">
           <p>
-            Everything on this page reads without JavaScript: the tools, their
-            prices, every requirement and the clause it comes from. Only the
-            tally and the saved answers need it, and nothing is sent anywhere.
-            <a href="../spec/">The spec</a> is the same list on its own page.
+            The tools, the prices, every requirement and its clause read without
+            JavaScript; only the tally and the saved answers need it.
           </p>
         </div>
       </noscript>
@@ -767,7 +758,7 @@
           <p class="muted" data-verdict>not measured</p>
         </div>
         <h2 id="group-indonesia">What Indonesia adds</h2>
-        <p class="muted">Each line below is a requirement from the annexes of Permen PUPR 14/2017, set beside the international requirement it touches. A permissive Indonesian number is not a clash: where Indonesia allows more, the international number is the one to build to and both are met. Every line says which of three things it is, or that the annex asks for something the international set does not check at all.</p>
+        <p class="muted">Each line below is a requirement from the annexes of Permen PUPR 14/2017, set beside the international line it touches. Where Indonesia allows more, the international number is the one to build to, and both are then met.</p>
         <div class="item" data-item="id-door-main">
           <div class="row">
             <div>

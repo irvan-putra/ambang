@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: #f4f1eb;
   --fg: #202b29;
   --mu: #5c6b66;
@@ -8,18 +8,6 @@
   --ac: #156c60;
   --bad: #9c1c1c;
   --warn: #8a5a00;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #161a19;
-    --fg: #eceae3;
-    --mu: #a7b3ae;
-    --card: #1f2523;
-    --ln: #33403b;
-    --ac: #6fd1ad;
-    --bad: #f08a8a;
-    --warn: #e0b56a;
-  }
 }
 * {
   box-sizing: border-box;
@@ -520,11 +508,13 @@ figure.twin figcaption {
 /* phones: a table row becomes a block, the name first and then labelled pairs */
 @media (max-width: 620px) {
   .plan-checks table,
-  .twin-table table {
+  .twin-table table,
+  .basis-table {
     font-size: 15px;
   }
   .plan-checks thead,
-  .twin-table thead {
+  .twin-table thead,
+  .basis-table thead {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -533,11 +523,13 @@ figure.twin figcaption {
     white-space: nowrap;
   }
   .plan-checks tbody,
-  .twin-table tbody {
+  .twin-table tbody,
+  .basis-table tbody {
     display: block;
   }
   .plan-checks tr,
-  .twin-table tr {
+  .twin-table tr,
+  .basis-table tr {
     display: block;
     margin: 0 0 10px;
     padding: 12px 12px 14px;
@@ -553,7 +545,8 @@ figure.twin figcaption {
     background: transparent;
   }
   .plan-checks td,
-  .twin-table td {
+  .twin-table td,
+  .basis-table td {
     display: block;
     border: 0;
     padding: 4px 0;
@@ -561,11 +554,13 @@ figure.twin figcaption {
     white-space: normal;
   }
   .plan-checks td:last-child,
-  .twin-table td:last-child {
+  .twin-table td:last-child,
+  .basis-table td:last-child {
     text-align: left;
   }
   .plan-checks td::before,
-  .twin-table td::before {
+  .twin-table td::before,
+  .basis-table td::before {
     content: attr(data-label);
     display: block;
     font-size: 11px;
@@ -575,11 +570,13 @@ figure.twin figcaption {
     color: var(--mu);
   }
   .plan-checks td:first-child::before,
-  .twin-table td:first-child::before {
+  .twin-table td:first-child::before,
+  .basis-table td:first-child::before {
     content: none;
   }
   .plan-checks td:first-child,
-  .twin-table td:first-child {
+  .twin-table td:first-child,
+  .basis-table td:first-child {
     font-weight: 600;
     padding-bottom: 8px;
   }

@@ -57,13 +57,17 @@ tools.forEach((tool) => {
   } else {
     t.push('            <p class="muted">price not sourced yet</p>');
   }
-  t.push(
-    `            <p class="muted">${
-      tool.repair && tool.repair.amount
-        ? "Repair or replacement: " + esc(idr(tool.repair.amount)) + ", read " + esc(tool.repair.read_on)
-        : "no repair or replacement price sourced"
-    }</p>`,
-  );
+  if (tool.market && tool.market.amount) {
+    const m = tool.market;
+    t.push(
+      `            <p class="muted">${esc(idr(m.amount))} · <a href="${esc(m.source)}">${esc(m.marketplace)}</a>, seller ${esc(m.seller)} · ${esc(m.model)} · read ${esc(m.read_on)}</p>`,
+    );
+  }
+  if (tool.repair && tool.repair.amount) {
+    t.push(
+      `            <p class="muted">Repair or replacement: ${esc(idr(tool.repair.amount))} · <a href="${esc(tool.repair.source)}">${esc(tool.repair.seller || "listing")}</a> · read ${esc(tool.repair.read_on)}</p>`,
+    );
+  }
   t.push("          </div>");
   t.push("        </div>");
 });

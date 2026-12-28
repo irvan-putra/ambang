@@ -366,15 +366,15 @@
       '<p class="check-summary fail">' + fails.length + " of these " + rows.length +
       " lines fail at the numbers the house is drawn at. Each row below says which.</p>";
     var ramp =
-      '<p class="muted">The step is what decides the rest. At 1 in ' + rv("ramp-slope") + " a rise of " + p.entry +
-      " mm needs " + nf(g.ramp12) + " mm of run, and with the " + nf(g.landing) + " mm landing the list asks for at each end, " +
-      nf(g.route12) + " mm of route along the front; at 1 in " + rv("id-ramp-inside") + " it is " + nf(g.route10) +
-      " mm. The plot is " + nf(f("plotWidth")) + " mm wide and the carport takes the middle of that frontage, so the ramp is a change to the plan, not an addition to it.</p>";
+      '<p class="muted">At 1 in ' + rv("ramp-slope") + " a " + p.entry + " mm rise needs " + nf(g.ramp12) +
+      " mm of run, and " + nf(g.route12) + " mm of route along the front once both " + nf(g.landing) +
+      " mm landings are counted; at 1 in " + rv("id-ramp-inside") + " it is " + nf(g.route10) +
+      " mm. The plot is " + nf(f("plotWidth")) + " mm wide and the carport takes the middle of that frontage, so the ramp changes the plan rather than adding to it.</p>";
     return (
       '<div class="twin-table">' + summary +
       '<table><thead><tr><th scope="col">The line</th><th scope="col">The house</th><th scope="col">The rule</th><th scope="col">State</th></tr></thead>' +
       "<tbody>" + body + "</tbody></table>" + ramp +
-      '<p class="muted">The house answers these ' + rows.length + " lines from its own data. It answers no line about turning circles, clear floor space or reaching, because its drawings do not state them; this page says what the house states and nothing more. Its own README lists six of the fourteen as what an accessible route would need, which is its summary, not this count.</p></div>"
+      '<p class="muted">The house answers these ' + rows.length + " lines from its own data, and none about turning circles, clear floor space or reaching, because its drawings do not state them. Its README lists six of the fourteen as what an accessible route would need, which is its summary, not this count.</p>"
     );
   }
 
