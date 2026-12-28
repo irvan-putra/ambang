@@ -581,3 +581,54 @@ figure.twin figcaption {
     padding-bottom: 8px;
   }
 }
+
+/* ---- an index and the pages under it ---- */
+/* the way back to the index a page belongs to, above the page's own name */
+a.back {
+  display: inline-block;
+  font-size: 14px;
+  margin-bottom: 14px;
+  text-decoration: none;
+}
+ul.index {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0;
+}
+ul.index li {
+  border-top: 1px solid var(--ln);
+  padding: 14px 0;
+}
+ul.index li:first-child {
+  border-top: 0;
+}
+ul.index a {
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+}
+ul.index span {
+  display: block;
+  margin-top: 3px;
+  color: var(--mu);
+  font-size: 14px;
+  max-width: 70ch;
+}
+/* the drawing that goes with a page of requirements keeps the size it is read
+ * at rather than filling the page */
+.spec .steps {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 300px));
+  justify-content: start;
+}
+
+/* the form is one page, so the five areas are a jump list rather than five
+ * pages: a person standing in a house does not want to lose their place */
+p.jump {
+  font-size: 14px;
+  color: var(--mu);
+  margin: 18px 0 8px;
+}
+p.jump a {
+  display: inline-block;
+  margin: 0 12px 4px 0;
+}

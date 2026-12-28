@@ -1,42 +1,20 @@
 #!/usr/bin/env node
-/* Write the screening page's tool list and measurement form into the HTML.
+/* Write the tool list into its own page and the measurement form into its own.
  *
  * Both were built by the page script, which meant a reader with JavaScript off,
  * a crawler or a link preview saw an empty page: the prices and the requirements
  * only existed after the script ran. They are content, so they are written here
  * at build time, between markers, and the script only wires up the inputs.
  *
- *   node tools/build-screen.mjs          write it
- *   node tools/build-screen.mjs --check  fail if the committed page is stale
+ *   node tools/build-screen.mjs          write both pages
+ *   node tools/build-screen.mjs --check  fail if either page is stale
  */
-import { readFileSync, writeFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
-import vm from "node:vm";
+import { build, esc, idr, load, requirement } from "./lib.mjs";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const sandbox = { window: {} };
-vm.runInNewContext(readFileSync(join(root, "assets/spec.js"), "utf8"), sandbox);
-vm.runInNewContext(readFileSync(join(root, "assets/tools.js"), "utf8"), sandbox);
-const spec = sandbox.window.AMBANG.spec;
-const tools = sandbox.window.AMBANG.tools || [];
-
-const esc = (s) =>
-  String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const idr = (n) =>
-  new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 })
-    .format(Math.round(n))
-    /* a plain space, so the price is searchable and copyable rather than NBSP */
-    .replace(/\u00a0/g, " ");
-
-function requirement(item) {
-  if (item.kind === "bool") return "a yes";
-  if (item.kind === "note") return "record it";
-  if (item.kind === "ratio") return "1 : " + item.value + " or flatter";
-  if (item.kind === "min") return item.value + " " + item.unit + " or more";
-  if (item.kind === "max") return item.value + " " + item.unit + " or less";
-  return String(item.value);
-}
+const { AMBANG } = load("assets/spec.js");
+const { AMBANG: T } = load("assets/tools.js");
+const spec = AMBANG.spec;
+const tools = T.tools || [];
 
 /* ---- the tools ---- */
 const t = [];
@@ -128,30 +106,8 @@ spec.groups.forEach((g) => {
 });
 const formBlock = f.join("\n");
 
-const page = join(root, "screen/index.html");
-const before = readFileSync(page, "utf8");
+const ok = `ok: the tool list and the form match the data (${tools.length} tools, ${spec.groups.reduce((n, g) => n + g.items.length, 0)} requirements)`;
+const stale = "a screening page is stale";
 
-function replaceBlock(text, name, block) {
-  const start = `<!-- ${name}:begin -->`;
-  const end = `<!-- ${name}:end -->`;
-  const a = text.indexOf(start);
-  const b = text.indexOf(end);
-  if (a < 0 || b < 0) {
-    console.error(`screen/index.html has no ${start} / ${end} markers`);
-    process.exit(1);
-  }
-  return text.slice(0, a + start.length) + "\n" + block + "\n      " + text.slice(b);
-}
-
-const after = replaceBlock(replaceBlock(before, "tools", toolsBlock), "form", formBlock);
-
-if (process.argv.includes("--check")) {
-  if (after !== before) {
-    console.error("screen/index.html is stale: run node tools/build-screen.mjs");
-    process.exit(1);
-  }
-  console.log(`ok: the screening page matches the data (${tools.length} tools, ${spec.groups.reduce((n, g) => n + g.items.length, 0)} requirements)`);
-} else {
-  writeFileSync(page, after);
-  console.log(`wrote screen/index.html from the data (${tools.length} tools)`);
-}
+build("screen/tools/index.html", [["tools", toolsBlock]], { ok, stale });
+build("screen/form/index.html", [["form", formBlock]], { ok, stale });

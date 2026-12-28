@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Steps, thresholds and ramps · ambang</title>
+    <link rel="stylesheet" href="../../assets/style.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../../">ambang</a><a href="../../spec/">the spec</a
+        ><a href="../../screen/">screen a house</a><a href="../../journey/">the plan</a
+        ><a href="../../spec/#basis">which country's rules</a>
+      </nav>
+      <!-- head:begin -->
+      <a class="back" href="../">← the spec</a>
+      <h1>Steps, thresholds and ramps</h1>
+      <p class="lead">The largest step you can take, the ramp its rise needs, and the landing at each end of the run.</p>
+      <!-- head:end -->
+      <!-- steps:begin -->
+<svg width="0" height="0" aria-hidden="true" focusable="false"><defs><marker id="a1" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M4,0 L4,8 M0,4 L8,4" stroke="#9c1c1c" stroke-width="1.2" fill="none" /></marker></defs></svg>
+<div class="steps">
+        <figure class="step">
+          <svg viewBox="0 0 240 150" role="img" aria-label="Step three: a section through a step and a ramp, with the rise and the run marked." font-family="system-ui, sans-serif">
+            <rect x="0" y="0" width="240" height="150" fill="#fffdf8" />
+            <rect x="0" y="110" width="240" height="40" fill="#f4f1eb" />
+            <rect x="120" y="70" width="120" height="40" fill="#f4f1eb" />
+            <line x1="0" y1="110" x2="120" y2="110" stroke="#202b29" stroke-width="3.0" />
+            <line x1="120" y1="70" x2="240" y2="70" stroke="#202b29" stroke-width="3.0" />
+            <line x1="120" y1="70" x2="120" y2="110" stroke="#9c1c1c" stroke-width="3.0" marker-start="url(#a1)" marker-end="url(#a1)" />
+            <text x="126" y="94" font-size="10" fill="#9c1c1c">rise</text>
+            <line x1="20" y1="122" x2="120" y2="122" stroke="#156c60" stroke-width="3.0" marker-start="url(#a1)" marker-end="url(#a1)" />
+            <text x="70" y="136" text-anchor="middle" font-size="10" fill="#156c60">run = 12 × rise</text>
+          </svg>
+          <figcaption><b>Step 3.</b> Measure the rise at every entrance. A 1 in 12 ramp needs twelve times the rise in length, which is the number that decides whether the house can be adapted at all.</figcaption>
+        </figure>
+</div>
+      <!-- steps:end -->
+      <div class="spec">
+        <!-- spec:begin -->
+          <div class="item" data-item="level-vertical">
+            <h4>Largest vertical change in level</h4>
+            <p><span class="req">6.4 mm or less</span></p>
+            <p class="muted">A lip up to a quarter inch may be vertical. Measure the worst one on the route.</p>
+            <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch03/">ADA 2010, 303.2</a></p>
+          </div>
+          <div class="item" data-item="level-bevel">
+            <h4>Largest change in level that is bevelled</h4>
+            <p><span class="req">13 mm or less</span></p>
+            <p class="muted">Above a quarter inch, up to half an inch, the edge has to be bevelled no steeper than 1:2. Above 13 mm it needs a ramp.</p>
+            <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch03/">ADA 2010, 303.3</a></p>
+          </div>
+          <div class="item" data-item="ramp-slope">
+            <h4>Steepest ramp on the route</h4>
+            <p><span class="req">1 : 12 or flatter</span></p>
+            <p class="muted">Enter N. A 1:12 ramp needs 7.2 m of run for a 600 mm step, which is why the ramp is usually the expensive part.</p>
+            <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch04/">ADA 2010, 405.2</a></p>
+          </div>
+          <div class="item" data-item="ramp-rise">
+            <h4>Rise of a single ramp run</h4>
+            <p><span class="req">760 mm or less</span></p>
+            <p class="muted">A run may not rise more than 760 mm without a landing.</p>
+            <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch04/">ADA 2010, 405.6</a></p>
+          </div>
+          <div class="item" data-item="ramp-landing">
+            <h4>Landing at the top and bottom of a ramp</h4>
+            <p><span class="req">1525 mm or more</span></p>
+            <p class="muted">Level landing length in the direction of travel.</p>
+            <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch04/">ADA 2010, 405.7</a></p>
+          </div>
+        <h2 id="group-indonesia">What Indonesia adds</h2>
+        <p class="muted">Each line below is a requirement from the annexes of Permen PUPR 14/2017, set beside the international line it touches. Where Indonesia allows more, the international number is the one to build to, and both are then met.</p>
+          <div class="item" data-item="id-ramp-inside">
+            <h4>Indoor ramp slope <span class="badge">Indonesia</span></h4>
+            <p><span class="req">1 : 10 or flatter</span></p>
+            <p class="muted">Enter N for a ramp inside the building.</p>
+            <p class="relation rel-looser">Looser than the international 1:12: Indonesia permits 1:10 indoors, so a ramp at 1:10 meets the Indonesian rule and misses the ADA's. Build 1:12 and both are met, because the Indonesian rule never asks for anything steeper.</p>
+            <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, B.2 butir 1</a></p>
+          </div>
+          <div class="item" data-item="id-ramp-outside">
+            <h4>Outdoor ramp slope <span class="badge">Indonesia</span></h4>
+            <p><span class="req">1 : 12 or flatter</span></p>
+            <p class="muted">Enter N for a ramp outside the building.</p>
+            <p class="relation rel-same">The same number as the ADA's 1:12, so a ramp built to it meets both and there is nothing to choose between them.</p>
+            <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, B.2 butir 1</a></p>
+          </div>
+          <div class="item" data-item="id-ramp-width">
+            <h4>Effective width of a ramp <span class="badge">Indonesia</span></h4>
+            <p><span class="req">950 mm or more</span></p>
+            <p class="muted">950 mm without a kerb, 1200 mm with one. Enter the width you measured and note which.</p>
+            <p class="relation rel-stricter">Stricter than the ADA's 915 mm clear width. Build 950 mm, or 1200 mm where the ramp has a kerb, and both are met.</p>
+            <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, B.2 butir 2</a></p>
+          </div>
+          <div class="item" data-item="id-ramp-landing">
+            <h4>Landing on a long ramp <span class="badge">Indonesia</span></h4>
+            <p><span class="req">9000 mm or less</span></p>
+            <p class="muted">The longest run of ramp before a flat landing, in millimetres.</p>
+            <p class="relation rel-adds">A check on a different basis from the ADA's: Indonesia asks a landing every 9000 mm of ramp length, the ADA one every 760 mm of rise. Both can be met at once: on a 1:12 ramp, 760 mm of rise is 9120 mm of run, so the ADA landing arrives first and satisfies the Indonesian interval too.</p>
+            <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, B.2 butir 6</a></p>
+          </div>
+          <div class="item" data-item="id-ramp-handrail">
+            <h4>Handrail heights on a ramp <span class="badge">Indonesia</span></h4>
+            <p><span class="req">800 mm or less</span></p>
+            <p class="muted">The adult handrail height. The annex asks for two continuous rails on both sides of a ramp: 650 mm for children and 800 mm for adults.</p>
+            <p class="relation rel-two-elements">Three rails on the same run, not a choice between two rules. The annex requires two: Lampiran II B.2 butir 7 says a ramp must carry two continuous handrails on both sides, at 65 cm for children and 80 cm for adults, and it makes neither one conditional. The ADA asks for a rail between 865 and 965 mm. Fit 650 mm, 800 mm, and one inside 865 to 965 mm, and both rules are met on one handrail run.</p>
+            <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, B.2 butir 7</a></p>
+          </div>
+        <!-- spec:end -->
+      </div>
+    </main>
+  </body>
+</html>

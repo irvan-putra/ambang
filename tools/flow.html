@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- A manual flow test: it seeds the browser with one screened house, then
-     opens the plan so you can see the failures carried through. Open it from a
+     opens the plan's numbers so you can see the failures carried through. Open it from a
      server at the repository root: /tools/flow.html -->
 <!doctype html><meta charset="utf-8" /><script>
 localStorage.setItem(
@@ -13,5 +13,5 @@ localStorage.setItem(
   }),
 );
 localStorage.setItem("ambang.journey.v1", JSON.stringify({ price: "1000000000", fees: "5", rent: "5000000", maint: "1", rate: "3.9", costs: { "door-clear": 15000000, "entry-step": 40000000, "turning-space": 0 } }));
-location.replace("../journey/");
+location.replace("../journey/numbers/");
 </script>

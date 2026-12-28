@@ -24,13 +24,17 @@ jobs:
           node-version: 22
       - name: Check the specification data
         run: node tools/check.mjs
-      - name: Check the spec page is not stale
+      - name: Check the indexes and the page openings
+        run: node tools/build-index.mjs --check
+      - name: Check the spec pages are not stale
         run: node tools/build-spec.mjs --check
+      - name: Check the step drawings are not stale
+        run: node tools/build-steps.mjs --check
       - name: Check the worked example is not stale
         run: node tools/build-figures.mjs --check
-      - name: Check the screening page is not stale
+      - name: Check the screening pages are not stale
         run: node tools/build-screen.mjs --check
-      - name: Check the twin house section is not stale
+      - name: Check the twin house page is not stale
         run: node tools/build-twin.mjs --check
       - name: Check the standards table is not stale
         run: node tools/build-basis.mjs --check

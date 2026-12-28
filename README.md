@@ -22,45 +22,49 @@ are old. The three parts of it, in the order they came up:
 
 ## What is here
 
-Three static pages, no build step and no backend. Open `index.html` in a
-browser, or read it on GitHub Pages.
+Three tools, each an index with small pages under it. Every page is static HTML:
+there is no build step at run time and no backend. Open `index.html` in a browser,
+or read it on GitHub Pages.
 
-- **`spec/`** - the specification as data, one line per measurement, each with
-  the clause it comes from and a link to it. The source is `assets/spec.js`.
-  Above the list is a worked example: a plan generated from the same data, with
-  the corridor drawn at exactly the required clear width, the turning circle at
-  its real diameter, a bathroom off the corridor with a bath and a clear floor at
-  the basin, a WC inside the bedroom, and the entrance ramp drawn at the length
-  its rise needs at 1 in 12, with a landing at each end, inside a plot drawn to
-  the same scale. It says what the example draws; the checks under it say whether
-  each number passes at the numbers on screen. Beside the plan is the same house
-  in cutaway, projected from the plan's own geometry by `assets/plan-3d.js`: not
-  a drawing of a house but the plan seen from the front corner, so the walls,
-  the openings, the WC, the bathroom, the bath and the ramp are the plan's, not
-  a second version of them.
-- **`screen/`** - four step-by-step drawings for taking the measurements, then
-  the same list as a form: enter what you measured, get pass or fail, and give
-  each failure a fix class (cheap, expensive, cannot be fixed). Below that is
-  the tool list with a box for what you already own. It is saved in the
-  browser's local storage and sent nowhere.
-- **`journey/`** - the failures become a modification list you price, then the
-  purchase, the fees, the upkeep and the rent you no longer pay are compared at
-  today's prices, with the arithmetic shown and drawn as three bars to scale.
+- **`spec/`** - the index says which country's rules these are, one line per
+  standard with its link, and then lists what you measure in the order you walk a
+  house: **the doors**, **the route through**, **the stair**, **the bathroom**,
+  **the entrance**. Each is its own page: the drawing that goes with it, then its
+  requirements one line each with the clause and the link, then the Indonesian
+  lines that touch it, each saying whether it is stricter, looser, the same, two
+  elements or a check the international set does not make. Two more pages under
+  it carry the argument rather than the list: one house drawn and checked against
+  every line, and the same list run on a house that passed its own design gate.
+- **`screen/`** - three pages: **how to measure, in seven steps** (one drawing
+  each, in the order you would do them at a viewing), **the tools** with a
+  retailer's price and a marketplace price for each, and **the form**: enter what
+  you measured, get pass or fail, and give each failure a fix class (cheap,
+  expensive, cannot be fixed). It is saved in the browser's local storage and
+  sent nowhere.
+- **`journey/`** - **a worked example** priced end to end, then **your own
+  numbers**: the failures from the screening become a modification list you
+  price, then the purchase, the fees, the upkeep and the rent you no longer pay
+  are compared at today's prices, with the arithmetic shown and drawn as three
+  bars to scale.
 
-`spec/index.html` carries its list as static HTML, generated from the data by
-`node tools/build-spec.mjs`; the same script with `--check` fails when the page
-has gone stale against the data, and that is what CI runs.
+The shape is data, not markup. `assets/pages.js` says what each index lists and
+what each page holds; `tools/build-index.mjs` writes every index and every page
+opening from it, so the line under a name on the index is the line that opens the
+page, and the two cannot drift apart. `assets/spec.js` holds the requirements,
+`assets/steps.js` the seven drawings, `assets/tools.js` the tools and their
+prices, `data/twin-house.json` the twin house's facts.
+
+Every page is generated the same way, each builder with a `--check` that fails
+when a page has gone stale against its data, and CI runs all of them:
+`build-spec.mjs` writes the requirements onto their pages, `build-steps.mjs` the
+seven drawings, `build-figures.mjs` the worked example, `build-twin.mjs` the twin
+house, `build-basis.mjs` the standards table, `build-screen.mjs` the tools and the
+form. `tools/check.mjs` refuses a requirement that lands on no spec page or on
+two, so nothing is lost between them.
 
 `tools/flow.html` is a manual flow test: opened from a local server it seeds one
-screened house into the browser and opens the plan, so you can see the failures
-carried through to the money.
-
-`node tools/build-figures.mjs` generates the worked example from the data, and
-`--check` fails when the page has gone stale, the same way `build-spec.mjs` does.
-`tools/build-basis.mjs` writes the home page's standards table into the HTML from
-the same data, and the screening page's tools and form come from
-`tools/build-screen.mjs`: every table on the site is static HTML with a
-`--check`, so none of them depends on a script to appear.
+screened house into the browser and opens the plan's numbers, so you can see the
+failures carried through to the money.
 
 **The numbers in the plan are the controls.** `assets/plan.js` is the only place
 the plan's geometry lives: the build writes the static block from it, and the
@@ -147,7 +151,7 @@ numbers, so a line cannot claim a relation its numbers do not bear out.
 ## What this is not yet
 
 No ISO 21542 clause numbers, and no cost data of its own: every cost in
-`journey/` is a number you enter, apart from the five tool prices. No mortgage, no inflation, no
+`journey/` is a number you enter, apart from the six tools' prices in `screen/`. No mortgage, no inflation, no
 compounding. The research behind it is at
 [vanipy.com/kaji/house-you-can-age-in](https://vanipy.com/kaji/house-you-can-age-in/).
 

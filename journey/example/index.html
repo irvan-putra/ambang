@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>A worked example · ambang</title>
+    <link rel="stylesheet" href="../../assets/style.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../../">ambang</a><a href="../../spec/">the spec</a
+        ><a href="../../screen/">screen a house</a><a href="../../journey/">the plan</a
+        ><a href="../../spec/#basis">which country's rules</a>
+      </nav>
+      <!-- head:begin -->
+      <a class="back" href="../">← the plan</a>
+      <h1>A worked example, filled in end to end</h1>
+      <p class="lead">One house priced all the way through, so you can see the shape of the trade before you type anything.</p>
+      <!-- head:end -->
+      <p class="muted">
+        These are not your numbers and not a recommendation.
+      </p>
+      <div class="box">
+        <p><b>The scenario.</b> A single-storey house at Rp 1,000,000,000, fees
+        at 5 per cent, Rp 55,000,000 of light work, Rp 5,000,000 a month of rent
+        replaced, 1 per cent a year of upkeep, and a 3.9 per cent withdrawal
+        rate.</p>
+
+        <p class="muted">
+          Where each figure comes from, and the day it was read:
+          <a href="https://www.rumah123.com/properti/jakarta-selatan-jagakarsa/miliki-rumah-di-jagakarsa-ready-stock-1-m-an-kprs-shm-dekat-tol-hos18950349/">Rp 1,04 miliar asked for a house in Jagakarsa</a>,
+          read 2026-12-28, rounded to 1 miliar;
+          <a href="https://pajak.go.id/index.php/id/peraturan/bea-perolehan-hak-atas-tanah-dan-bangunan">BPHTB at 5 per cent by law</a>,
+          read 2026-12-28, with notary and agent fees on top and not in it;
+          <a href="https://www.medcom.id/properti/news-properti/JKR2jo3K-mau-renovasi-rumah-2-lantai-ini-kisaran-biaya-2026">light renovation at Rp 2,5 to 4 juta a square metre</a>,
+          published 8 January 2026, read 2026-12-28, for 22 square metres at the bottom of the range;
+          <a href="https://www.pinhome.id/disewa/rumah-sekunder/unit/disewakan-rumah-di-jalan-agung-utara-3">Rp 5 juta a month for a two-bedroom in Sunter Agung</a>,
+          read 2026-12-28;
+          upkeep is a placeholder, not sourced;
+          <a href="https://www.morningstar.com/retirement/whats-safe-retirement-withdrawal-rate-2026">3.9 per cent for a 30-year horizon at 30 to 50 per cent equity</a>,
+          read 2026-12-28.
+        </p>
+
+        <ul class="plain">
+          <li>Cash to get in: <b>Rp 1.105.000.000</b> &nbsp;(1,000,000,000 price + 50,000,000 fees + 55,000,000 modification)</li>
+          <li>Upkeep a year: <b>Rp 10.000.000</b> &nbsp;(1 per cent of 1,000,000,000)</li>
+          <li>Rent avoided a year: <b>Rp 60.000.000</b> &nbsp;(5,000,000 × 12)</li>
+          <li>Net a year against renting: <b>Rp 50.000.000</b> &nbsp;(60,000,000 − 10,000,000)</li>
+          <li>Portfolio the rent would need: <b>Rp 1.538.461.538</b> &nbsp;(60,000,000 ÷ 0.039)</li>
+          <li>Portfolio the net is worth: <b>Rp 1.282.051.282</b> &nbsp;(50,000,000 ÷ 0.039)</li>
+          <li>Years to break even on the cash: <b>22,1</b> &nbsp;(1,105,000,000 ÷ 50,000,000, if nothing else changed)</li>
+        </ul>
+
+        <p class="muted" style="margin-top: 18px">
+          The three bars, drawn to scale from the numbers above and from nothing
+          else:
+        </p>
+        <div role="img" aria-label="Three bars to scale: cash to get in 1.105 billion rupiah, the portfolio the rent would need 1.538 billion, and the portfolio the net is worth 1.282 billion.">
+          <p style="margin: 6px 0 2px">Cash to get in</p>
+          <div style="background: #202b29; height: 18px; width: 71.8%; min-width: 4px; border-radius: 3px"></div>
+          <p class="muted" style="margin: 2px 0 14px">Rp 1.105.000.000</p>
+
+          <p style="margin: 6px 0 2px">Portfolio the rent would need</p>
+          <div style="background: #156c60; height: 18px; width: 100%; border-radius: 3px"></div>
+          <p class="muted" style="margin: 2px 0 14px">Rp 1.538.461.538</p>
+
+          <p style="margin: 6px 0 2px">Portfolio the net is worth</p>
+          <div style="background: #6fd1ad; height: 18px; width: 83.3%; border-radius: 3px"></div>
+          <p class="muted" style="margin: 2px 0 0">Rp 1.282.051.282</p>
+        </div>
+
+        <p style="margin-top: 18px">
+          Buying with cash ties up about 72 per cent of what the rent alone would
+          need in a portfolio, and the house pays that back in a little over 22
+          years if the rent, the upkeep and the rate hold still. They will not.
+        </p>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Entrance · ambang</title>
+    <link rel="stylesheet" href="../../assets/style.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../../">ambang</a><a href="../../spec/">the spec</a
+        ><a href="../../screen/">screen a house</a><a href="../../journey/">the plan</a
+        ><a href="../../spec/#basis">which country's rules</a>
+      </nav>
+      <!-- head:begin -->
+      <a class="back" href="../">← the spec</a>
+      <h1>The entrance</h1>
+      <p class="lead">The path to the door, how wide it is and how steep, and an entrance with no step at all.</p>
+      <!-- head:end -->
+      <!-- steps:begin -->
+<svg width="0" height="0" aria-hidden="true" focusable="false"><defs><marker id="a1" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M4,0 L4,8 M0,4 L8,4" stroke="#9c1c1c" stroke-width="1.2" fill="none" /></marker></defs></svg>
+<div class="steps">
+        <figure class="step">
+          <svg viewBox="0 0 240 150" role="img" aria-label="Step three: a section through a step and a ramp, with the rise and the run marked." font-family="system-ui, sans-serif">
+            <rect x="0" y="0" width="240" height="150" fill="#fffdf8" />
+            <rect x="0" y="110" width="240" height="40" fill="#f4f1eb" />
+            <rect x="120" y="70" width="120" height="40" fill="#f4f1eb" />
+            <line x1="0" y1="110" x2="120" y2="110" stroke="#202b29" stroke-width="3.0" />
+            <line x1="120" y1="70" x2="240" y2="70" stroke="#202b29" stroke-width="3.0" />
+            <line x1="120" y1="70" x2="120" y2="110" stroke="#9c1c1c" stroke-width="3.0" marker-start="url(#a1)" marker-end="url(#a1)" />
+            <text x="126" y="94" font-size="10" fill="#9c1c1c">rise</text>
+            <line x1="20" y1="122" x2="120" y2="122" stroke="#156c60" stroke-width="3.0" marker-start="url(#a1)" marker-end="url(#a1)" />
+            <text x="70" y="136" text-anchor="middle" font-size="10" fill="#156c60">run = 12 × rise</text>
+          </svg>
+          <figcaption><b>Step 3.</b> Measure the rise at every entrance. A 1 in 12 ramp needs twelve times the rise in length, which is the number that decides whether the house can be adapted at all.</figcaption>
+        </figure>
+</div>
+      <!-- steps:end -->
+      <div class="spec">
+        <!-- spec:begin -->
+        <h2 id="group-approach">Getting to the door</h2>
+          <div class="item" data-item="route-width">
+            <h4>Clear width of the path to the door</h4>
+            <p><span class="req">915 mm or more</span></p>
+            <p class="muted">The narrowest clear width on the way in, in millimetres. A shoe rack makes a corridor narrower than the corridor.</p>
+            <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch04/">ADA 2010, 403.5.1</a></p>
+          </div>
+          <div class="item" data-item="route-passing">
+            <h4>Width where two people pass on the route</h4>
+            <p><span class="req">1525 mm or more</span></p>
+            <p class="muted">Where the route is narrower than this, look for a passing space 1525 mm wide and 1525 mm long at intervals, or an adjoining room or alcove that serves as one.</p>
+            <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch04/">ADA 2010, 403.5.3</a></p>
+          </div>
+          <div class="item" data-item="route-slope">
+            <h4>Running slope of that path</h4>
+            <p><span class="req">1 : 20 or flatter</span></p>
+            <p class="muted">Enter N: a path that rises 1 unit in 20 is 20. Anything steeper is a ramp.</p>
+            <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch04/">ADA 2010, 403.3</a></p>
+          </div>
+          <div class="item" data-item="route-cross">
+            <h4>Cross slope of that path</h4>
+            <p><span class="req">1 : 48 or flatter</span></p>
+            <p class="muted">Enter N for the slope across the direction of travel, which is what tips a wheelchair towards the drain.</p>
+            <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch04/">ADA 2010, 403.3</a></p>
+          </div>
+          <div class="item" data-item="entry-step">
+            <h4>An entrance with no step at all</h4>
+            <p><span class="req">a yes</span></p>
+            <p class="muted">Can someone in a wheelchair get in without a threshold, a step or a lip at any entrance?</p>
+            <p class="src"><a href="https://ncil.org/visitability/about-visitability/">Visitability, Feature 1</a></p>
+          </div>
+        <h2 id="group-record">Things to write down, not score</h2>
+          <div class="item" data-item="site">
+            <h4>Slope, access from the road, plot width, flood level</h4>
+            <p><span class="req">record it</span></p>
+            <p class="muted">The four things a modification cannot change. Record them first: they eliminate most candidates.</p>
+          </div>
+        <h2 id="group-indonesia">What Indonesia adds</h2>
+        <p class="muted">Each line below is a requirement from the annexes of Permen PUPR 14/2017, set beside the international line it touches. Where Indonesia allows more, the international number is the one to build to, and both are then met.</p>
+          <div class="item" data-item="id-selasar">
+            <h4>Covered walkway or veranda <span class="badge">Indonesia</span></h4>
+            <p><span class="req">1400 mm or more</span></p>
+            <p class="muted">The clear width of a covered outdoor walkway, if the house has one.</p>
+            <p class="relation rel-stricter">Stricter than the ADA's 915 mm route width. A selasar at 1400 mm meets both, with room for a wheelchair user and someone passing each other.</p>
+            <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, A.2 butir 1</a></p>
+          </div>
+        <!-- spec:end -->
+      </div>
+    </main>
+  </body>
+</html>

@@ -123,44 +123,116 @@ tools.forEach((t) => {
   }
 });
 
-/* the tool list and the form are content, so they are in the HTML, not only
- * built by the page script: a reader with JavaScript off must see the prices */
-const homeHtml = existsSync(join(root, "index.html")) ? readFileSync(join(root, "index.html"), "utf8") : "";
-if (!homeHtml.includes("<!-- basis:begin -->")) {
-  problems.push("index.html has lost its basis markers, so the standards table cannot be built");
-} else if (!/data-basis="ada"/.test(homeHtml) || !homeHtml.includes("https://www.access-board.gov/ada/")) {
-  problems.push("index.html renders the standards table only in JavaScript: write it into the HTML");
+/* every requirement lands on exactly one spec page, and every page is there */
+const { AMBANG_PAGES } = (() => {
+  const s = { window: {} };
+  vm.runInNewContext(readFileSync(join(root, "assets/pages.js"), "utf8"), s);
+  return s.window;
+})();
+
+const read = (p) => (existsSync(join(root, p)) ? readFileSync(join(root, p), "utf8") : null);
+
+/* the pages the tree names, and only those */
+const pages = [];
+["spec", "screen", "journey"].forEach((section) => {
+  const tree = AMBANG_PAGES[section];
+  const index = read(`${section}/index.html`);
+  if (!index) {
+    problems.push(`missing page: ${section}/index.html`);
+    return;
+  }
+  if (!tree || !tree.children || !tree.children.length) {
+    problems.push(`${section} has no children in assets/pages.js`);
+    return;
+  }
+  tree.children.forEach((c) => {
+    const html = read(`${section}/${c.id}/index.html`);
+    if (!html) {
+      problems.push(`missing page: ${section}/${c.id}/index.html`);
+      return;
+    }
+    pages.push({ section, child: c, html });
+    /* the index says what is inside, and the page opens with the same line */
+    if (!index.includes(`href="${c.id}/"`)) problems.push(`${section}/index.html does not link to ${c.id}/`);
+    if (!index.includes(htmlEsc(c.line))) {
+      problems.push(`${section}/index.html does not say what ${c.id} holds`);
+    }
+    if (!html.includes(htmlEsc(c.line))) {
+      problems.push(`${section}/${c.id}/index.html does not open with the line the index gives it`);
+    }
+    if (!html.includes('<a class="back" href="../">')) {
+      problems.push(`${section}/${c.id}/index.html has no way back to its index`);
+    }
+    (c.steps || []).forEach((s) => {
+      if (!html.includes('class="step"')) problems.push(`${section}/${c.id}/index.html has no figure`);
+    });
+  });
+});
+
+/* nothing may be lost in the move: every requirement on exactly one page */
+{
+  const seenOn = new Map();
+  pages
+    .filter((p) => p.section === "spec")
+    .forEach((p) => {
+      for (const m of p.html.matchAll(/data-item="([^"]+)"/g)) {
+        const id = m[1];
+        seenOn.set(id, (seenOn.get(id) || []).concat(p.child.id));
+      }
+    });
+  spec.groups.forEach((g) =>
+    g.items.forEach((i) => {
+      const where = seenOn.get(i.id) || [];
+      if (where.length === 0) problems.push(`${i.id} is on no spec page`);
+      if (where.length > 1) problems.push(`${i.id} is on ${where.length} spec pages (${where.join(", ")})`);
+    }),
+  );
+  [...seenOn.keys()].forEach((id) => {
+    if (!seen.has(id)) problems.push(`spec pages carry ${id}, which is not in the spec`);
+  });
 }
 
-const screenHtml = existsSync(join(root, "screen/index.html"))
-  ? readFileSync(join(root, "screen/index.html"), "utf8")
-  : "";
-if (!screenHtml.includes("<!-- tools:begin -->") || !screenHtml.includes("<!-- form:begin -->")) {
-  problems.push("screen/index.html has lost its tools or form markers, so the static list cannot be built");
+/* the standards table is on the spec's own index, where the argument lives */
+const specIndex = read("spec/index.html") || "";
+if (!specIndex.includes("<!-- basis:begin -->")) {
+  problems.push("spec/index.html has lost its basis markers, so the standards table cannot be built");
+} else if (!/data-basis="ada"/.test(specIndex) || !specIndex.includes("https://www.access-board.gov/ada/")) {
+  problems.push("spec/index.html renders the standards table only in JavaScript: write it into the HTML");
 }
-if (/<div id="(tools|form)"><\/div>/.test(screenHtml)) {
-  problems.push("screen/index.html renders the tools or the form only in JavaScript: write them into the HTML");
+
+/* the tools and their prices are content, so they are in the HTML, not only
+ * built by the page script: a reader with JavaScript off must see the prices */
+const toolsHtml = read("screen/tools/index.html") || "";
+if (!toolsHtml.includes("<!-- tools:begin -->")) {
+  problems.push("screen/tools/index.html has lost its tools markers");
 }
 const sen = (n) => new Intl.NumberFormat("id-ID").format(n);
 tools.forEach((t) => {
   if (!(t.price && typeof t.price.amount === "number" && t.price.amount > 0)) return;
-  if (!screenHtml.includes(sen(t.price.amount))) {
-    problems.push(`screen/index.html does not carry the price for ${t.id} (${sen(t.price.amount)})`);
+  if (!toolsHtml.includes(sen(t.price.amount))) {
+    problems.push(`screen/tools/index.html does not carry the price for ${t.id} (${sen(t.price.amount)})`);
   }
-  if (!screenHtml.includes(t.price.source)) {
-    problems.push(`screen/index.html does not carry the listing link for ${t.id}`);
+  if (!toolsHtml.includes(t.price.source)) {
+    problems.push(`screen/tools/index.html does not carry the listing link for ${t.id}`);
   }
-  if (!screenHtml.includes(t.model) && !screenHtml.includes(htmlEsc(t.model))) {
-    problems.push(`screen/index.html does not carry the model for ${t.id}`);
+  if (!toolsHtml.includes(t.model) && !toolsHtml.includes(htmlEsc(t.model))) {
+    problems.push(`screen/tools/index.html does not carry the model for ${t.id}`);
   }
-  if (!screenHtml.includes(t.price.read_on)) {
-    problems.push(`screen/index.html does not carry the read date for ${t.id}`);
+  if (!toolsHtml.includes(t.price.read_on)) {
+    problems.push(`screen/tools/index.html does not carry the read date for ${t.id}`);
   }
 });
-if (!screenHtml.includes('data-item="door-clear"')) {
-  problems.push("screen/index.html has no static requirement rows: the form is JavaScript-only");
-}
 
+const formHtml = read("screen/form/index.html") || "";
+if (!formHtml.includes("<!-- form:begin -->")) {
+  problems.push("screen/form/index.html has lost its form markers");
+}
+if (/<div id="(tools|form)"><\/div>/.test(formHtml)) {
+  problems.push("screen/form/index.html renders the form only in JavaScript: write it into the HTML");
+}
+if (!formHtml.includes('data-item="door-clear"')) {
+  problems.push("screen/form/index.html has no static requirement rows: the form is JavaScript-only");
+}
 /* a relation is a claim about two numbers, so the numbers have to bear it out:
  * a line called stricter must be stricter than the international one it names */
 const intl = new Map();
@@ -197,8 +269,8 @@ spec.groups
 /* the worked example on the plan page is written by hand, so its arithmetic is
  * checked here: the numbers it prints have to be the numbers its own scenario
  * produces, and they have to be in the HTML rather than built by the script */
-const journeyHtml = existsSync(join(root, "journey/index.html"))
-  ? readFileSync(join(root, "journey/index.html"), "utf8")
+const exampleHtml = existsSync(join(root, "journey/example/index.html"))
+  ? readFileSync(join(root, "journey/example/index.html"), "utf8")
   : "";
 {
   const price = 1_000_000_000;
@@ -220,12 +292,19 @@ const journeyHtml = existsSync(join(root, "journey/index.html"))
     [idr(net / rate), "portfolio the net is worth"],
     [years, "years to break even"],
   ].forEach(([value, what]) => {
-    if (!journeyHtml.includes(value)) {
-      problems.push(`journey/index.html does not carry the worked example's ${what} (${value})`);
+    if (!exampleHtml.includes(value)) {
+      problems.push(`journey/example/index.html does not carry the worked example's ${what} (${value})`);
     }
   });
-  if (/<div id="result"[^>]*><\/div>/.test(journeyHtml) && !journeyHtml.includes("A worked example")) {
-    problems.push("journey/index.html has a result box but no static worked example above it");
+  /* the result box is the reader's own numbers, and it is on the page below */
+  const numbersHtml = existsSync(join(root, "journey/numbers/index.html"))
+    ? readFileSync(join(root, "journey/numbers/index.html"), "utf8")
+    : "";
+  if (!/<div class="box out" id="result"/.test(numbersHtml)) {
+    problems.push("journey/numbers/index.html has lost the result box");
+  }
+  if (!numbersHtml.includes('id="mods"')) {
+    problems.push("journey/numbers/index.html has lost the modification list from the screening");
   }
 }
 
@@ -238,9 +317,30 @@ if (!quoted) {
   problems.push(`README.md says ${quoted[1]} scored requirements, the spec has ${scored}`);
 }
 
-["index.html", "spec/index.html", "screen/index.html", "journey/index.html"].forEach((page) => {
-  if (!existsSync(join(root, page))) problems.push(`missing page: ${page}`);
-});
+/* an inline script has to parse, on every page: a page that ships a syntax
+ * error is a page whose form or plan silently does nothing */
+{
+  const all = ["index.html", ...pages.map((p) => `${p.section}/${p.child.id}/index.html`)];
+  all.forEach((page) => {
+    const html = read(page);
+    if (!html) return;
+    /* a script tag with a src, or one that carries data rather than code, is not
+     * JavaScript to parse */
+    const blocks = [
+      ...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/json")[^>]*>([\s\S]*?)<\/script>/g),
+    ].map((m) => m[1]);
+    blocks.forEach((code, i) => {
+      try {
+        new vm.Script(code, { filename: `${page} inline script ${i + 1}` });
+      } catch (e) {
+        problems.push(`${page} has an inline script that does not parse: ${e.message}`);
+      }
+    });
+    if (/<script>\s*<script>/.test(html)) problems.push(`${page} has a script tag inside a script tag`);
+  });
+}
+
+if (!existsSync(join(root, "index.html"))) problems.push("missing page: index.html");
 
 if (problems.length) {
   console.error(`${problems.length} problem(s):`);
