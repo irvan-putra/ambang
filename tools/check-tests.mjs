@@ -259,6 +259,21 @@ case_(
   "has lost its tools markers",
 );
 
+// The harness's own failure path, which nothing else can reach: a case whose
+// expected message is wrong has to be reported as a failure, and the run has to
+// exit non-zero because of it. A harness that cannot tell you it is broken is
+// the one thing here that cannot be measured by running the site.
+if (process.argv.includes("--self-test")) {
+  const before = failures;
+  case_("a case whose expectation is wrong", () => {}, "a message the check never prints");
+  if (failures === before + 1) {
+    console.log("ok   a wrong expectation is reported as a failure");
+    process.exit(0);
+  }
+  console.error("FAIL a wrong expectation was not reported");
+  process.exit(1);
+}
+
 console.log(
   failures ? `check tests: ${failures} case(s) failed` : "check tests: every failure path says what it should",
 );

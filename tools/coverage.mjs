@@ -38,6 +38,9 @@ const COMMANDS = [
   // The builders' two arms, each case running a real builder against a copy with
   // one page made stale.
   ["tools/builder-tests.mjs"],
+  // And each harness's own failure path, which only its --self-test reaches.
+  ["tools/check-tests.mjs", "--self-test"],
+  ["tools/builder-tests.mjs", "--self-test"],
   ["tools/test.mjs"],
   ["tools/build-index.mjs", "--check"],
   ["tools/build-spec.mjs", "--check"],
@@ -60,10 +63,6 @@ function owned(url) {
   const rel = relative(ROOT, path).split("\\").join("/");
   if (rel.startsWith("..") || rel.startsWith("coverage/")) return null;
   if (!/\.(mjs|cjs|js)$/.test(rel)) return null;
-  // A test harness is scaffolding, not the code under test: measuring a file
-  // that exists only to drive the others counts its own arms and says nothing
-  // about the site. The same line daya draws for its page drivers.
-  if (/-tests\.mjs$/.test(rel)) return null;
   return rel;
 }
 

@@ -106,6 +106,19 @@ case_("the twin page that drifted from its data", "build-twin.mjs", editLabel, "
   }
 }
 
+// The harness's own failure path: a case whose expected message is wrong has to
+// be reported, and the run has to exit non-zero because of it.
+if (process.argv.includes("--self-test")) {
+  const before = failures;
+  case_("a case whose expectation is wrong", "build-spec.mjs", () => {}, "a message the builder never prints");
+  if (failures === before + 1) {
+    console.log("ok   a wrong expectation is reported as a failure");
+    process.exit(0);
+  }
+  console.error("FAIL a wrong expectation was not reported");
+  process.exit(1);
+}
+
 console.log(
   failures ? `builder tests: ${failures} case(s) failed` : "builder tests: both arms behave",
 );
