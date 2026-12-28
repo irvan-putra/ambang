@@ -106,6 +106,35 @@ case_("the twin page that drifted from its data", "build-twin.mjs", editLabel, "
   }
 }
 
+// A page the builder cannot write at all: the markers are what a builder splices
+// between, and a page without them has to say so rather than be silently skipped.
+case_(
+  "a page with no markers to write between",
+  "build-spec.mjs",
+  (d) => {
+    const file = join(d, "spec", "stairs", "index.html");
+    writeFileSync(
+      file,
+      readFileSync(file, "utf8").replace(/<!--\s*[a-z-]+:begin\s*-->/g, "").replace(/<!--\s*[a-z-]+:end\s*-->/g, ""),
+    );
+  },
+  "has no",
+);
+// A page that takes something the spec does not have: the tree and the spec have
+// to agree about what a page is made of.
+case_(
+  "a page that takes a requirement the spec does not have",
+  "build-spec.mjs",
+  (d) => {
+    const file = join(d, "assets", "pages.js");
+    writeFileSync(
+      file,
+      readFileSync(file, "utf8").replace('take: ["stairs"', 'take: ["not-a-group", "stairs"'),
+    );
+  },
+  "which is not a group or a requirement",
+);
+
 // The harness's own failure path: a case whose expected message is wrong has to
 // be reported, and the run has to exit non-zero because of it.
 if (process.argv.includes("--self-test")) {
