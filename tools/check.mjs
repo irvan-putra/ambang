@@ -93,8 +93,17 @@ tools.forEach((t) => {
     if (!price.read_on || !/^\d{4}-\d{2}-\d{2}$/.test(price.read_on)) {
       problems.push(`tool ${t.id}: a price needs the day it was read, as YYYY-MM-DD`);
     }
+    if (!t.model) problems.push(`tool ${t.id}: a price needs the exact model or size it was read for`);
+    if (!t.seller || !t.seller.name || !["official store", "marketplace"].includes(t.seller.kind)) {
+      problems.push(`tool ${t.id}: a price needs its seller, marked as an official store or a marketplace`);
+    }
   } else if (price.amount !== null && price.amount !== undefined) {
     problems.push(`tool ${t.id}: a price is either a number with a source and a date, or null`);
+  }
+  if (t.repair) {
+    if (!(t.repair.amount > 0) || !t.repair.source || !/^https:\/\//.test(t.repair.source) || !/^\d{4}-\d{2}-\d{2}$/.test(t.repair.read_on || "")) {
+      problems.push(`tool ${t.id}: a repair price needs an amount, an https source and the day it was read`);
+    }
   }
 });
 

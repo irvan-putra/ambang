@@ -19,7 +19,7 @@
         Anything that fails gets a fix class, and the fix classes become the
         modification list in the plan.
       </p>
-      <h2>How to measure, in four steps</h2>
+      <h2>How to measure, in seven steps</h2>
       <p class="lead">
         One drawing per step, in the order you would do them at a viewing. The
         numbers are the requirements' own; the drawings are diagrams, not
@@ -74,6 +74,42 @@
           </svg>
           <figcaption><b>Step 4.</b> In the bathroom, clear the floor in your head and see whether the turning circle fits. This is where a house usually fails, and where the fix is most expensive.</figcaption>
         </figure>
+        <figure class="step">
+          <svg viewBox="0 0 240 150" role="img" aria-label="Step five: a bathroom in plan with the WC, the clear floor beside it and the grab bar on the wall behind." font-family="system-ui, sans-serif">
+            <rect x="0" y="0" width="240" height="150" fill="#fffdf8" />
+            <rect x="20" y="14" width="200" height="122" fill="#f4f1eb" stroke="#202b29" stroke-width="2" />
+            <rect x="150" y="30" width="46" height="30" fill="#9db5a9" />
+            <text x="173" y="50" text-anchor="middle" font-size="10" fill="#202b29">WC</text>
+            <rect x="70" y="30" width="60" height="95" fill="none" stroke="#8a5a00" stroke-width="1.5" stroke-dasharray="5 3" />
+            <text x="100" y="80" text-anchor="middle" font-size="10" fill="#8a5a00">760 × 1220</text>
+            <line x1="150" y1="72" x2="196" y2="72" stroke="#156c60" stroke-width="6" />
+            <text x="173" y="88" text-anchor="middle" font-size="10" fill="#156c60">grab bar</text>
+          </svg>
+          <figcaption><b>Step 5.</b> In the bathroom, look for the clear floor beside the WC and the wall a grab bar would go on. A bar on the wrong wall is money spent on nothing.</figcaption>
+        </figure>
+        <figure class="step">
+          <svg viewBox="0 0 240 150" role="img" aria-label="Step six: a wall elevation with a switch and a socket, and a band from 380 to 1220 millimetres marked as the reach range." font-family="system-ui, sans-serif">
+            <rect x="0" y="0" width="240" height="150" fill="#fffdf8" />
+            <rect x="40" y="10" width="160" height="130" fill="#f4f1eb" stroke="#202b29" stroke-width="2" />
+            <rect x="90" y="58" width="14" height="14" fill="#202b29" />
+            <rect x="140" y="92" width="14" height="14" fill="#202b29" />
+            <line x1="60" y1="28" x2="60" y2="118" stroke="#156c60" stroke-width="2" marker-start="url(#a1)" marker-end="url(#a1)" />
+            <text x="66" y="30" font-size="10" fill="#156c60">1220</text>
+            <text x="66" y="118" font-size="10" fill="#156c60">380</text>
+          </svg>
+          <figcaption><b>Step 6.</b> Measure the highest switch you would use daily and the lowest socket. Both have to sit inside the reach band, which is the same 380 to 1220 mm for everyone who is not standing.</figcaption>
+        </figure>
+        <figure class="step">
+          <svg viewBox="0 0 240 150" role="img" aria-label="Step seven: a stair in section, with the riser and the tread marked." font-family="system-ui, sans-serif">
+            <rect x="0" y="0" width="240" height="150" fill="#fffdf8" />
+            <path d="M20,130 L20,105 L70,105 L70,80 L120,80 L120,55 L170,55 L170,30 L220,30" fill="none" stroke="#202b29" stroke-width="3" />
+            <line x1="70" y1="80" x2="70" y2="105" stroke="#9c1c1c" stroke-width="2" marker-start="url(#a1)" marker-end="url(#a1)" />
+            <text x="76" y="98" font-size="10" fill="#9c1c1c">riser</text>
+            <line x1="70" y1="112" x2="120" y2="112" stroke="#156c60" stroke-width="2" marker-start="url(#a1)" marker-end="url(#a1)" />
+            <text x="95" y="126" text-anchor="middle" font-size="10" fill="#156c60">tread</text>
+          </svg>
+          <figcaption><b>Step 7.</b> Measure one riser and one tread on the main stair. A stair too steep to rebuild is a house you cannot adapt, and this is the cheapest number to take that tells you.</figcaption>
+        </figure>
       </div>
       <p class="muted">
         <svg width="0" height="0" aria-hidden="true" focusable="false"><defs><marker id="a1" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M4,0 L4,8 M0,4 L8,4" stroke="#9c1c1c" stroke-width="1.2" fill="none" /></marker></defs></svg>
@@ -82,9 +118,15 @@
       <h2>The tools, and whether you have them</h2>
       <p class="lead">
         What a screening needs. Tick what you already own; what is left is your
-        shopping list. Prices are not filled in yet: a price without the listing
-        it came from and the day it was read is not a price, and this page will
-        not print one it cannot show you.
+        shopping list.
+      </p>
+      <p class="muted">
+        Prices were read on 28 December 2026 from ACE Hardware Indonesia's own
+        online catalogue, which is the retailer rather than a marketplace seller,
+        and each one carries the listing, the model and the date it was read. A
+        price without all three does not go on this page: the check refuses it.
+        No repair or replacement price has been sourced yet, and the page says so
+        rather than guessing one.
       </p>
       <div id="tools"></div>
       <div class="box">
@@ -303,10 +345,26 @@
           });
           var price = document.createElement("p");
           price.className = "muted";
-          price.textContent = t.price && t.price.amount
-            ? A.idr(t.price.amount) + ", read " + t.price.read_on
-            : "price not sourced yet";
-          right.append(label, box, price);
+          if (t.price && t.price.amount) {
+            price.append(document.createTextNode(A.idr(t.price.amount) + " · "));
+            var link = document.createElement("a");
+            link.href = t.price.source;
+            link.textContent = t.seller.name;
+            price.append(link);
+            price.append(
+              document.createTextNode(
+                " (" + t.seller.kind + ") · " + (t.model || "") + " · read " + t.price.read_on,
+              ),
+            );
+          } else {
+            price.textContent = "price not sourced yet";
+          }
+          var repair = document.createElement("p");
+          repair.className = "muted";
+          repair.textContent = t.repair && t.repair.amount
+            ? "Repair or replacement: " + A.idr(t.repair.amount) + ", read " + t.repair.read_on
+            : "no repair or replacement price sourced";
+          right.append(label, box, price, repair);
           row.append(left, right);
           toolsHost.appendChild(row);
         });
