@@ -218,3 +218,31 @@ footer {
   font-size: 13px;
   color: var(--mu);
 }
+
+.badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--ac);
+  color: var(--bg);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.relation {
+  font-size: 14px;
+  color: var(--mu);
+  border-left: 3px solid var(--ln);
+  padding-left: 10px;
+  margin: 8px 0;
+}
+.relation.rel-conflict {
+  border-left-color: var(--bad);
+  color: var(--bad);
+}
+.relation.rel-weaker {
+  border-left-color: var(--warn);
+}

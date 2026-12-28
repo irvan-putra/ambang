@@ -50,14 +50,25 @@ project cannot afford.
 
 ## Which rules, and which country
 
-The dimensions are the 2010 ADA Standards (a United States standard for public
-accommodation), plus the visitability minimum and England's Approved Document M
-entrance-storey requirement. None of them binds a private house anywhere, and
-**Indonesia's own dimensional requirements are not here**: they live in the
-annexes of Permen PUPR 14/2017, which this version did not read. A house built
-to these numbers is built to a stricter spec than any law asks of it, and to a
-spec written somewhere else. The `spec/` page says so at the top, and the index
-carries a table of what each standard covers.
+Two sets, and the order between them is settled: **international as the minimum
+quality, Indonesia wherever it adds a check**.
+
+- The international set is the 2010 ADA Standards (a United States standard for
+  public accommodation), plus the visitability minimum, England's Approved
+  Document M entrance-storey requirement, and the ADA's stair and handrail
+  clauses. None of them binds a private house anywhere.
+- The Indonesian set is the annexes of Permen PUPR 14/2017: Lampiran I for the
+  universal design principles and the basic space dimensions, Lampiran II for
+  the accessibility requirements, Lampiran III for the facilities. It is added
+  beside the international set, never in place of it.
+
+Every Indonesian line says which of five things it is: it **adds** a check the
+international set does not make, it **tightens** an international number, it
+**repeats** one, it is **weaker** than one, or it **contradicts** one. Two
+contradict: an indoor ramp may be 1:10 in Indonesia where the ADA stops at 1:12,
+and an Indonesian handrail sits at 800 mm where the ADA asks 865 to 965 mm. One
+is weaker: an ordinary door may be 800 mm in Indonesia against the ADA's 815 mm.
+Those three are the lines to read before building to either.
 
 ## What this is not yet
 

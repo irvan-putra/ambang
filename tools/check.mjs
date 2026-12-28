@@ -21,6 +21,7 @@ const spec = sandbox.window.AMBANG.spec;
 const problems = [];
 const seen = new Set();
 const kinds = new Set(["min", "max", "ratio", "bool", "note"]);
+const relations = new Set(["adds", "tighter", "weaker", "same", "conflict"]);
 let scored = 0;
 
 if (!spec || !Array.isArray(spec.groups) || !spec.groups.length) {
@@ -47,6 +48,18 @@ if (!spec || !Array.isArray(spec.groups) || !spec.groups.length) {
     }
     if (item.kind === "ratio" && !(item.value > 1)) {
       problems.push(`${where}: a ratio is written 1:N with N greater than 1`);
+    }
+    if (item.origin === "id") {
+      if (!relations.has(item.relation)) {
+        problems.push(`${where}: an Indonesian entry must say its relation to the international set`);
+      }
+      if (!item.note) problems.push(`${where}: an Indonesian entry must say what it adds, tightens or contradicts`);
+      if (item.relation !== "adds" && !item.beside) {
+        problems.push(`${where}: name the international item it sits beside`);
+      }
+      if (item.beside && !seen.has(item.beside)) {
+        problems.push(`${where}: sits beside ${item.beside}, which is not in the spec`);
+      }
     }
     if (item.kind !== "bool" && item.kind !== "ratio" && !item.unit) {
       problems.push(`${where}: no unit`);

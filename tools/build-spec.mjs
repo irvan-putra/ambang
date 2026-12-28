@@ -33,12 +33,17 @@ function requirement(item) {
 
 const out = [];
 spec.groups.forEach((g) => {
-  out.push(`        <h2>${esc(g.title)}</h2>`);
+  out.push(`        <h2 id="${esc(g.id)}">${esc(g.title)}</h2>`);
+  if (g.intro) out.push(`        <p class="muted">${esc(g.intro)}</p>`);
   g.items.forEach((item) => {
     out.push('        <div class="item">');
-    out.push(`          <h4>${esc(item.label)}</h4>`);
+    const badge = item.origin === "id" ? ' <span class="badge">Indonesia</span>' : "";
+    out.push(`          <h4>${esc(item.label)}${badge}</h4>`);
     out.push(`          <p><span class="req">${esc(requirement(item))}</span></p>`);
     out.push(`          <p class="muted">${esc(item.ask)}</p>`);
+    if (item.note) {
+      out.push(`          <p class="relation rel-${esc(item.relation)}">${esc(item.note)}</p>`);
+    }
     if (item.source) {
       out.push(
         `          <p class="src"><a href="${esc(item.source.url)}">${esc(item.source.std)}, ${esc(item.source.clause)}</a></p>`,
