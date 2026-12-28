@@ -107,6 +107,37 @@ tools.forEach((t) => {
   }
 });
 
+/* the tool list and the form are content, so they are in the HTML, not only
+ * built by the page script: a reader with JavaScript off must see the prices */
+const screenHtml = existsSync(join(root, "screen/index.html"))
+  ? readFileSync(join(root, "screen/index.html"), "utf8")
+  : "";
+if (!screenHtml.includes("<!-- tools:begin -->") || !screenHtml.includes("<!-- form:begin -->")) {
+  problems.push("screen/index.html has lost its tools or form markers, so the static list cannot be built");
+}
+if (/<div id="(tools|form)"><\/div>/.test(screenHtml)) {
+  problems.push("screen/index.html renders the tools or the form only in JavaScript: write them into the HTML");
+}
+const sen = (n) => new Intl.NumberFormat("id-ID").format(n);
+tools.forEach((t) => {
+  if (!(t.price && typeof t.price.amount === "number" && t.price.amount > 0)) return;
+  if (!screenHtml.includes(sen(t.price.amount))) {
+    problems.push(`screen/index.html does not carry the price for ${t.id} (${sen(t.price.amount)})`);
+  }
+  if (!screenHtml.includes(t.price.source)) {
+    problems.push(`screen/index.html does not carry the listing link for ${t.id}`);
+  }
+  if (!screenHtml.includes(t.model)) {
+    problems.push(`screen/index.html does not carry the model for ${t.id}`);
+  }
+  if (!screenHtml.includes(t.price.read_on)) {
+    problems.push(`screen/index.html does not carry the read date for ${t.id}`);
+  }
+});
+if (!screenHtml.includes('data-item="door-clear"')) {
+  problems.push("screen/index.html has no static requirement rows: the form is JavaScript-only");
+}
+
 ["index.html", "spec/index.html", "screen/index.html", "journey/index.html"].forEach((page) => {
   if (!existsSync(join(root, page))) problems.push(`missing page: ${page}`);
 });

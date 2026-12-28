@@ -128,7 +128,80 @@
         No repair or replacement price has been sourced yet, and the page says so
         rather than guessing one.
       </p>
-      <div id="tools"></div>
+      <!-- tools:begin -->
+        <div class="row" data-tool="tape">
+          <div>
+            <h4>Tape measure, 5 m</h4>
+            <p class="muted">Every width in the list. A 3 m tape will not span a room or a ramp run.</p>
+          </div>
+          <div>
+            <label for="tool-tape">I have this</label>
+            <input type="checkbox" id="tool-tape" />
+            <p class="muted">Rp 51.900 · <a href="https://acehardware.co.id/products/tekiro-meteran-transparan-5m">ACE Hardware Indonesia</a> (official store) · Tekiro Meteran Transparan 5M · read 2026-12-28</p>
+            <p class="muted">no repair or replacement price sourced</p>
+          </div>
+        </div>
+        <div class="row" data-tool="level">
+          <div>
+            <h4>Spirit level, 600 mm</h4>
+            <p class="muted">Ramp and floor slopes, where a tape alone cannot tell you the rise. A phone's level does the same job for nothing.</p>
+          </div>
+          <div>
+            <label for="tool-level">I have this</label>
+            <input type="checkbox" id="tool-level" />
+            <p class="muted">Rp 139.900 · <a href="https://acehardware.co.id/products/ace-i-beam-level-aluminum-600mm">ACE Hardware Indonesia</a> (official store) · ACE I Beam Level Aluminum 600MM · read 2026-12-28</p>
+            <p class="muted">no repair or replacement price sourced</p>
+          </div>
+        </div>
+        <div class="row" data-tool="ladder">
+          <div>
+            <h4>Step ladder, 4 steps</h4>
+            <p class="muted">The highest switch and the top of a door frame.</p>
+          </div>
+          <div>
+            <label for="tool-ladder">I have this</label>
+            <input type="checkbox" id="tool-ladder" />
+            <p class="muted">Rp 859.900 · <a href="https://acehardware.co.id/products/alexander-tangga-alum-asl-h-4step110cm">ACE Hardware Indonesia</a> (official store) · Alexander Tangga Alum ASL-H 4Step (110 cm) · read 2026-12-28</p>
+            <p class="muted">no repair or replacement price sourced</p>
+          </div>
+        </div>
+        <div class="row" data-tool="grab-bar">
+          <div>
+            <h4>Grab bar, 36 inch</h4>
+            <p class="muted">Not for measuring: the cheapest thing that makes a bathroom usable now, and the thing a screening tells you to buy.</p>
+          </div>
+          <div>
+            <label for="tool-grab-bar">I have this</label>
+            <input type="checkbox" id="tool-grab-bar" />
+            <p class="muted">Rp 429.900 · <a href="https://acehardware.co.id/products/ace-white-coated-grab-bar-36in">ACE Hardware Indonesia</a> (official store) · ACE White Coated Grab Bar 36IN · read 2026-12-28</p>
+            <p class="muted">no repair or replacement price sourced</p>
+          </div>
+        </div>
+        <div class="row" data-tool="masonry-bits">
+          <div>
+            <h4>Masonry drill bit set</h4>
+            <p class="muted">Fixing a grab bar into a tiled masonry wall. The bits are what a household never has; the drill it goes in usually already exists.</p>
+          </div>
+          <div>
+            <label for="tool-masonry-bits">I have this</label>
+            <input type="checkbox" id="tool-masonry-bits" />
+            <p class="muted">Rp 79.900 · <a href="https://acehardware.co.id/products/ace-masonry-concrete-drill-bits-set-5s-1">ACE Hardware Indonesia</a> (official store) · ACE Masonry Concrete Drill Bits Set 5S · read 2026-12-28</p>
+            <p class="muted">no repair or replacement price sourced</p>
+          </div>
+        </div>
+        <div class="row" data-tool="square">
+          <div>
+            <h4>Something with a right angle</h4>
+            <p class="muted">Judging a door at 90 degrees, which is how the clear opening is measured. A sheet of A4 paper has four right angles and costs nothing.</p>
+          </div>
+          <div>
+            <label for="tool-square">I have this</label>
+            <input type="checkbox" id="tool-square" />
+            <p class="muted">price not sourced yet</p>
+            <p class="muted">no repair or replacement price sourced</p>
+          </div>
+        </div>
+      <!-- tools:end -->
       <div class="box">
         <p class="muted" id="summary" aria-live="polite">Nothing measured yet.</p>
         <p class="muted">
@@ -139,13 +212,898 @@
       <noscript>
         <div class="box">
           <p>
-            This page needs JavaScript to take measurements: it has no server to
-            send them to. <a href="../spec/">The spec</a> is static and readable
-            without it, and it is the same list.
+            Everything on this page reads without JavaScript: the tools, their
+            prices, every requirement and the clause it comes from. Only the
+            tally and the saved answers need it, and nothing is sent anywhere.
+            <a href="../spec/">The spec</a> is the same list on its own page.
           </p>
         </div>
       </noscript>
-      <div id="form"></div>
+      <!-- form:begin -->
+        <h2 id="group-approach">Getting to the door</h2>
+        <div class="item" data-item="route-width">
+          <div class="row">
+            <div>
+              <h4>Clear width of the path to the door</h4>
+              <p class="muted">Requires 915 mm or more. The narrowest clear width on the way in, in millimetres. A shoe rack makes a corridor narrower than the corridor.</p>
+            </div>
+            <div>
+              <label for="in-route-width">Measured (mm)</label>
+              <input type="number" id="in-route-width" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-route-width">If it fails, what would fixing it be?</label>
+          <select id="fix-route-width">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch04/">ADA 2010, 403.5.1</a></p>
+        </div>
+        <div class="item" data-item="route-slope">
+          <div class="row">
+            <div>
+              <h4>Running slope of that path</h4>
+              <p class="muted">Requires 1 : 20 or flatter. Enter N: a path that rises 1 unit in 20 is 20. Anything steeper is a ramp.</p>
+            </div>
+            <div>
+              <label for="in-route-slope">Measured N</label>
+              <input type="number" id="in-route-slope" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-route-slope">If it fails, what would fixing it be?</label>
+          <select id="fix-route-slope">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch04/">ADA 2010, 403.3</a></p>
+        </div>
+        <div class="item" data-item="route-cross">
+          <div class="row">
+            <div>
+              <h4>Cross slope of that path</h4>
+              <p class="muted">Requires 1 : 48 or flatter. Enter N for the slope across the direction of travel, which is what tips a wheelchair towards the drain.</p>
+            </div>
+            <div>
+              <label for="in-route-cross">Measured N</label>
+              <input type="number" id="in-route-cross" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-route-cross">If it fails, what would fixing it be?</label>
+          <select id="fix-route-cross">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch04/">ADA 2010, 403.3</a></p>
+        </div>
+        <div class="item" data-item="entry-step">
+          <div class="row">
+            <div>
+              <h4>An entrance with no step at all</h4>
+              <p class="muted">Requires a yes. Can someone in a wheelchair get in without a threshold, a step or a lip at any entrance?</p>
+            </div>
+            <div>
+              <label for="in-entry-step">Measured</label>
+              <select id="in-entry-step">
+                <option value="">not seen</option>
+                <option value="yes">yes</option>
+                <option value="no">no</option>
+              </select>
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-entry-step">If it fails, what would fixing it be?</label>
+          <select id="fix-entry-step">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://ncil.org/visitability/about-visitability/">Visitability, Feature 1</a></p>
+        </div>
+        <h2 id="group-doors">Doors</h2>
+        <div class="item" data-item="door-clear">
+          <div class="row">
+            <div>
+              <h4>Clear opening of the narrowest door</h4>
+              <p class="muted">Requires 815 mm or more. Measured with the door open 90 degrees, from the face of the door to the stop. A 900 mm frame is not an 815 mm opening once the leaf is in it.</p>
+            </div>
+            <div>
+              <label for="in-door-clear">Measured (mm)</label>
+              <input type="number" id="in-door-clear" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-door-clear">If it fails, what would fixing it be?</label>
+          <select id="fix-door-clear">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch04/">ADA 2010, 404.2.3</a></p>
+        </div>
+        <div class="item" data-item="door-hall">
+          <div class="row">
+            <div>
+              <h4>Doors and halls wide enough to reach the rooms and the WC</h4>
+              <p class="muted">Requires a yes. Walk the route from the entrance to the main rooms and the WC. Does every door and hall on it take the 815 mm opening without a pinch point?</p>
+            </div>
+            <div>
+              <label for="in-door-hall">Measured</label>
+              <select id="in-door-hall">
+                <option value="">not seen</option>
+                <option value="yes">yes</option>
+                <option value="no">no</option>
+              </select>
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-door-hall">If it fails, what would fixing it be?</label>
+          <select id="fix-door-hall">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://assets.publishing.service.gov.uk/media/5a7f8a82ed915d74e622b17b/BR_PDF_AD_M1_2015_with_2016_amendments_V3.pdf">Approved Document M, M4(1), 1.15 to 1.17</a></p>
+        </div>
+        <h2 id="group-levels">Steps, thresholds and ramps</h2>
+        <div class="item" data-item="level-vertical">
+          <div class="row">
+            <div>
+              <h4>Largest vertical change in level</h4>
+              <p class="muted">Requires 6.4 mm or less. A lip up to a quarter inch may be vertical. Measure the worst one on the route.</p>
+            </div>
+            <div>
+              <label for="in-level-vertical">Measured (mm)</label>
+              <input type="number" id="in-level-vertical" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-level-vertical">If it fails, what would fixing it be?</label>
+          <select id="fix-level-vertical">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch03/">ADA 2010, 303.2</a></p>
+        </div>
+        <div class="item" data-item="level-bevel">
+          <div class="row">
+            <div>
+              <h4>Largest change in level that is bevelled</h4>
+              <p class="muted">Requires 13 mm or less. Above a quarter inch, up to half an inch, the edge has to be bevelled no steeper than 1:2. Above 13 mm it needs a ramp.</p>
+            </div>
+            <div>
+              <label for="in-level-bevel">Measured (mm)</label>
+              <input type="number" id="in-level-bevel" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-level-bevel">If it fails, what would fixing it be?</label>
+          <select id="fix-level-bevel">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch03/">ADA 2010, 303.3</a></p>
+        </div>
+        <div class="item" data-item="ramp-slope">
+          <div class="row">
+            <div>
+              <h4>Steepest ramp on the route</h4>
+              <p class="muted">Requires 1 : 12 or flatter. Enter N. A 1:12 ramp needs 7.2 m of run for a 600 mm step, which is why the ramp is usually the expensive part.</p>
+            </div>
+            <div>
+              <label for="in-ramp-slope">Measured N</label>
+              <input type="number" id="in-ramp-slope" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-ramp-slope">If it fails, what would fixing it be?</label>
+          <select id="fix-ramp-slope">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch04/">ADA 2010, 405.2</a></p>
+        </div>
+        <div class="item" data-item="ramp-rise">
+          <div class="row">
+            <div>
+              <h4>Rise of a single ramp run</h4>
+              <p class="muted">Requires 760 mm or less. A run may not rise more than 760 mm without a landing.</p>
+            </div>
+            <div>
+              <label for="in-ramp-rise">Measured (mm)</label>
+              <input type="number" id="in-ramp-rise" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-ramp-rise">If it fails, what would fixing it be?</label>
+          <select id="fix-ramp-rise">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch04/">ADA 2010, 405.6</a></p>
+        </div>
+        <div class="item" data-item="ramp-landing">
+          <div class="row">
+            <div>
+              <h4>Landing at the top and bottom of a ramp</h4>
+              <p class="muted">Requires 1525 mm or more. Level landing length in the direction of travel.</p>
+            </div>
+            <div>
+              <label for="in-ramp-landing">Measured (mm)</label>
+              <input type="number" id="in-ramp-landing" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-ramp-landing">If it fails, what would fixing it be?</label>
+          <select id="fix-ramp-landing">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch04/">ADA 2010, 405.7</a></p>
+        </div>
+        <h2 id="group-space">Turning, standing and reaching</h2>
+        <div class="item" data-item="turning-space">
+          <div class="row">
+            <div>
+              <h4>Turning circle</h4>
+              <p class="muted">Requires 1525 mm or more. The diameter of clear floor you can turn a wheelchair in. In practice the bathroom floor in front of the basin is where a house fails this.</p>
+            </div>
+            <div>
+              <label for="in-turning-space">Measured (mm)</label>
+              <input type="number" id="in-turning-space" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-turning-space">If it fails, what would fixing it be?</label>
+          <select id="fix-turning-space">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch03/">ADA 2010, 304.3.1</a></p>
+        </div>
+        <div class="item" data-item="clear-floor">
+          <div class="row">
+            <div>
+              <h4>Clear floor space at the basin, WC, counter or wardrobe</h4>
+              <p class="muted">Requires 760 mm or more. The short side of the clear rectangle, 760 by 1220 mm. Enter the short side, and note the long side if it is tight.</p>
+            </div>
+            <div>
+              <label for="in-clear-floor">Measured (mm)</label>
+              <input type="number" id="in-clear-floor" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-clear-floor">If it fails, what would fixing it be?</label>
+          <select id="fix-clear-floor">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch03/">ADA 2010, 305.3</a></p>
+        </div>
+        <div class="item" data-item="reach-high">
+          <div class="row">
+            <div>
+              <h4>Highest switch, socket or handle that matters</h4>
+              <p class="muted">Requires 1220 mm or less. Height above the floor of the highest control you would need daily.</p>
+            </div>
+            <div>
+              <label for="in-reach-high">Measured (mm)</label>
+              <input type="number" id="in-reach-high" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-reach-high">If it fails, what would fixing it be?</label>
+          <select id="fix-reach-high">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch03/">ADA 2010, 308.2.1</a></p>
+        </div>
+        <div class="item" data-item="reach-low">
+          <div class="row">
+            <div>
+              <h4>Lowest switch, socket or handle that matters</h4>
+              <p class="muted">Requires 380 mm or more. Height above the floor of the lowest one.</p>
+            </div>
+            <div>
+              <label for="in-reach-low">Measured (mm)</label>
+              <input type="number" id="in-reach-low" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-reach-low">If it fails, what would fixing it be?</label>
+          <select id="fix-reach-low">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch03/">ADA 2010, 308.2.1</a></p>
+        </div>
+        <div class="item" data-item="carpet">
+          <div class="row">
+            <div>
+              <h4>Carpet pile height</h4>
+              <p class="muted">Requires 13 mm or less. Measured to the backing. Soft padding under it is what raises the force needed to roll.</p>
+            </div>
+            <div>
+              <label for="in-carpet">Measured (mm)</label>
+              <input type="number" id="in-carpet" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-carpet">If it fails, what would fixing it be?</label>
+          <select id="fix-carpet">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch03/">ADA 2010, 302.2</a></p>
+        </div>
+        <h2 id="group-stairs">Stairs and handrails</h2>
+        <div class="item" data-item="stair-riser">
+          <div class="row">
+            <div>
+              <h4>Riser height on a stair</h4>
+              <p class="muted">Requires 180 mm or less. The tallest riser on the stair. The same clause sets a floor of 100 mm, and asks for uniform risers and treads across a flight.</p>
+            </div>
+            <div>
+              <label for="in-stair-riser">Measured (mm)</label>
+              <input type="number" id="in-stair-riser" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-stair-riser">If it fails, what would fixing it be?</label>
+          <select id="fix-stair-riser">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch05/">ADA 2010, 504.2</a></p>
+        </div>
+        <div class="item" data-item="stair-tread">
+          <div class="row">
+            <div>
+              <h4>Tread depth on a stair</h4>
+              <p class="muted">Requires 280 mm or more. The shallowest tread, measured from nosing to nosing.</p>
+            </div>
+            <div>
+              <label for="in-stair-tread">Measured (mm)</label>
+              <input type="number" id="in-stair-tread" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-stair-tread">If it fails, what would fixing it be?</label>
+          <select id="fix-stair-tread">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch05/">ADA 2010, 504.2</a></p>
+        </div>
+        <div class="item" data-item="handrail-height">
+          <div class="row">
+            <div>
+              <h4>Height of a handrail</h4>
+              <p class="muted">Requires 865 mm or more. Top of the gripping surface above the stair nosing or ramp surface. The same clause sets the top at 965 mm, so a rail has to land between the two.</p>
+            </div>
+            <div>
+              <label for="in-handrail-height">Measured (mm)</label>
+              <input type="number" id="in-handrail-height" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-handrail-height">If it fails, what would fixing it be?</label>
+          <select id="fix-handrail-height">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch05/">ADA 2010, 505.4</a></p>
+        </div>
+        <h2 id="group-bathroom">The bathroom</h2>
+        <div class="item" data-item="wc-main-floor">
+          <div class="row">
+            <div>
+              <h4>A bathroom on the main floor you can get into in a wheelchair</h4>
+              <p class="muted">Requires a yes. Not a powder room you cannot turn in: a WC you can enter, close the door behind you and turn in.</p>
+            </div>
+            <div>
+              <label for="in-wc-main-floor">Measured</label>
+              <select id="in-wc-main-floor">
+                <option value="">not seen</option>
+                <option value="yes">yes</option>
+                <option value="no">no</option>
+              </select>
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-wc-main-floor">If it fails, what would fixing it be?</label>
+          <select id="fix-wc-main-floor">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://ncil.org/visitability/about-visitability/">Visitability, Feature 3</a></p>
+        </div>
+        <div class="item" data-item="wc-entrance-storey">
+          <div class="row">
+            <div>
+              <h4>A WC on the entrance storey</h4>
+              <p class="muted">Requires a yes. England's M4(1) asks for a room containing a WC on the storey you enter on, with clear space to reach it.</p>
+            </div>
+            <div>
+              <label for="in-wc-entrance-storey">Measured</label>
+              <select id="in-wc-entrance-storey">
+                <option value="">not seen</option>
+                <option value="yes">yes</option>
+                <option value="no">no</option>
+              </select>
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-wc-entrance-storey">If it fails, what would fixing it be?</label>
+          <select id="fix-wc-entrance-storey">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://assets.publishing.service.gov.uk/media/5a7f8a82ed915d74e622b17b/BR_PDF_AD_M1_2015_with_2016_amendments_V3.pdf">Approved Document M, M4(1), 1.17</a></p>
+        </div>
+        <h2 id="group-record">Things to write down, not score</h2>
+        <div class="item" data-item="storeys">
+          <div class="row">
+            <div>
+              <h4>Storeys, and whether a lift could go in later</h4>
+              <p class="muted">Requires record it. Where a shaft would go, and what it would cost in floor area.</p>
+            </div>
+            <div>
+              <label for="in-storeys">Note</label>
+              <textarea id="in-storeys"></textarea>
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+        </div>
+        <div class="item" data-item="stair">
+          <div class="row">
+            <div>
+              <h4>Riser and tread of the main stair</h4>
+              <p class="muted">Requires record it. A stair too steep to rebuild is a house you cannot adapt. Note the riser and tread, and whether it could be replaced.</p>
+            </div>
+            <div>
+              <label for="in-stair">Note</label>
+              <textarea id="in-stair"></textarea>
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+        </div>
+        <div class="item" data-item="site">
+          <div class="row">
+            <div>
+              <h4>Slope, access from the road, plot width, flood level</h4>
+              <p class="muted">Requires record it. The four things a modification cannot change. Record them first: they eliminate most candidates.</p>
+            </div>
+            <div>
+              <label for="in-site">Note</label>
+              <textarea id="in-site"></textarea>
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+        </div>
+        <h2 id="group-indonesia">What Indonesia adds</h2>
+        <p class="muted">Each line below is a requirement from the annexes of Permen PUPR 14/2017, set beside the international requirement it touches. Where the Indonesian rule is weaker or says the same thing, the line says so instead of adding a second check.</p>
+        <div class="item" data-item="id-door-main">
+          <div class="row">
+            <div>
+              <h4>Main entrance clear opening</h4>
+              <p class="muted">Requires 900 mm or more. The effective clear opening of the main entrance door, in millimetres.</p>
+            </div>
+            <div>
+              <label for="in-id-door-main">Measured (mm)</label>
+              <input type="number" id="in-id-door-main" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-door-main">If it fails, what would fixing it be?</label>
+          <select id="fix-id-door-main">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, A.1 butir 1</a></p>
+        </div>
+        <div class="item" data-item="id-door-other">
+          <div class="row">
+            <div>
+              <h4>Clear opening of every other door</h4>
+              <p class="muted">Requires 800 mm or more. Every door that is not the main entrance, measured the same way.</p>
+            </div>
+            <div>
+              <label for="in-id-door-other">Measured (mm)</label>
+              <input type="number" id="in-id-door-other" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-door-other">If it fails, what would fixing it be?</label>
+          <select id="fix-id-door-other">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, A.1 butir 1</a></p>
+        </div>
+        <div class="item" data-item="id-door-force">
+          <div class="row">
+            <div>
+              <h4>Force to open a door</h4>
+              <p class="muted">Requires 5 kg or less. The pull or push needed on the leaf, in kilograms. A luggage scale hooked to the handle measures it.</p>
+            </div>
+            <div>
+              <label for="in-id-door-force">Measured (kg)</label>
+              <input type="number" id="in-id-door-force" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-door-force">If it fails, what would fixing it be?</label>
+          <select id="fix-id-door-force">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, A.1 butir 2</a></p>
+        </div>
+        <div class="item" data-item="id-corridor-1">
+          <div class="row">
+            <div>
+              <h4>Corridor for one wheelchair user</h4>
+              <p class="muted">Requires 920 mm or more. Effective clear width of the narrowest corridor, in millimetres.</p>
+            </div>
+            <div>
+              <label for="in-id-corridor-1">Measured (mm)</label>
+              <input type="number" id="in-id-corridor-1" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-corridor-1">If it fails, what would fixing it be?</label>
+          <select id="fix-id-corridor-1">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, A.3 butir 1</a></p>
+        </div>
+        <div class="item" data-item="id-corridor-2">
+          <div class="row">
+            <div>
+              <h4>Corridor for two wheelchair users passing</h4>
+              <p class="muted">Requires 1840 mm or more. The width where two wheelchair users can pass each other.</p>
+            </div>
+            <div>
+              <label for="in-id-corridor-2">Measured (mm)</label>
+              <input type="number" id="in-id-corridor-2" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-corridor-2">If it fails, what would fixing it be?</label>
+          <select id="fix-id-corridor-2">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, A.3 butir 2</a></p>
+        </div>
+        <div class="item" data-item="id-selasar">
+          <div class="row">
+            <div>
+              <h4>Covered walkway or veranda</h4>
+              <p class="muted">Requires 1400 mm or more. The clear width of a covered outdoor walkway, if the house has one.</p>
+            </div>
+            <div>
+              <label for="in-id-selasar">Measured (mm)</label>
+              <input type="number" id="in-id-selasar" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-selasar">If it fails, what would fixing it be?</label>
+          <select id="fix-id-selasar">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, A.2 butir 1</a></p>
+        </div>
+        <div class="item" data-item="id-ramp-inside">
+          <div class="row">
+            <div>
+              <h4>Indoor ramp slope</h4>
+              <p class="muted">Requires 1 : 10 or flatter. Enter N for a ramp inside the building.</p>
+            </div>
+            <div>
+              <label for="in-id-ramp-inside">Measured N</label>
+              <input type="number" id="in-id-ramp-inside" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-ramp-inside">If it fails, what would fixing it be?</label>
+          <select id="fix-id-ramp-inside">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, B.2 butir 1</a></p>
+        </div>
+        <div class="item" data-item="id-ramp-outside">
+          <div class="row">
+            <div>
+              <h4>Outdoor ramp slope</h4>
+              <p class="muted">Requires 1 : 12 or flatter. Enter N for a ramp outside the building.</p>
+            </div>
+            <div>
+              <label for="in-id-ramp-outside">Measured N</label>
+              <input type="number" id="in-id-ramp-outside" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-ramp-outside">If it fails, what would fixing it be?</label>
+          <select id="fix-id-ramp-outside">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, B.2 butir 1</a></p>
+        </div>
+        <div class="item" data-item="id-ramp-width">
+          <div class="row">
+            <div>
+              <h4>Effective width of a ramp</h4>
+              <p class="muted">Requires 950 mm or more. 950 mm without a kerb, 1200 mm with one. Enter the width you measured and note which.</p>
+            </div>
+            <div>
+              <label for="in-id-ramp-width">Measured (mm)</label>
+              <input type="number" id="in-id-ramp-width" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-ramp-width">If it fails, what would fixing it be?</label>
+          <select id="fix-id-ramp-width">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, B.2 butir 2</a></p>
+        </div>
+        <div class="item" data-item="id-ramp-landing">
+          <div class="row">
+            <div>
+              <h4>Landing on a long ramp</h4>
+              <p class="muted">Requires 9000 mm or less. The longest run of ramp before a flat landing, in millimetres.</p>
+            </div>
+            <div>
+              <label for="in-id-ramp-landing">Measured (mm)</label>
+              <input type="number" id="in-id-ramp-landing" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-ramp-landing">If it fails, what would fixing it be?</label>
+          <select id="fix-id-ramp-landing">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, B.2 butir 6</a></p>
+        </div>
+        <div class="item" data-item="id-ramp-handrail">
+          <div class="row">
+            <div>
+              <h4>Handrail heights on a ramp</h4>
+              <p class="muted">Requires 800 mm or less. The adult handrail height, with a second rail at 650 mm for children.</p>
+            </div>
+            <div>
+              <label for="in-id-ramp-handrail">Measured (mm)</label>
+              <input type="number" id="in-id-ramp-handrail" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-ramp-handrail">If it fails, what would fixing it be?</label>
+          <select id="fix-id-ramp-handrail">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, B.2 butir 7</a></p>
+        </div>
+        <div class="item" data-item="id-stair-riser">
+          <div class="row">
+            <div>
+              <h4>Riser height on a stair</h4>
+              <p class="muted">Requires 150 mm or more. The shallowest riser on the stair, in millimetres. The rule also sets a ceiling of 180 mm.</p>
+            </div>
+            <div>
+              <label for="in-id-stair-riser">Measured (mm)</label>
+              <input type="number" id="in-id-stair-riser" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-stair-riser">If it fails, what would fixing it be?</label>
+          <select id="fix-id-stair-riser">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, B.1 butir 4</a></p>
+        </div>
+        <div class="item" data-item="id-stair-tread">
+          <div class="row">
+            <div>
+              <h4>Tread depth on a stair</h4>
+              <p class="muted">Requires 300 mm or more. The shallowest tread on the stair, in millimetres.</p>
+            </div>
+            <div>
+              <label for="in-id-stair-tread">Measured (mm)</label>
+              <input type="number" id="in-id-stair-tread" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-stair-tread">If it fails, what would fixing it be?</label>
+          <select id="fix-id-stair-tread">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, B.1 butir 5</a></p>
+        </div>
+        <div class="item" data-item="id-stair-angle">
+          <div class="row">
+            <div>
+              <h4>Steepness of a stair</h4>
+              <p class="muted">Requires 35 deg or less. The angle of the stair in degrees, from a phone level or a carpenter's square.</p>
+            </div>
+            <div>
+              <label for="in-id-stair-angle">Measured (deg)</label>
+              <input type="number" id="in-id-stair-angle" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-stair-angle">If it fails, what would fixing it be?</label>
+          <select id="fix-id-stair-angle">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, B.1 butir 8</a></p>
+        </div>
+        <div class="item" data-item="id-wc-room">
+          <div class="row">
+            <div>
+              <h4>Room inside an accessible toilet</h4>
+              <p class="muted">Requires 1525 mm or more. The short side of the accessible toilet room, which the rule gives as 1525 by 2275 mm.</p>
+            </div>
+            <div>
+              <label for="in-id-wc-room">Measured (mm)</label>
+              <input type="number" id="in-id-wc-room" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-wc-room">If it fails, what would fixing it be?</label>
+          <select id="fix-id-wc-room">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp3-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran III, butir 8</a></p>
+        </div>
+        <div class="item" data-item="id-wc-door">
+          <div class="row">
+            <div>
+              <h4>Clear opening of an accessible toilet door</h4>
+              <p class="muted">Requires 900 mm or more. The accessible WC door, measured with the door open. An ordinary toilet door is 700 mm under the same rule.</p>
+            </div>
+            <div>
+              <label for="in-id-wc-door">Measured (mm)</label>
+              <input type="number" id="in-id-wc-door" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-wc-door">If it fails, what would fixing it be?</label>
+          <select id="fix-id-wc-door">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp3-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran III, butir 10</a></p>
+        </div>
+        <div class="item" data-item="id-wc-turn">
+          <div class="row">
+            <div>
+              <h4>Space between the toilet door and the WC</h4>
+              <p class="muted">Requires 1525 mm or more. Clear distance from the door to the outer face of the WC pan, in millimetres.</p>
+            </div>
+            <div>
+              <label for="in-id-wc-turn">Measured (mm)</label>
+              <input type="number" id="in-id-wc-turn" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-wc-turn">If it fails, what would fixing it be?</label>
+          <select id="fix-id-wc-turn">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp3-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran III, butir 11</a></p>
+        </div>
+        <div class="item" data-item="id-circulation">
+          <div class="row">
+            <div>
+              <h4>Circulation space in the plan</h4>
+              <p class="muted">Requires 30 % or more. Circulation as a percentage of the total space the furniture and the users need.</p>
+            </div>
+            <div>
+              <label for="in-id-circulation">Measured (%)</label>
+              <input type="number" id="in-id-circulation" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-circulation">If it fails, what would fixing it be?</label>
+          <select id="fix-id-circulation">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp1-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran I, B.3</a></p>
+        </div>
+      <!-- form:end -->
       <p class="muted">
         Next: <a href="../journey/">price the modification and the years after</a
         >.
@@ -155,10 +1113,11 @@
     <script src="../assets/tools.js"></script>
     <script src="../assets/ui.js"></script>
     <script>
+      /* The list itself is in the HTML, written at build time. This only wires
+         the inputs to the browser's own storage and keeps the tally. */
       (function () {
         var A = window.AMBANG;
         var state = A.store.get(A.SCREEN_KEY, {});
-        var root = document.getElementById("form");
         var summary = document.getElementById("summary");
 
         function save() {
@@ -183,190 +1142,71 @@
             " to record by hand.";
         }
 
-        A.spec.groups.forEach(function (g) {
-          var h2 = document.createElement("h2");
-          h2.textContent = g.title;
-          root.appendChild(h2);
-          g.items.forEach(function (item) {
-            var rec = state[item.id] || {};
-            var wrap = document.createElement("div");
-            wrap.className = "item";
+        function paint(wrap, item) {
+          var out = wrap.querySelector("[data-verdict]");
+          var v = A.verdict(item, (state[item.id] || {}).measured);
+          out.textContent =
+            v === "pass"
+              ? "passes"
+              : v === "fail"
+                ? "fails"
+                : v === "note"
+                  ? "record by hand"
+                  : "not measured";
+          out.className = v;
+        }
 
-            var row = document.createElement("div");
-            row.className = "row";
+        Array.prototype.forEach.call(document.querySelectorAll("[data-item]"), function (wrap) {
+          var item = A.item(wrap.getAttribute("data-item"));
+          var rec = state[item.id] || {};
+          var field = document.getElementById("in-" + item.id);
 
-            var left = document.createElement("div");
-            var h = document.createElement("h4");
-            h.textContent = item.label;
-            var req = document.createElement("p");
-            req.className = "muted";
-            req.textContent = "Requires " + A.requirement(item) + ". " + item.ask;
-            left.append(h, req);
-
-            var right = document.createElement("div");
-            var label = document.createElement("label");
-            var id = "in-" + item.id;
-            label.setAttribute("for", id);
-            var field;
-            if (item.kind === "note") {
-              label.textContent = "Note";
-              field = document.createElement("textarea");
-              field.value = rec.measured || "";
-              field.addEventListener("input", function () {
-                state[item.id] = { measured: field.value };
-                save();
+          if (item.kind === "note") {
+            field.value = rec.measured || "";
+            field.addEventListener("input", function () {
+              state[item.id] = { measured: field.value };
+              save();
+              paint(wrap, item);
+            });
+          } else if (item.kind === "bool") {
+            field.value = rec.measured || "";
+            field.addEventListener("change", function () {
+              state[item.id] = Object.assign({}, state[item.id], { measured: field.value });
+              save();
+              paint(wrap, item);
+            });
+          } else {
+            field.value = rec.measured === undefined ? "" : rec.measured;
+            field.addEventListener("input", function () {
+              state[item.id] = Object.assign({}, state[item.id], {
+                measured: field.value === "" ? "" : Number(field.value),
               });
-            } else if (item.kind === "bool") {
-              label.textContent = "Measured";
-              field = document.createElement("select");
-              [
-                ["", "not seen"],
-                ["yes", "yes"],
-                ["no", "no"],
-              ].forEach(function (opt) {
-                var o = document.createElement("option");
-                o.value = opt[0];
-                o.textContent = opt[1];
-                field.appendChild(o);
-              });
-              field.value = rec.measured || "";
-              field.addEventListener("change", function () {
-                state[item.id] = Object.assign({}, state[item.id], {
-                  measured: field.value,
-                });
-                save();
-              });
-            } else {
-              label.textContent =
-                item.kind === "ratio" ? "Measured N" : "Measured (" + item.unit + ")";
-              field = document.createElement("input");
-              field.type = "number";
-              field.inputMode = "numeric";
-              field.min = "0";
-              field.step = item.kind === "ratio" ? "1" : "1";
-              field.value = rec.measured === undefined ? "" : rec.measured;
-              field.addEventListener("input", function () {
-                state[item.id] = Object.assign({}, state[item.id], {
-                  measured: field.value === "" ? "" : Number(field.value),
-                });
-                save();
-              });
-            }
-            field.id = id;
-            right.append(label, field);
+              save();
+              paint(wrap, item);
+            });
+          }
 
-            var verdict = document.createElement("p");
-            verdict.className = "muted";
-            function paint() {
-              var v = A.verdict(item, (state[item.id] || {}).measured);
-              verdict.textContent =
-                v === "pass"
-                  ? "passes"
-                  : v === "fail"
-                    ? "fails"
-                    : v === "note"
-                      ? "record by hand"
-                      : "not measured";
-              verdict.className = v;
-            }
-            paint();
+          var fix = document.getElementById("fix-" + item.id);
+          if (fix) {
+            fix.value = rec.fix || "";
+            fix.addEventListener("change", function () {
+              state[item.id] = Object.assign({}, state[item.id], { fix: fix.value });
+              save();
+            });
+          }
 
-            row.append(left, right);
-            wrap.appendChild(row);
-            wrap.appendChild(verdict);
-
-            if (item.kind !== "note") {
-              var fixLabel = document.createElement("label");
-              var fixId = "fix-" + item.id;
-              fixLabel.setAttribute("for", fixId);
-              fixLabel.textContent = "If it fails, what would fixing it be?";
-              var fix = document.createElement("select");
-              fix.id = fixId;
-              [
-                ["", "not decided"],
-                ["cheap", "cheap: a threshold, a handle, a grab bar, a light"],
-                ["expensive", "expensive: a widened opening, a rebuilt bathroom, a ramp with its run"],
-                ["cannot", "cannot be fixed: the site, the storey count, the plot"],
-              ].forEach(function (opt) {
-                var o = document.createElement("option");
-                o.value = opt[0];
-                o.textContent = opt[1];
-                fix.appendChild(o);
-              });
-              fix.value = (state[item.id] || {}).fix || "";
-              fix.addEventListener("change", function () {
-                state[item.id] = Object.assign({}, state[item.id], { fix: fix.value });
-                save();
-              });
-              wrap.append(fixLabel, fix);
-            }
-
-            if (item.source) {
-              var src = document.createElement("p");
-              src.className = "src";
-              var a = document.createElement("a");
-              a.href = item.source.url;
-              a.textContent = item.source.std + ", " + item.source.clause;
-              src.appendChild(a);
-              wrap.appendChild(src);
-            }
-
-            wrap.addEventListener("input", paint);
-            wrap.addEventListener("change", paint);
-            root.appendChild(wrap);
-          });
+          paint(wrap, item);
         });
 
-        /* the tools list, with what the reader already owns */
         var owned = A.store.get("ambang.tools.v1", {});
-        var toolsHost = document.getElementById("tools");
-        (window.AMBANG.tools || []).forEach(function (t) {
-          var row = document.createElement("div");
-          row.className = "row";
-          var left = document.createElement("div");
-          var h = document.createElement("h4");
-          h.textContent = t.name;
-          var p = document.createElement("p");
-          p.className = "muted";
-          p.textContent = t.for;
-          left.append(h, p);
-          var right = document.createElement("div");
-          var label = document.createElement("label");
-          var id = "tool-" + t.id;
-          label.setAttribute("for", id);
-          label.textContent = "I have this";
-          var box = document.createElement("input");
-          box.type = "checkbox";
-          box.id = id;
-          box.checked = !!owned[t.id];
+        Array.prototype.forEach.call(document.querySelectorAll("[data-tool]"), function (row) {
+          var id = row.getAttribute("data-tool");
+          var box = document.getElementById("tool-" + id);
+          box.checked = !!owned[id];
           box.addEventListener("change", function () {
-            owned[t.id] = box.checked;
+            owned[id] = box.checked;
             A.store.set("ambang.tools.v1", owned);
           });
-          var price = document.createElement("p");
-          price.className = "muted";
-          if (t.price && t.price.amount) {
-            price.append(document.createTextNode(A.idr(t.price.amount) + " · "));
-            var link = document.createElement("a");
-            link.href = t.price.source;
-            link.textContent = t.seller.name;
-            price.append(link);
-            price.append(
-              document.createTextNode(
-                " (" + t.seller.kind + ") · " + (t.model || "") + " · read " + t.price.read_on,
-              ),
-            );
-          } else {
-            price.textContent = "price not sourced yet";
-          }
-          var repair = document.createElement("p");
-          repair.className = "muted";
-          repair.textContent = t.repair && t.repair.amount
-            ? "Repair or replacement: " + A.idr(t.repair.amount) + ", read " + t.repair.read_on
-            : "no repair or replacement price sourced";
-          right.append(label, box, price, repair);
-          row.append(left, right);
-          toolsHost.appendChild(row);
         });
 
         renderSummary();
