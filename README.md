@@ -89,18 +89,25 @@ it touches, and none of them is a clash:
 - **two elements**: the two rules want different heights on the same thing, so
   you fit both. The handrail is the only one: a rail at 800 mm and a second
   inside 865 to 965 mm on the same run.
-- **adds**: a check the international set does not make at all, such as door
-  force, corridor width for two wheelchair users passing, or circulation at 30
-  per cent of the space need.
+- **adds**: a check the international set does not make at all, such as stair
+  angle, the distance from the WC door to the pan, or circulation at 30 per cent
+  of the space need.
 
 One line repeats an international number exactly, the outdoor ramp at 1:12.
+
+Two international requirements were added after the Indonesian annexes exposed
+that the list was missing them: opening force on an interior door (ADA 404.2.9,
+5 lbf) and a passing space on a narrow route (ADA 403.5.3, 1525 mm). The
+Indonesian force limit of 5 kg is therefore a **looser** line, and the 1840 mm
+corridor for two wheelchair users is **stricter** than the ADA's passing space.
+The list is 41 scored requirements and 3 to record by hand.
 `tools/check.mjs` tests each stricter, looser and same label against the two
 numbers, so a line cannot claim a relation its numbers do not bear out.
 
 ## What this is not yet
 
-No Indonesian dimensions, no ISO 21542 clause numbers, no cost data of its own:
-every cost in `journey/` is a number you enter. No mortgage, no inflation, no
+No ISO 21542 clause numbers, and no cost data of its own: every cost in
+`journey/` is a number you enter, apart from the five tool prices. No mortgage, no inflation, no
 compounding. The research behind it is at
 [vanipy.com/kaji/house-you-can-age-in](https://vanipy.com/kaji/house-you-can-age-in/).
 
