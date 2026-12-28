@@ -20,16 +20,49 @@ are old. The three parts of it, in the order they came up:
   modification, and the years of living in it, costed together, because a house
   that needs a renovation you cannot afford is not a house you can grow old in.
 
+## What is here
+
+Three static pages, no build step and no backend. Open `index.html` in a
+browser, or read it on GitHub Pages.
+
+- **`spec/`** - the specification as data, one line per measurement, each with
+  the clause it comes from and a link to it. The source is `assets/spec.js`.
+- **`screen/`** - the same list as a form: enter what you measured, get pass or
+  fail, and give each failure a fix class (cheap, expensive, cannot be fixed).
+  It is saved in the browser's local storage and sent nowhere.
+- **`journey/`** - the failures become a modification list you price, then the
+  purchase, the fees, the upkeep and the rent you no longer pay are compared at
+  today's prices, with the arithmetic shown.
+
+`tools/flow.html` is a manual flow test: opened from a local server it seeds one
+screened house into the browser and opens the plan, so you can see the failures
+carried through to the money.
+
+`node tools/check.mjs` checks the specification data: every scored requirement
+needs a number, a unit, and a source with a clause and an https link, and the
+ids have to be unique. `node tools/test.mjs` pins the pass-or-fail rule at each
+boundary and the journey's arithmetic. A wrong dimension is the one failure this
+project cannot afford.
+
+## Which rules, and which country
+
+The dimensions are the 2010 ADA Standards (a United States standard for public
+accommodation), plus the visitability minimum and England's Approved Document M
+entrance-storey requirement. None of them binds a private house anywhere, and
+**Indonesia's own dimensional requirements are not here**: they live in the
+annexes of Permen PUPR 14/2017, which this version did not read. A house built
+to these numbers is built to a stricter spec than any law asks of it, and to a
+spec written somewhere else. The `spec/` page says so at the top, and the index
+carries a table of what each standard covers.
+
 ## What this is not yet
 
-Nothing is built. There is no code in this repository, no specification, no stack
-and no feature list. The research is at
-[vanipy.com/kaji/house-you-can-age-in](https://vanipy.com/kaji/house-you-can-age-in/),
-and this README links it rather than describing it in advance.
+No Indonesian dimensions, no ISO 21542 clause numbers, no cost data of its own:
+every cost in `journey/` is a number you enter. No mortgage, no inflation, no
+compounding. The research behind it is at
+[vanipy.com/kaji/house-you-can-age-in](https://vanipy.com/kaji/house-you-can-age-in/).
 
-The open questions live in the issues, not in prose here. If you are looking for
-what this project has decided, the honest answer today is: the three parts above,
-and nothing else.
+The open questions live in the issues, not in prose here.
 
 ## Contributing
 

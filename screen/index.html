@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>screen a house against the spec</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../">ambang</a><a href="../spec/">the spec</a
+        ><a href="../screen/">screen a house</a><a href="../journey/">the plan</a>
+      </nav>
+      <h1>Screen a house</h1>
+      <p class="lead">
+        Enter what you measured. Leave a field empty and it stays unknown rather
+        than passing: a house with no measurements is not a house that complies.
+        Anything that fails gets a fix class, and the fix classes become the
+        modification list in the plan.
+      </p>
+      <div class="box">
+        <p class="muted" id="summary" aria-live="polite">Nothing measured yet.</p>
+        <p class="muted">
+          Saved in this browser only. Nothing is sent anywhere. The site has no
+          backend.
+        </p>
+      </div>
+      <div id="form"></div>
+      <p class="muted">
+        Next: <a href="../journey/">price the modification and the years after</a
+        >.
+      </p>
+    </main>
+    <script src="../assets/spec.js"></script>
+    <script src="../assets/ui.js"></script>
+    <script>
+      (function () {
+        var A = window.AMBANG;
+        var state = A.store.get(A.SCREEN_KEY, {});
+        var root = document.getElementById("form");
+        var summary = document.getElementById("summary");
+
+        function save() {
+          A.store.set(A.SCREEN_KEY, state);
+          renderSummary();
+        }
+
+        function renderSummary() {
+          var counts = { pass: 0, fail: 0, unknown: 0, note: 0 };
+          A.items().forEach(function (item) {
+            var rec = state[item.id] || {};
+            counts[A.verdict(item, rec.measured)]++;
+          });
+          summary.textContent =
+            counts.pass +
+            " pass, " +
+            counts.fail +
+            " fail, " +
+            counts.unknown +
+            " not measured, " +
+            counts.note +
+            " to record by hand.";
+        }
+
+        A.spec.groups.forEach(function (g) {
+          var h2 = document.createElement("h2");
+          h2.textContent = g.title;
+          root.appendChild(h2);
+          g.items.forEach(function (item) {
+            var rec = state[item.id] || {};
+            var wrap = document.createElement("div");
+            wrap.className = "item";
+
+            var row = document.createElement("div");
+            row.className = "row";
+
+            var left = document.createElement("div");
+            var h = document.createElement("h4");
+            h.textContent = item.label;
+            var req = document.createElement("p");
+            req.className = "muted";
+            req.textContent = "Requires " + A.requirement(item) + ". " + item.ask;
+            left.append(h, req);
+
+            var right = document.createElement("div");
+            var label = document.createElement("label");
+            var id = "in-" + item.id;
+            label.setAttribute("for", id);
+            var field;
+            if (item.kind === "note") {
+              label.textContent = "Note";
+              field = document.createElement("textarea");
+              field.value = rec.measured || "";
+              field.addEventListener("input", function () {
+                state[item.id] = { measured: field.value };
+                save();
+              });
+            } else if (item.kind === "bool") {
+              label.textContent = "Measured";
+              field = document.createElement("select");
+              [
+                ["", "not seen"],
+                ["yes", "yes"],
+                ["no", "no"],
+              ].forEach(function (opt) {
+                var o = document.createElement("option");
+                o.value = opt[0];
+                o.textContent = opt[1];
+                field.appendChild(o);
+              });
+              field.value = rec.measured || "";
+              field.addEventListener("change", function () {
+                state[item.id] = Object.assign({}, state[item.id], {
+                  measured: field.value,
+                });
+                save();
+              });
+            } else {
+              label.textContent =
+                item.kind === "ratio" ? "Measured N" : "Measured (" + item.unit + ")";
+              field = document.createElement("input");
+              field.type = "number";
+              field.inputMode = "numeric";
+              field.min = "0";
+              field.step = item.kind === "ratio" ? "1" : "1";
+              field.value = rec.measured === undefined ? "" : rec.measured;
+              field.addEventListener("input", function () {
+                state[item.id] = Object.assign({}, state[item.id], {
+                  measured: field.value === "" ? "" : Number(field.value),
+                });
+                save();
+              });
+            }
+            field.id = id;
+            right.append(label, field);
+
+            var verdict = document.createElement("p");
+            verdict.className = "muted";
+            function paint() {
+              var v = A.verdict(item, (state[item.id] || {}).measured);
+              verdict.textContent =
+                v === "pass"
+                  ? "passes"
+                  : v === "fail"
+                    ? "fails"
+                    : v === "note"
+                      ? "record by hand"
+                      : "not measured";
+              verdict.className = v;
+            }
+            paint();
+
+            row.append(left, right);
+            wrap.appendChild(row);
+            wrap.appendChild(verdict);
+
+            if (item.kind !== "note") {
+              var fixLabel = document.createElement("label");
+              var fixId = "fix-" + item.id;
+              fixLabel.setAttribute("for", fixId);
+              fixLabel.textContent = "If it fails, what would fixing it be?";
+              var fix = document.createElement("select");
+              fix.id = fixId;
+              [
+                ["", "not decided"],
+                ["cheap", "cheap: a threshold, a handle, a grab bar, a light"],
+                ["expensive", "expensive: a widened opening, a rebuilt bathroom, a ramp with its run"],
+                ["cannot", "cannot be fixed: the site, the storey count, the plot"],
+              ].forEach(function (opt) {
+                var o = document.createElement("option");
+                o.value = opt[0];
+                o.textContent = opt[1];
+                fix.appendChild(o);
+              });
+              fix.value = (state[item.id] || {}).fix || "";
+              fix.addEventListener("change", function () {
+                state[item.id] = Object.assign({}, state[item.id], { fix: fix.value });
+                save();
+              });
+              wrap.append(fixLabel, fix);
+            }
+
+            if (item.source) {
+              var src = document.createElement("p");
+              src.className = "src";
+              var a = document.createElement("a");
+              a.href = item.source.url;
+              a.textContent = item.source.std + ", " + item.source.clause;
+              src.appendChild(a);
+              wrap.appendChild(src);
+            }
+
+            wrap.addEventListener("input", paint);
+            wrap.addEventListener("change", paint);
+            root.appendChild(wrap);
+          });
+        });
+
+        renderSummary();
+      })();
+    </script>
+  </body>
+</html>

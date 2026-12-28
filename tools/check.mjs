@@ -1,0 +1,76 @@
+#!/usr/bin/env node
+/* Check the specification data before anything is published.
+ *
+ * A wrong dimension is the one failure this project cannot afford: it looks
+ * authoritative, it is printed next to a clause number, and somebody builds to
+ * it. So every scored entry must carry a number, a unit and a source with a
+ * clause and an https link, and the ids must be unique.
+ *
+ *   node tools/check.mjs
+ */
+import { readFileSync, existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+import vm from "node:vm";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const sandbox = { window: {} };
+vm.runInNewContext(readFileSync(join(root, "assets/spec.js"), "utf8"), sandbox);
+const spec = sandbox.window.AMBANG.spec;
+
+const problems = [];
+const seen = new Set();
+const kinds = new Set(["min", "max", "ratio", "bool", "note"]);
+let scored = 0;
+
+if (!spec || !Array.isArray(spec.groups) || !spec.groups.length) {
+  problems.push("spec has no groups");
+}
+
+(spec.groups || []).forEach((group) => {
+  if (!group.id || !group.title) problems.push(`group without id or title: ${JSON.stringify(group.title)}`);
+  (group.items || []).forEach((item) => {
+    const where = `${group.id}/${item.id}`;
+    if (!item.id) problems.push(`item without id in ${group.id}`);
+    if (seen.has(item.id)) problems.push(`duplicate id: ${item.id}`);
+    seen.add(item.id);
+    if (!item.label) problems.push(`${where}: no label`);
+    if (!item.ask) problems.push(`${where}: no instruction on what to measure`);
+    if (!kinds.has(item.kind)) problems.push(`${where}: unknown kind ${item.kind}`);
+
+    if (item.kind === "note") return;
+    scored++;
+    if (item.kind === "bool") {
+      /* a yes-or-no requirement carries no number of its own */
+    } else if (typeof item.value !== "number" || !isFinite(item.value) || item.value <= 0) {
+      problems.push(`${where}: value must be a positive number`);
+    }
+    if (item.kind === "ratio" && !(item.value > 1)) {
+      problems.push(`${where}: a ratio is written 1:N with N greater than 1`);
+    }
+    if (item.kind !== "bool" && item.kind !== "ratio" && !item.unit) {
+      problems.push(`${where}: no unit`);
+    }
+    const source = item.source;
+    if (!source) {
+      problems.push(`${where}: no source`);
+    } else {
+      if (!source.std) problems.push(`${where}: source has no standard`);
+      if (!source.clause) problems.push(`${where}: source has no clause`);
+      if (!source.url || !/^https:\/\//.test(source.url)) {
+        problems.push(`${where}: source needs an https link`);
+      }
+    }
+  });
+});
+
+["index.html", "spec/index.html", "screen/index.html", "journey/index.html"].forEach((page) => {
+  if (!existsSync(join(root, page))) problems.push(`missing page: ${page}`);
+});
+
+if (problems.length) {
+  console.error(`${problems.length} problem(s):`);
+  problems.forEach((p) => console.error("  " + p));
+  process.exit(1);
+}
+console.log(`ok: ${scored} scored requirements, ${seen.size - scored} to record by hand, every one with a clause and a link`);

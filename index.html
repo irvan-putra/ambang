@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ambang: a house you can still live in</title>
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="./">ambang</a><a href="spec/">the spec</a
+        ><a href="screen/">screen a house</a><a href="journey/">the plan</a>
+      </nav>
+      <h1>ambang</h1>
+      <p class="lead">
+        A threshold is the thing you step across. This is three tools for a
+        house you can still live in when you are old: the specification to
+        measure against, the screening of a house that is actually for sale, and
+        the money across the purchase, the modification and the years of living
+        there.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <h3>1. The spec, made usable</h3>
+          <p>
+            Every dimension as one line: the requirement, the clause it comes
+            from, and what to measure. Carry it to a viewing.
+          </p>
+          <p><a href="spec/">Open the spec</a></p>
+        </div>
+        <div class="card">
+          <h3>2. Screen what is available</h3>
+          <p>
+            Enter what you measured in a house that is for sale. Each miss is
+            marked as cheap to fix, expensive, or not fixable at all.
+          </p>
+          <p><a href="screen/">Screen a house</a></p>
+        </div>
+        <div class="card">
+          <h3>3. Plan the journey</h3>
+          <p>
+            Price the purchase and the modification you just screened for, then
+            the years after, against the rent you no longer pay.
+          </p>
+          <p><a href="journey/">Open the plan</a></p>
+        </div>
+      </div>
+
+      <h2>Which country's rules these are</h2>
+      <p>
+        This matters more than anything else on the page, because a dimension
+        copied from the wrong standard is a dimension that looks authoritative
+        and is not the rule where you are building.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Standard</th>
+            <th scope="col">Where it applies</th>
+            <th scope="col">What it asks of a private house</th>
+          </tr>
+        </thead>
+        <tbody id="basis"></tbody>
+      </table>
+      <p class="muted">
+        Indonesia's own dimensional requirements are in the annexes of Permen
+        PUPR 14/2017, and this version does not carry them: the annexes were not
+        read, so nothing here claims to be the Indonesian rule. What is here is
+        a spec you can adopt on purpose.
+      </p>
+
+      <h2>What this is not</h2>
+      <ul class="plain">
+        <li>
+          Not an assessment of a person. Universal design keeps a house usable
+          across a wide range of bodies and changes; it does not replace an
+          occupational therapist looking at one person's needs.
+        </li>
+        <li>
+          Not legal or financial advice. Every number you enter is yours, and the
+          arithmetic is shown so you can check it.
+        </li>
+        <li>
+          Not a valuation. Nothing here knows what a house is worth, only what
+          it measures and what a modification you priced would cost.
+        </li>
+      </ul>
+      <p class="muted">
+        The research behind this is at
+        <a href="https://vanipy.com/kaji/house-you-can-age-in/"
+          >vanipy.com/kaji/house-you-can-age-in</a
+        >. Built with AI assistance (Instinct). Not everything has been reviewed
+        by Irvan. See
+        <a href="https://github.com/irvan-putra/ambang/blob/main/AI-DECLARATION.md"
+          >AI-DECLARATION.md</a
+        >.
+      </p>
+    </main>
+    <script src="assets/spec.js"></script>
+    <script src="assets/ui.js"></script>
+    <script>
+      (function () {
+        var tbody = document.getElementById("basis");
+        window.AMBANG.spec.basis.forEach(function (b) {
+          var tr = document.createElement("tr");
+          var a = document.createElement("a");
+          a.href = b.url;
+          a.textContent = b.name;
+          var td1 = document.createElement("td");
+          td1.appendChild(a);
+          var td2 = document.createElement("td");
+          td2.textContent = b.country;
+          var td3 = document.createElement("td");
+          td3.textContent = b.applies;
+          tr.append(td1, td2, td3);
+          tbody.appendChild(tr);
+        });
+      })();
+    </script>
+  </body>
+</html>

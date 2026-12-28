@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- A manual flow test: it seeds the browser with one screened house, then
+     opens the plan so you can see the failures carried through. Open it from a
+     server at the repository root: /tools/flow.html -->
+<!doctype html><meta charset="utf-8" /><script>
+localStorage.setItem(
+  "ambang.screen.v1",
+  JSON.stringify({
+    "door-clear": { measured: 780, fix: "expensive" },
+    "entry-step": { measured: "no", fix: "expensive" },
+    "turning-space": { measured: 1400, fix: "cannot" },
+    "route-width": { measured: 950, fix: "" },
+  }),
+);
+localStorage.setItem("ambang.journey.v1", JSON.stringify({ price: "1000000000", fees: "5", rent: "5000000", maint: "1", rate: "3.9", costs: { "door-clear": 15000000, "entry-step": 40000000, "turning-space": 0 } }));
+location.replace("../journey/");
+</script>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>the spec: every dimension, with its clause</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../">ambang</a><a href="../spec/">the spec</a
+        ><a href="../screen/">screen a house</a><a href="../journey/">the plan</a>
+      </nav>
+      <h1>The spec</h1>
+      <p class="lead">
+        Each line is one measurement a house passes or fails, with the clause it
+        comes from. The numbers are the standards' own. The default set is the
+        2010 ADA Standards, which publish the numbers most legibly, plus the
+        visitability minimum and England's entrance-storey requirement where
+        they say something the ADA does not.
+      </p>
+      <p class="muted">
+        A house built to these numbers is built to a stricter spec than any law
+        asks of a private house, and to a spec written somewhere else. Read
+        <a href="../">which country's rules these are</a> before you rely on it.
+      </p>
+      <div id="spec"></div>
+      <p class="muted">
+        Next: <a href="../screen/">measure a house against it</a>.
+      </p>
+    </main>
+    <script src="../assets/spec.js"></script>
+    <script src="../assets/ui.js"></script>
+    <script>
+      (function () {
+        var A = window.AMBANG;
+        var root = document.getElementById("spec");
+        A.spec.groups.forEach(function (g) {
+          var h2 = document.createElement("h2");
+          h2.textContent = g.title;
+          root.appendChild(h2);
+          g.items.forEach(function (item) {
+            var wrap = document.createElement("div");
+            wrap.className = "item";
+            var h = document.createElement("h4");
+            h.textContent = item.label;
+            var req = document.createElement("p");
+            var span = document.createElement("span");
+            span.className = "req";
+            span.textContent = A.requirement(item);
+            req.appendChild(span);
+            var ask = document.createElement("p");
+            ask.className = "muted";
+            ask.textContent = item.ask;
+            wrap.append(h, req, ask);
+            if (item.source) {
+              var src = document.createElement("p");
+              src.className = "src";
+              var a = document.createElement("a");
+              a.href = item.source.url;
+              a.textContent = item.source.std + ", " + item.source.clause;
+              src.appendChild(a);
+              wrap.appendChild(src);
+            }
+            root.appendChild(wrap);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

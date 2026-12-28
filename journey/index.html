@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>the plan: purchase, modification, and the years after</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../">ambang</a><a href="../spec/">the spec</a
+        ><a href="../screen/">screen a house</a><a href="../journey/">the plan</a>
+      </nav>
+      <h1>The plan</h1>
+      <p class="lead">
+        The purchase, the modification and the years of living there, costed
+        together. Every number below is one you enter; the arithmetic is shown so
+        you can check it. Two of the defaults are assumptions, marked as such,
+        and you should replace them with your own.
+      </p>
+
+      <h2>What you measured</h2>
+      <p class="muted">
+        From <a href="../screen/">the screening</a>. Only the failures appear
+        here, with the fix class you gave them. Enter what each would cost, as a
+        quote you have or an estimate you trust. No cost is filled in for you.
+      </p>
+      <div id="mods"></div>
+
+      <h2>The money</h2>
+      <div class="row">
+        <div>
+          <label for="price">Purchase price</label>
+          <p class="muted">What you would pay for the house, before fees.</p>
+        </div>
+        <div><input type="number" id="price" min="0" step="1000000" value="0" /></div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="fees">Fees on the purchase, percent</label>
+          <p class="muted">
+            Assumption, not a sourced figure: the taxes, notary and agent costs
+            where you buy. Set it to your own number.
+          </p>
+        </div>
+        <div><input type="number" id="fees" min="0" step="0.1" value="5" /></div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="rent">Rent you no longer pay, per month</label>
+          <p class="muted">
+            What living somewhere else would cost you monthly. This is what the
+            house replaces.
+          </p>
+        </div>
+        <div><input type="number" id="rent" min="0" step="500000" value="0" /></div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="maint">Upkeep, percent of price per year</label>
+          <p class="muted">
+            Assumption, not a sourced figure: maintenance, taxes and insurance on
+            a house you own. A common rule of thumb is one percent a year; treat
+            it as a placeholder until you have real bills.
+          </p>
+        </div>
+        <div><input type="number" id="maint" min="0" step="0.1" value="1" /></div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="rate">Withdrawal rate, percent a year</label>
+          <p class="muted">
+            3.9 percent is Morningstar's estimate of the highest safe starting
+            rate for a 30-year horizon at 90 percent success, in its December
+            2025 research. Longer horizons need less.
+          </p>
+        </div>
+        <div><input type="number" id="rate" min="0" step="0.1" value="3.9" /></div>
+      </div>
+
+      <h2 id="result-h">The result</h2>
+      <div class="box out" id="result" aria-live="polite"></div>
+      <p class="muted">
+        What this does not do: it does not compound the house's value, inflate the
+        rent you avoid, or model a mortgage. It compares two numbers at today's
+        prices, which is what makes it checkable by hand.
+      </p>
+      <p class="muted">
+        <a href="https://www.morningstar.com/retirement/whats-safe-retirement-withdrawal-rate-2026"
+          >Morningstar's withdrawal-rate research</a
+        >, and the argument for the whole exercise at
+        <a href="https://vanipy.com/kaji/house-you-can-age-in/"
+          >vanipy.com/kaji/house-you-can-age-in</a
+        >.
+      </p>
+    </main>
+    <script src="../assets/spec.js"></script>
+    <script src="../assets/ui.js"></script>
+    <script>
+      (function () {
+        var A = window.AMBANG;
+        var screen = A.store.get(A.SCREEN_KEY, {});
+        var saved = A.store.get(A.JOURNEY_KEY, {});
+        var fields = ["price", "fees", "rent", "maint", "rate"];
+        var costs = saved.costs || {};
+
+        function num(id) {
+          var v = Number(document.getElementById(id).value);
+          return isFinite(v) ? v : 0;
+        }
+
+        function persist() {
+          var out = { costs: costs };
+          fields.forEach(function (f) {
+            out[f] = document.getElementById(f).value;
+          });
+          A.store.set(A.JOURNEY_KEY, out);
+        }
+
+        /* the modification list, from the screening */
+        var mods = document.getElementById("mods");
+        var failures = A.items().filter(function (item) {
+          var rec = screen[item.id] || {};
+          return A.verdict(item, rec.measured) === "fail";
+        });
+        if (!failures.length) {
+          var p = document.createElement("p");
+          p.className = "muted";
+          p.innerHTML =
+            'Nothing has failed yet, so there is nothing to price. <a href="../screen/">Screen a house</a> first, and any miss will appear here.';
+          mods.appendChild(p);
+        }
+        failures.forEach(function (item) {
+          var rec = screen[item.id] || {};
+          var row = document.createElement("div");
+          row.className = "row";
+          var left = document.createElement("div");
+          var h = document.createElement("h4");
+          h.textContent = item.label;
+          var meta = document.createElement("p");
+          meta.className = "muted";
+          meta.textContent =
+            "Requires " +
+            A.requirement(item) +
+            ", you measured " +
+            rec.measured +
+            ". Fix class: " +
+            (rec.fix || "not decided") +
+            ".";
+          left.append(h, meta);
+          var right = document.createElement("div");
+          var label = document.createElement("label");
+          var id = "cost-" + item.id;
+          label.setAttribute("for", id);
+          label.textContent = "Cost to fix";
+          var input = document.createElement("input");
+          input.type = "number";
+          input.min = "0";
+          input.step = "500000";
+          input.id = id;
+          input.value = costs[item.id] === undefined ? 0 : costs[item.id];
+          input.addEventListener("input", function () {
+            costs[item.id] = Number(input.value) || 0;
+            persist();
+            render();
+          });
+          right.append(label, input);
+          row.append(left, right);
+          mods.appendChild(row);
+        });
+
+        fields.forEach(function (f) {
+          var el = document.getElementById(f);
+          if (saved[f] !== undefined) el.value = saved[f];
+          el.addEventListener("input", function () {
+            persist();
+            render();
+          });
+        });
+
+        function render() {
+          var price = num("price");
+          var fees = num("fees") / 100;
+          var rent = num("rent");
+          var maint = num("maint") / 100;
+          var rate = num("rate") / 100;
+          var modTotal = Object.keys(costs).reduce(function (n, k) {
+            return n + (Number(costs[k]) || 0);
+          }, 0);
+
+          var feesTotal = price * fees;
+          var cashIn = price + feesTotal + modTotal;
+          var upkeep = price * maint;
+          var rentYear = rent * 12;
+          var net = rentYear - upkeep;
+          var portfolioIfRenting = rate > 0 ? rentYear / rate : NaN;
+          var portfolioEquivalent = rate > 0 ? net / rate : NaN;
+          var breakEven = net > 0 ? cashIn / net : NaN;
+
+          var out = document.getElementById("result");
+          out.textContent = "";
+          function line(label, value, note) {
+            var p = document.createElement("p");
+            p.style.margin = "6px 0";
+            var b = document.createElement("strong");
+            b.textContent = value;
+            p.append(document.createTextNode(label + ": "), b);
+            if (note) p.append(document.createTextNode(" " + note));
+            out.appendChild(p);
+          }
+          line(
+            "Cash to get in",
+            A.idr(cashIn),
+            "(price " + A.idr(price) + " + fees " + A.idr(feesTotal) + " + modification " + A.idr(modTotal) + ")"
+          );
+          line("Upkeep a year", A.idr(upkeep), "(your " + num("maint") + " percent)");
+          line("Rent avoided a year", A.idr(rentYear));
+          line(
+            "Net a year against renting",
+            A.idr(net),
+            net < 0 ? "(the house costs more a year than the rent it replaces)" : ""
+          );
+          if (rate > 0) {
+            line(
+              "Portfolio the rent would need",
+              A.idr(portfolioIfRenting),
+              "at " + num("rate") + " percent"
+            );
+            line(
+              "Portfolio the net is worth",
+              A.idr(portfolioEquivalent),
+              "at " + num("rate") + " percent"
+            );
+          }
+          if (isFinite(breakEven)) {
+            line(
+              "Years to break even on the cash",
+              A.num(breakEven, 1),
+              "if nothing else changed"
+            );
+          } else {
+            var w = document.createElement("p");
+            w.className = "warn";
+            w.textContent =
+              "Nothing to break even with yet: either no rent is entered, or the upkeep is as large as the rent.";
+            out.appendChild(w);
+          }
+        }
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
