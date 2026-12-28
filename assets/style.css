@@ -280,6 +280,22 @@ figure.illustration svg {
   border-radius: 10px;
   background: #f7f6f1;
 }
+/* the plan and the cutaway side by side, so they are read against each other;
+ * below the two-column width they stack, plan first, with nothing between them */
+.pair {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+  margin: 24px 0;
+}
+.pair figure {
+  margin: 0;
+}
+@media (min-width: 900px) {
+  .pair {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
 figure.rail-detail {
   max-width: 620px;
   margin-left: auto;

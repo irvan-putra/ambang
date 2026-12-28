@@ -593,14 +593,16 @@
   function figure(p) {
     var g = geom(p);
     return (
+      '<div class="pair">' +
       '<figure class="plan">' + plan(p) +
-      "<figcaption>The worked example, drawn from the requirements in the list below, with the plot, the ramp and the house at one scale. A single-storey plan of " +
-      g.houseW + " by " + g.houseD + " mm on a plot " + (g.plotR - g.plotL) + " by " + (g.plotFront - g.plotBack) +
-      " mm: the corridor is drawn at exactly the clear width the requirement asks, the turning circle at its real diameter, and the ramp at the length its own rule asks for: it is a ramp, not a path, so the 1 in 20 path figure does not apply to it and the ramp lines do. It is a plan of the requirements, not a design of a building.</figcaption></figure>" +
-      '<figure class="rail-detail">' + section() +
-      "<figcaption>The ramp seen end on. The annex asks for two rails, at 650 mm for children and 800 mm for adults; the ADA asks for one between 865 and 965 mm. Both go on, on both sides, so one ramp carries three.</figcaption></figure>" +
+      "<figcaption>A plan of the requirements, not a design of a building: a " +
+      g.houseW + " by " + g.houseD + " mm house on a " + (g.plotR - g.plotL) + " by " + (g.plotFront - g.plotBack) +
+      " mm plot, all at one scale.</figcaption></figure>" +
       '<figure class="illustration">' + elevation(p) +
-      "<figcaption><b>The same house, seen from the front corner.</b> Not an artist's impression: every wall, every opening and every fitting here is the plan's own geometry, projected into a cutaway view, so a wall that moves in the plan moves here too. The two walls nearest you are cut to a plinth so you can see in, and the ramp and its three rails are at their real length and heights. It carries no numbers: the plan above is the one to measure from.</figcaption></figure>"
+      "<figcaption><b>The same house, seen from the front corner.</b> Not an artist's impression: every wall, opening and fitting is the plan's own geometry, projected into a cutaway, so a wall that moves in the plan moves here too. The two nearest walls are cut to a plinth so you can see in, and the ramp and its rails are at their real length and heights. It carries no numbers: the plan is the one to measure from.</figcaption></figure>" +
+      "</div>" +
+      '<figure class="rail-detail">' + section() +
+      "<figcaption>The ramp seen end on. The annex asks for two rails, at 650 mm for children and 800 mm for adults; the ADA asks for one between 865 and 965 mm. Both go on, on both sides, so one ramp carries three.</figcaption></figure>"
     );
   }
 
