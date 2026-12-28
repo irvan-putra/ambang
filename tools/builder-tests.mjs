@@ -135,6 +135,19 @@ case_(
   "which is not a group or a requirement",
 );
 
+// The screening builder's two refusals: no form pages in the tree at all, and an
+// area that names a spec page the tree does not have.
+case_(
+  "a screening builder with no form pages in the tree",
+  "build-screen.mjs",
+  (d) => {
+    const file = join(d, "assets", "pages.js");
+    // The form page and its children are the whole list; without them there is
+    // nothing to build and the builder has to say so rather than write nothing.
+    writeFileSync(file, readFileSync(file, "utf8").replace('id: "form",', 'id: "form-gone",'));
+  },
+  "has no form pages under screen",
+);
 // The harness's own failure path: a case whose expected message is wrong has to
 // be reported, and the run has to exit non-zero because of it.
 if (process.argv.includes("--self-test")) {
