@@ -352,6 +352,36 @@ case_(
   "does not carry the model for",
 );
 
+// The spec's own shapes: a line that asks for two elements, a source with no
+// standard named, and the tree's two ways of being incomplete.
+case_(
+  "a two-element line with nothing said about how it is written",
+  (d) =>
+    spec(
+      d,
+      "Object.assign(window.AMBANG.spec.groups[0].items[0], {relation: 'two-elements', shows: ''});",
+    ),
+  "asks for two elements, so it has to say how it is written",
+);
+case_(
+  "a two-element line still printed as one number",
+  (d) =>
+    spec(
+      d,
+      "Object.assign(window.AMBANG.spec.groups[0].items[0], {relation: 'two-elements', shows: '650 mm'});",
+    ),
+  "still reads as one number",
+);
+case_(
+  "a source with no standard named",
+  (d) => spec(d, "window.AMBANG.spec.groups[0].items[0].source.std = '';"),
+  "source has no standard",
+);
+case_(
+  "a section with no index page",
+  (d) => rmSync(join(d, "spec", "index.html")),
+  "missing page: spec/index.html",
+);
 // The harness's own failure path, which nothing else can reach: a case whose
 // expected message is wrong has to be reported as a failure, and the run has to
 // exit non-zero because of it. A harness that cannot tell you it is broken is
