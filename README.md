@@ -34,6 +34,10 @@ browser, or read it on GitHub Pages.
   purchase, the fees, the upkeep and the rent you no longer pay are compared at
   today's prices, with the arithmetic shown.
 
+`spec/index.html` carries its list as static HTML, generated from the data by
+`node tools/build-spec.mjs`; the same script with `--check` fails when the page
+has gone stale against the data, and that is what CI runs.
+
 `tools/flow.html` is a manual flow test: opened from a local server it seeds one
 screened house into the browser and opens the plan, so you can see the failures
 carried through to the money.
