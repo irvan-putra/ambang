@@ -72,6 +72,16 @@ rule broken instead of leaving the page claiming a pass. With JavaScript off the
 page draws the same plan at the same numbers, because the labels are part of the
 drawing rather than a panel beside it.
 
+**A second building, and a different one.** `data/twin-house.json` holds the twin
+house from recipe-for-buildings, every number with the file and line it was read
+from there; `assets/twin.js` draws its section and measures it against the same
+list, taking each rule by id from `assets/spec.js` so no rule number is typed
+twice; `tools/build-twin.mjs` writes the figure and the table into the page as
+static HTML, with `--check`. It is not the house above: two plots of 6 by 15 m,
+two storeys and a stair, where the plan is one storey with no stair at all. The
+house passed its own design recipe's gate and still fails fourteen of the lines
+here, which is the point of showing it.
+
 **Prices.** Every price carries the listing it came from and the day it was read,
 or it stays empty and the page says "not sourced yet". `tools/check.mjs` refuses
 a price with no https source or no date, which is why the tool list currently

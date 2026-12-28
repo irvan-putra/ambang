@@ -493,8 +493,10 @@
       .map(function (r) {
         return (
           '<tr class="' + (r[4] ? "pass" : "fail") + '" data-check="' + r[0] + '">' +
-          "<td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td><td>" + esc(r[3]) + "</td>" +
-          "<td>" + (r[4] ? "pass" : "fail") + "</td></tr>"
+          "<td>" + esc(r[1]) + "</td>" +
+          '<td data-label="Here">' + esc(r[2]) + "</td>" +
+          '<td data-label="The rule">' + esc(r[3]) + "</td>" +
+          '<td data-label="State">' + (r[4] ? "pass" : "fail") + "</td></tr>"
         );
       })
       .join("");
