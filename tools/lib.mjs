@@ -72,3 +72,43 @@ export function build(page, blocks, { ok, stale }) {
   writeFileSync(file, after);
   console.log(ok);
 }
+
+/* a page's requirements, in its own order, gathered into the sections they come
+ * from: a page takes whole groups and single items, and a section's heading is
+ * left out when the page is already named after it */
+export function sectionsFor(page, spec) {
+  const groupById = new Map(spec.groups.map((g) => [g.id, g]));
+  const groupOf = new Map();
+  spec.groups.forEach((g) => g.items.forEach((i) => groupOf.set(i.id, g)));
+
+  const out = [];
+  const seen = new Map();
+  for (const take of page.take) {
+    const g = groupById.get(take) || groupOf.get(take);
+    if (!g) throw new Error(`${page.id} takes ${take}, which is not a group or a requirement`);
+    if (!seen.has(g.id)) {
+      const section = { group: g, items: [], heading: g.title !== page.title };
+      seen.set(g.id, section);
+      out.push(section);
+    }
+    if (groupById.has(take)) seen.get(g.id).items.push(...g.items);
+    else seen.get(g.id).items.push(g.items.find((i) => i.id === take));
+  }
+  return out;
+}
+
+/* the tab title comes from the tree too, so a page renamed in assets/pages.js
+ * does not keep its old name in the browser tab */
+export function title(page, text, { ok, stale }) {
+  const file = join(root, page);
+  const before = readFileSync(file, "utf8");
+  const after = before.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(text)}</title>`);
+  if (process.argv.includes("--check")) {
+    if (after !== before) {
+      console.error(`${stale}: run node ${process.argv[1].replace(root + "/", "")}`);
+      process.exit(1);
+    }
+    return;
+  }
+  if (after !== before) writeFileSync(file, after);
+}

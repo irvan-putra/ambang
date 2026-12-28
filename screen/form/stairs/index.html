@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The stair · ambang</title>
+    <link rel="stylesheet" href="../../../assets/style.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../../../">ambang</a><a href="../../../spec/">the spec</a
+        ><a href="../../../screen/">screen a house</a><a href="../../../journey/">the plan</a
+        ><a href="../../../spec/#basis">which country's rules</a>
+      </nav>
+      <!-- head:begin -->
+      <a class="back" href="../">← the form</a>
+      <h1>The stair</h1>
+      <p class="lead">The riser, the tread, the handrail, the stair to write down, and the four Indonesian stair lines: eight rows.</p>
+      <!-- head:end -->
+      <div class="form">
+        <!-- form:begin -->
+        <h2 id="group-stairs">Stairs and handrails</h2>
+        <div class="item" data-item="stair-riser">
+          <div class="row">
+            <div>
+              <h4>Riser height on a stair</h4>
+              <p class="muted">Requires 180 mm or less. The tallest riser on the stair. The same clause sets a floor of 100 mm, and asks for uniform risers and treads across a flight.</p>
+            </div>
+            <div>
+              <label for="in-stair-riser">Measured (mm)</label>
+              <input type="number" id="in-stair-riser" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-stair-riser">If it fails, what would fixing it be?</label>
+          <select id="fix-stair-riser">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch05/">ADA 2010, 504.2</a></p>
+        </div>
+        <div class="item" data-item="stair-tread">
+          <div class="row">
+            <div>
+              <h4>Tread depth on a stair</h4>
+              <p class="muted">Requires 280 mm or more. The shallowest tread, measured from nosing to nosing.</p>
+            </div>
+            <div>
+              <label for="in-stair-tread">Measured (mm)</label>
+              <input type="number" id="in-stair-tread" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-stair-tread">If it fails, what would fixing it be?</label>
+          <select id="fix-stair-tread">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch05/">ADA 2010, 504.2</a></p>
+        </div>
+        <div class="item" data-item="handrail-height">
+          <div class="row">
+            <div>
+              <h4>Height of a handrail</h4>
+              <p class="muted">Requires 865 mm or more. Top of the gripping surface above the stair nosing or ramp surface. The same clause sets the top at 965 mm, so a rail has to land between the two.</p>
+            </div>
+            <div>
+              <label for="in-handrail-height">Measured (mm)</label>
+              <input type="number" id="in-handrail-height" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-handrail-height">If it fails, what would fixing it be?</label>
+          <select id="fix-handrail-height">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch05/">ADA 2010, 505.4</a></p>
+        </div>
+        <h2 id="group-record">Things to write down, not score</h2>
+        <div class="item" data-item="stair">
+          <div class="row">
+            <div>
+              <h4>Riser and tread of the main stair</h4>
+              <p class="muted">Requires record it. A stair too steep to rebuild is a house you cannot adapt. Note the riser and tread, and whether it could be replaced.</p>
+            </div>
+            <div>
+              <label for="in-stair">Note</label>
+              <textarea id="in-stair"></textarea>
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+        </div>
+        <h2 id="group-indonesia">What Indonesia adds</h2>
+        <p class="muted">Each line below is a requirement from the annexes of Permen PUPR 14/2017, set beside the international line it touches. Where Indonesia allows more, the international number is the one to build to, and both are then met.</p>
+        <div class="item" data-item="id-stair-riser">
+          <div class="row">
+            <div>
+              <h4>Riser height on a stair</h4>
+              <p class="muted">Requires 150 mm or more. The shallowest riser on the stair, in millimetres. The rule also sets a ceiling of 180 mm.</p>
+            </div>
+            <div>
+              <label for="in-id-stair-riser">Measured (mm)</label>
+              <input type="number" id="in-id-stair-riser" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-stair-riser">If it fails, what would fixing it be?</label>
+          <select id="fix-id-stair-riser">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, B.1 butir 4</a></p>
+        </div>
+        <div class="item" data-item="id-stair-handrail">
+          <div class="row">
+            <div>
+              <h4>Handrails on a stair against a wall</h4>
+              <p class="muted">Requires 650 mm or more. The lower of the two rails. Butir 11 asks for two continuous rails at 65 to 80 cm on at least one wall side of a stair that runs against a wall.</p>
+            </div>
+            <div>
+              <label for="in-id-stair-handrail">Measured (mm)</label>
+              <input type="number" id="in-id-stair-handrail" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-stair-handrail">If it fails, what would fixing it be?</label>
+          <select id="fix-id-stair-handrail">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, B.1 butir 11</a></p>
+        </div>
+        <div class="item" data-item="id-stair-tread">
+          <div class="row">
+            <div>
+              <h4>Tread depth on a stair</h4>
+              <p class="muted">Requires 300 mm or more. The shallowest tread on the stair, in millimetres.</p>
+            </div>
+            <div>
+              <label for="in-id-stair-tread">Measured (mm)</label>
+              <input type="number" id="in-id-stair-tread" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-stair-tread">If it fails, what would fixing it be?</label>
+          <select id="fix-id-stair-tread">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, B.1 butir 5</a></p>
+        </div>
+        <div class="item" data-item="id-stair-angle">
+          <div class="row">
+            <div>
+              <h4>Steepness of a stair</h4>
+              <p class="muted">Requires 35 deg or less. The angle of the stair in degrees, from a phone level or a carpenter's square.</p>
+            </div>
+            <div>
+              <label for="in-id-stair-angle">Measured (deg)</label>
+              <input type="number" id="in-id-stair-angle" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-stair-angle">If it fails, what would fixing it be?</label>
+          <select id="fix-id-stair-angle">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, B.1 butir 8</a></p>
+        </div>
+        <!-- form:end -->
+      </div>
+    </main>
+    <script src="../../../assets/spec.js"></script>
+    <script src="../../../assets/ui.js"></script>
+    <script src="../../../assets/form.js"></script>
+  </body>
+</html>

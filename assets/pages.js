@@ -1,13 +1,22 @@
-/* The shape of the site: three tools, each an index with small pages under it.
+/* The shape of the site: three tools, each an index with small pages under it,
+ * and the form's own index with a page per area under that.
  *
  * Every index lists its children with one line each saying what is inside, and
  * that same line opens the child page, so a name is never the only clue and the
  * two can never disagree: both are written from this file by
  * tools/build-index.mjs, and --check fails if a page has drifted from it.
  *
- * A spec page also says which requirements it holds. `take` lists group ids and
+ * A child may name a `group`, and the index then lists the children under that
+ * heading, in the order they appear: the spec's five areas first, then the
+ * examples, so a reader does not take a worked example for another area. A child
+ * may also set `back`, the words its own page uses for the way up, when the
+ * parent's name would be misleading.
+ *
+ * A page that holds requirements says which ones. `take` lists group ids and
  * single item ids from assets/spec.js, in the order they appear on the page, and
- * tools/check.mjs refuses a requirement that lands on no page or on two.
+ * tools/check.mjs refuses a requirement that lands on no page or on two. A form
+ * area names the spec page it is the form of (`area`), so the form's rows are
+ * that page's requirements in that page's order, from the one list.
  */
 window.AMBANG_PAGES = {
   spec: {
@@ -16,6 +25,7 @@ window.AMBANG_PAGES = {
     children: [
       {
         id: "doors",
+        group: "What you measure, in the order you walk a house",
         title: "Doors",
         line: "The clear opening of the narrowest door, the force to open an interior door, and whether the doors and halls reach the rooms and the WC.",
         steps: ["door"],
@@ -23,6 +33,7 @@ window.AMBANG_PAGES = {
       },
       {
         id: "ramps",
+        group: "What you measure, in the order you walk a house",
         title: "Steps, thresholds and ramps",
         line: "The largest step you can take, the ramp its rise needs, and the landing at each end of the run.",
         steps: ["entry-rise"],
@@ -30,6 +41,7 @@ window.AMBANG_PAGES = {
       },
       {
         id: "turning",
+        group: "What you measure, in the order you walk a house",
         title: "Turning and reaching",
         line: "The circle a wheelchair turns in, the clear floor beside a basin or a WC, and the band a switch or a handle has to sit in.",
         steps: ["corridor", "reach-band"],
@@ -37,6 +49,7 @@ window.AMBANG_PAGES = {
       },
       {
         id: "stairs",
+        group: "What you measure, in the order you walk a house",
         title: "The stair",
         line: "The riser, the tread and the handrail, and what to write down about a stair too steep to rebuild.",
         steps: ["stair"],
@@ -44,6 +57,7 @@ window.AMBANG_PAGES = {
       },
       {
         id: "bathroom",
+        group: "What you measure, in the order you walk a house",
         title: "The bathroom",
         line: "A bathroom on the main floor you can get into, and a WC on the entrance storey.",
         steps: ["turning", "wc-clear"],
@@ -51,6 +65,7 @@ window.AMBANG_PAGES = {
       },
       {
         id: "entrance",
+        group: "What you measure, in the order you walk a house",
         title: "The entrance",
         line: "The path to the door, how wide it is and how steep, and an entrance with no step at all.",
         steps: ["entry-rise"],
@@ -58,15 +73,28 @@ window.AMBANG_PAGES = {
       },
       {
         id: "example",
+        group: "Examples",
+        back: "the examples",
         title: "One house, drawn and checked",
-        line: "A house drawn at these numbers, every check shown as a pass or a fail, and every dimension a handle you can drag.",
+        line: "One house drawn at these numbers and checked against every requirement, each check shown as a pass or a fail.",
         steps: [],
         take: [],
       },
       {
         id: "twin",
+        group: "Examples",
+        back: "the examples",
         title: "The same list on a house that passed its own gate",
-        line: "A second building, built to a design recipe that passed its own gate, still failing fourteen of these lines.",
+        line: "The twin house from recipe-for-buildings, which passed its own design check and still fails fourteen of these lines.",
+        steps: [],
+        take: [],
+      },
+      {
+        id: "gate",
+        group: "Examples",
+        back: "the examples",
+        title: "What that gate could not see",
+        line: "Three things that house got wrong after its own checks had passed: the frame after the rooms, the inspectors, and the beds.",
         steps: [],
         take: [],
       },
@@ -90,7 +118,46 @@ window.AMBANG_PAGES = {
       {
         id: "form",
         title: "The form",
-        line: "The whole list as a form: enter what you measured, get pass or fail, and give each failure a fix class.",
+        back: "the form",
+        line: "The whole list as a form, one page per area, 45 rows: enter what you measured, get pass or fail, and give each failure a fix class.",
+        children: [
+          {
+            id: "entrance",
+            title: "The entrance",
+            line: "The path to the door, how wide it is and how steep, and an entrance with no step at all: seven rows.",
+            area: "entrance",
+          },
+          {
+            id: "doors",
+            title: "The doors",
+            line: "The clear opening, the force, and whether the doors and halls reach the rooms and the WC: six rows.",
+            area: "doors",
+          },
+          {
+            id: "ramps",
+            title: "Steps, thresholds and ramps",
+            line: "The step, the bevel, the ramp and its landings, and the five Indonesian ramp lines: ten rows.",
+            area: "ramps",
+          },
+          {
+            id: "turning",
+            title: "Turning and reaching",
+            line: "The turning circle, the clear floor, the two reach limits, the carpet, the storeys, and the Indonesian corridor and circulation lines: nine rows.",
+            area: "turning",
+          },
+          {
+            id: "stairs",
+            title: "The stair",
+            line: "The riser, the tread, the handrail, the stair to write down, and the four Indonesian stair lines: eight rows.",
+            area: "stairs",
+          },
+          {
+            id: "bathroom",
+            title: "The bathroom",
+            line: "The bathroom on the main floor, the WC on the entrance storey, and the three Indonesian toilet-room lines: five rows.",
+            area: "bathroom",
+          },
+        ],
       },
     ],
   },

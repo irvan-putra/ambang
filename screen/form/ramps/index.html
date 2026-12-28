@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Steps, thresholds and ramps · ambang</title>
+    <link rel="stylesheet" href="../../../assets/style.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../../../">ambang</a><a href="../../../spec/">the spec</a
+        ><a href="../../../screen/">screen a house</a><a href="../../../journey/">the plan</a
+        ><a href="../../../spec/#basis">which country's rules</a>
+      </nav>
+      <!-- head:begin -->
+      <a class="back" href="../">← the form</a>
+      <h1>Steps, thresholds and ramps</h1>
+      <p class="lead">The step, the bevel, the ramp and its landings, and the five Indonesian ramp lines: ten rows.</p>
+      <!-- head:end -->
+      <div class="form">
+        <!-- form:begin -->
+        <div class="item" data-item="level-vertical">
+          <div class="row">
+            <div>
+              <h4>Largest vertical change in level</h4>
+              <p class="muted">Requires 6.4 mm or less. A lip up to a quarter inch may be vertical. Measure the worst one on the route.</p>
+            </div>
+            <div>
+              <label for="in-level-vertical">Measured (mm)</label>
+              <input type="number" id="in-level-vertical" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-level-vertical">If it fails, what would fixing it be?</label>
+          <select id="fix-level-vertical">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch03/">ADA 2010, 303.2</a></p>
+        </div>
+        <div class="item" data-item="level-bevel">
+          <div class="row">
+            <div>
+              <h4>Largest change in level that is bevelled</h4>
+              <p class="muted">Requires 13 mm or less. Above a quarter inch, up to half an inch, the edge has to be bevelled no steeper than 1:2. Above 13 mm it needs a ramp.</p>
+            </div>
+            <div>
+              <label for="in-level-bevel">Measured (mm)</label>
+              <input type="number" id="in-level-bevel" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-level-bevel">If it fails, what would fixing it be?</label>
+          <select id="fix-level-bevel">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch03/">ADA 2010, 303.3</a></p>
+        </div>
+        <div class="item" data-item="ramp-slope">
+          <div class="row">
+            <div>
+              <h4>Steepest ramp on the route</h4>
+              <p class="muted">Requires 1 : 12 or flatter. Enter N. A 1:12 ramp needs 7.2 m of run for a 600 mm step, which is why the ramp is usually the expensive part.</p>
+            </div>
+            <div>
+              <label for="in-ramp-slope">Measured N</label>
+              <input type="number" id="in-ramp-slope" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-ramp-slope">If it fails, what would fixing it be?</label>
+          <select id="fix-ramp-slope">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch04/">ADA 2010, 405.2</a></p>
+        </div>
+        <div class="item" data-item="ramp-rise">
+          <div class="row">
+            <div>
+              <h4>Rise of a single ramp run</h4>
+              <p class="muted">Requires 760 mm or less. A run may not rise more than 760 mm without a landing.</p>
+            </div>
+            <div>
+              <label for="in-ramp-rise">Measured (mm)</label>
+              <input type="number" id="in-ramp-rise" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-ramp-rise">If it fails, what would fixing it be?</label>
+          <select id="fix-ramp-rise">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch04/">ADA 2010, 405.6</a></p>
+        </div>
+        <div class="item" data-item="ramp-landing">
+          <div class="row">
+            <div>
+              <h4>Landing at the top and bottom of a ramp</h4>
+              <p class="muted">Requires 1525 mm or more. Level landing length in the direction of travel.</p>
+            </div>
+            <div>
+              <label for="in-ramp-landing">Measured (mm)</label>
+              <input type="number" id="in-ramp-landing" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-ramp-landing">If it fails, what would fixing it be?</label>
+          <select id="fix-ramp-landing">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch04/">ADA 2010, 405.7</a></p>
+        </div>
+        <h2 id="group-indonesia">What Indonesia adds</h2>
+        <p class="muted">Each line below is a requirement from the annexes of Permen PUPR 14/2017, set beside the international line it touches. Where Indonesia allows more, the international number is the one to build to, and both are then met.</p>
+        <div class="item" data-item="id-ramp-inside">
+          <div class="row">
+            <div>
+              <h4>Indoor ramp slope</h4>
+              <p class="muted">Requires 1 : 10 or flatter. Enter N for a ramp inside the building.</p>
+            </div>
+            <div>
+              <label for="in-id-ramp-inside">Measured N</label>
+              <input type="number" id="in-id-ramp-inside" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-ramp-inside">If it fails, what would fixing it be?</label>
+          <select id="fix-id-ramp-inside">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, B.2 butir 1</a></p>
+        </div>
+        <div class="item" data-item="id-ramp-outside">
+          <div class="row">
+            <div>
+              <h4>Outdoor ramp slope</h4>
+              <p class="muted">Requires 1 : 12 or flatter. Enter N for a ramp outside the building.</p>
+            </div>
+            <div>
+              <label for="in-id-ramp-outside">Measured N</label>
+              <input type="number" id="in-id-ramp-outside" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-ramp-outside">If it fails, what would fixing it be?</label>
+          <select id="fix-id-ramp-outside">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, B.2 butir 1</a></p>
+        </div>
+        <div class="item" data-item="id-ramp-width">
+          <div class="row">
+            <div>
+              <h4>Effective width of a ramp</h4>
+              <p class="muted">Requires 950 mm or more. 950 mm without a kerb, 1200 mm with one. Enter the width you measured and note which.</p>
+            </div>
+            <div>
+              <label for="in-id-ramp-width">Measured (mm)</label>
+              <input type="number" id="in-id-ramp-width" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-ramp-width">If it fails, what would fixing it be?</label>
+          <select id="fix-id-ramp-width">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, B.2 butir 2</a></p>
+        </div>
+        <div class="item" data-item="id-ramp-landing">
+          <div class="row">
+            <div>
+              <h4>Landing on a long ramp</h4>
+              <p class="muted">Requires 9000 mm or less. The longest run of ramp before a flat landing, in millimetres.</p>
+            </div>
+            <div>
+              <label for="in-id-ramp-landing">Measured (mm)</label>
+              <input type="number" id="in-id-ramp-landing" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-ramp-landing">If it fails, what would fixing it be?</label>
+          <select id="fix-id-ramp-landing">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, B.2 butir 6</a></p>
+        </div>
+        <div class="item" data-item="id-ramp-handrail">
+          <div class="row">
+            <div>
+              <h4>Handrail heights on a ramp</h4>
+              <p class="muted">Requires 800 mm or less. The adult handrail height. The annex asks for two continuous rails on both sides of a ramp: 650 mm for children and 800 mm for adults.</p>
+            </div>
+            <div>
+              <label for="in-id-ramp-handrail">Measured (mm)</label>
+              <input type="number" id="in-id-ramp-handrail" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-ramp-handrail">If it fails, what would fixing it be?</label>
+          <select id="fix-id-ramp-handrail">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, B.2 butir 7</a></p>
+        </div>
+        <!-- form:end -->
+      </div>
+    </main>
+    <script src="../../../assets/spec.js"></script>
+    <script src="../../../assets/ui.js"></script>
+    <script src="../../../assets/form.js"></script>
+  </body>
+</html>

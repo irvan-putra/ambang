@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The entrance · ambang</title>
+    <link rel="stylesheet" href="../../../assets/style.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../../../">ambang</a><a href="../../../spec/">the spec</a
+        ><a href="../../../screen/">screen a house</a><a href="../../../journey/">the plan</a
+        ><a href="../../../spec/#basis">which country's rules</a>
+      </nav>
+      <!-- head:begin -->
+      <a class="back" href="../">← the form</a>
+      <h1>The entrance</h1>
+      <p class="lead">The path to the door, how wide it is and how steep, and an entrance with no step at all: seven rows.</p>
+      <!-- head:end -->
+      <div class="form">
+        <!-- form:begin -->
+        <h2 id="group-approach">Getting to the door</h2>
+        <div class="item" data-item="route-width">
+          <div class="row">
+            <div>
+              <h4>Clear width of the path to the door</h4>
+              <p class="muted">Requires 915 mm or more. The narrowest clear width on the way in, in millimetres. A shoe rack makes a corridor narrower than the corridor.</p>
+            </div>
+            <div>
+              <label for="in-route-width">Measured (mm)</label>
+              <input type="number" id="in-route-width" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-route-width">If it fails, what would fixing it be?</label>
+          <select id="fix-route-width">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch04/">ADA 2010, 403.5.1</a></p>
+        </div>
+        <div class="item" data-item="route-passing">
+          <div class="row">
+            <div>
+              <h4>Width where two people pass on the route</h4>
+              <p class="muted">Requires 1525 mm or more. Where the route is narrower than this, look for a passing space 1525 mm wide and 1525 mm long at intervals, or an adjoining room or alcove that serves as one.</p>
+            </div>
+            <div>
+              <label for="in-route-passing">Measured (mm)</label>
+              <input type="number" id="in-route-passing" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-route-passing">If it fails, what would fixing it be?</label>
+          <select id="fix-route-passing">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch04/">ADA 2010, 403.5.3</a></p>
+        </div>
+        <div class="item" data-item="route-slope">
+          <div class="row">
+            <div>
+              <h4>Running slope of that path</h4>
+              <p class="muted">Requires 1 : 20 or flatter. Enter N: a path that rises 1 unit in 20 is 20. Anything steeper is a ramp.</p>
+            </div>
+            <div>
+              <label for="in-route-slope">Measured N</label>
+              <input type="number" id="in-route-slope" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-route-slope">If it fails, what would fixing it be?</label>
+          <select id="fix-route-slope">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch04/">ADA 2010, 403.3</a></p>
+        </div>
+        <div class="item" data-item="route-cross">
+          <div class="row">
+            <div>
+              <h4>Cross slope of that path</h4>
+              <p class="muted">Requires 1 : 48 or flatter. Enter N for the slope across the direction of travel, which is what tips a wheelchair towards the drain.</p>
+            </div>
+            <div>
+              <label for="in-route-cross">Measured N</label>
+              <input type="number" id="in-route-cross" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-route-cross">If it fails, what would fixing it be?</label>
+          <select id="fix-route-cross">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch04/">ADA 2010, 403.3</a></p>
+        </div>
+        <div class="item" data-item="entry-step">
+          <div class="row">
+            <div>
+              <h4>An entrance with no step at all</h4>
+              <p class="muted">Requires a yes. Can someone in a wheelchair get in without a threshold, a step or a lip at any entrance?</p>
+            </div>
+            <div>
+              <label for="in-entry-step">Measured</label>
+              <select id="in-entry-step">
+                <option value="">not seen</option>
+                <option value="yes">yes</option>
+                <option value="no">no</option>
+              </select>
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-entry-step">If it fails, what would fixing it be?</label>
+          <select id="fix-entry-step">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://ncil.org/visitability/about-visitability/">Visitability, Feature 1</a></p>
+        </div>
+        <h2 id="group-record">Things to write down, not score</h2>
+        <div class="item" data-item="site">
+          <div class="row">
+            <div>
+              <h4>Slope, access from the road, plot width, flood level</h4>
+              <p class="muted">Requires record it. The four things a modification cannot change. Record them first: they eliminate most candidates.</p>
+            </div>
+            <div>
+              <label for="in-site">Note</label>
+              <textarea id="in-site"></textarea>
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+        </div>
+        <h2 id="group-indonesia">What Indonesia adds</h2>
+        <p class="muted">Each line below is a requirement from the annexes of Permen PUPR 14/2017, set beside the international line it touches. Where Indonesia allows more, the international number is the one to build to, and both are then met.</p>
+        <div class="item" data-item="id-selasar">
+          <div class="row">
+            <div>
+              <h4>Covered walkway or veranda</h4>
+              <p class="muted">Requires 1400 mm or more. The clear width of a covered outdoor walkway, if the house has one.</p>
+            </div>
+            <div>
+              <label for="in-id-selasar">Measured (mm)</label>
+              <input type="number" id="in-id-selasar" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-selasar">If it fails, what would fixing it be?</label>
+          <select id="fix-id-selasar">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, A.2 butir 1</a></p>
+        </div>
+        <!-- form:end -->
+      </div>
+    </main>
+    <script src="../../../assets/spec.js"></script>
+    <script src="../../../assets/ui.js"></script>
+    <script src="../../../assets/form.js"></script>
+  </body>
+</html>

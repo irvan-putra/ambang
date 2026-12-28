@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Turning and reaching · ambang</title>
+    <link rel="stylesheet" href="../../../assets/style.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../../../">ambang</a><a href="../../../spec/">the spec</a
+        ><a href="../../../screen/">screen a house</a><a href="../../../journey/">the plan</a
+        ><a href="../../../spec/#basis">which country's rules</a>
+      </nav>
+      <!-- head:begin -->
+      <a class="back" href="../">← the form</a>
+      <h1>Turning and reaching</h1>
+      <p class="lead">The turning circle, the clear floor, the two reach limits, the carpet, the storeys, and the Indonesian corridor and circulation lines: nine rows.</p>
+      <!-- head:end -->
+      <div class="form">
+        <!-- form:begin -->
+        <h2 id="group-space">Turning, standing and reaching</h2>
+        <div class="item" data-item="turning-space">
+          <div class="row">
+            <div>
+              <h4>Turning circle</h4>
+              <p class="muted">Requires 1525 mm or more. The diameter of clear floor you can turn a wheelchair in. In practice the bathroom floor in front of the basin is where a house fails this.</p>
+            </div>
+            <div>
+              <label for="in-turning-space">Measured (mm)</label>
+              <input type="number" id="in-turning-space" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-turning-space">If it fails, what would fixing it be?</label>
+          <select id="fix-turning-space">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch03/">ADA 2010, 304.3.1</a></p>
+        </div>
+        <div class="item" data-item="clear-floor">
+          <div class="row">
+            <div>
+              <h4>Clear floor space at the basin, WC, counter or wardrobe</h4>
+              <p class="muted">Requires 760 mm or more. The short side of the clear rectangle, 760 by 1220 mm. Enter the short side, and note the long side if it is tight.</p>
+            </div>
+            <div>
+              <label for="in-clear-floor">Measured (mm)</label>
+              <input type="number" id="in-clear-floor" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-clear-floor">If it fails, what would fixing it be?</label>
+          <select id="fix-clear-floor">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch03/">ADA 2010, 305.3</a></p>
+        </div>
+        <div class="item" data-item="reach-high">
+          <div class="row">
+            <div>
+              <h4>Highest switch, socket or handle that matters</h4>
+              <p class="muted">Requires 1220 mm or less. Height above the floor of the highest control you would need daily.</p>
+            </div>
+            <div>
+              <label for="in-reach-high">Measured (mm)</label>
+              <input type="number" id="in-reach-high" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-reach-high">If it fails, what would fixing it be?</label>
+          <select id="fix-reach-high">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch03/">ADA 2010, 308.2.1</a></p>
+        </div>
+        <div class="item" data-item="reach-low">
+          <div class="row">
+            <div>
+              <h4>Lowest switch, socket or handle that matters</h4>
+              <p class="muted">Requires 380 mm or more. Height above the floor of the lowest one.</p>
+            </div>
+            <div>
+              <label for="in-reach-low">Measured (mm)</label>
+              <input type="number" id="in-reach-low" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-reach-low">If it fails, what would fixing it be?</label>
+          <select id="fix-reach-low">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch03/">ADA 2010, 308.2.1</a></p>
+        </div>
+        <div class="item" data-item="carpet">
+          <div class="row">
+            <div>
+              <h4>Carpet pile height</h4>
+              <p class="muted">Requires 13 mm or less. Measured to the backing. Soft padding under it is what raises the force needed to roll.</p>
+            </div>
+            <div>
+              <label for="in-carpet">Measured (mm)</label>
+              <input type="number" id="in-carpet" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-carpet">If it fails, what would fixing it be?</label>
+          <select id="fix-carpet">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch03/">ADA 2010, 302.2</a></p>
+        </div>
+        <h2 id="group-record">Things to write down, not score</h2>
+        <div class="item" data-item="storeys">
+          <div class="row">
+            <div>
+              <h4>Storeys, and whether a lift could go in later</h4>
+              <p class="muted">Requires record it. Where a shaft would go, and what it would cost in floor area.</p>
+            </div>
+            <div>
+              <label for="in-storeys">Note</label>
+              <textarea id="in-storeys"></textarea>
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+        </div>
+        <h2 id="group-indonesia">What Indonesia adds</h2>
+        <p class="muted">Each line below is a requirement from the annexes of Permen PUPR 14/2017, set beside the international line it touches. Where Indonesia allows more, the international number is the one to build to, and both are then met.</p>
+        <div class="item" data-item="id-corridor-1">
+          <div class="row">
+            <div>
+              <h4>Corridor for one wheelchair user</h4>
+              <p class="muted">Requires 920 mm or more. Effective clear width of the narrowest corridor, in millimetres.</p>
+            </div>
+            <div>
+              <label for="in-id-corridor-1">Measured (mm)</label>
+              <input type="number" id="in-id-corridor-1" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-corridor-1">If it fails, what would fixing it be?</label>
+          <select id="fix-id-corridor-1">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, A.3 butir 1</a></p>
+        </div>
+        <div class="item" data-item="id-corridor-2">
+          <div class="row">
+            <div>
+              <h4>Corridor for two wheelchair users passing</h4>
+              <p class="muted">Requires 1840 mm or more. The width where two wheelchair users can pass each other.</p>
+            </div>
+            <div>
+              <label for="in-id-corridor-2">Measured (mm)</label>
+              <input type="number" id="in-id-corridor-2" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-corridor-2">If it fails, what would fixing it be?</label>
+          <select id="fix-id-corridor-2">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, A.3 butir 2</a></p>
+        </div>
+        <div class="item" data-item="id-circulation">
+          <div class="row">
+            <div>
+              <h4>Circulation space in the plan</h4>
+              <p class="muted">Requires 30 % or more. Circulation as a percentage of the total space the furniture and the users need.</p>
+            </div>
+            <div>
+              <label for="in-id-circulation">Measured (%)</label>
+              <input type="number" id="in-id-circulation" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-circulation">If it fails, what would fixing it be?</label>
+          <select id="fix-id-circulation">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp1-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran I, B.3</a></p>
+        </div>
+        <!-- form:end -->
+      </div>
+    </main>
+    <script src="../../../assets/spec.js"></script>
+    <script src="../../../assets/ui.js"></script>
+    <script src="../../../assets/form.js"></script>
+  </body>
+</html>

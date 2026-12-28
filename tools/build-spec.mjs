@@ -11,16 +11,12 @@
  *   node tools/build-spec.mjs          write the pages
  *   node tools/build-spec.mjs --check   fail if a page is stale
  */
-import { build, esc, load, requirement } from "./lib.mjs";
+import { build, esc, load, requirement, sectionsFor } from "./lib.mjs";
 
 const { AMBANG } = load("assets/spec.js");
 const { AMBANG_PAGES } = load("assets/pages.js");
 const { AMBANG_STEPS, AMBANG_STEPS_DEFS } = load("assets/steps.js");
 const spec = AMBANG.spec;
-
-const groupById = new Map(spec.groups.map((g) => [g.id, g]));
-const groupOf = new Map();
-spec.groups.forEach((g) => g.items.forEach((i) => groupOf.set(i.id, g)));
 
 const figure = (s) =>
   `        <figure class="step">\n          ${s.svg}\n          <figcaption>${s.caption}</figcaption>\n        </figure>`;
@@ -45,29 +41,13 @@ function item(item) {
 
 function pageBody(page) {
   const out = [];
-  const shown = new Set();
-
-  const heading = (g) => {
-    if (shown.has(g.id)) return;
-    shown.add(g.id);
-    /* a page named after its only section does not repeat the name */
-    if (g.title === page.title) return;
-    out.push(`        <h2 id="group-${esc(g.id)}">${esc(g.title)}</h2>`);
-    if (g.intro) out.push(`        <p class="muted">${esc(g.intro)}</p>`);
-  };
-
-  for (const take of page.take) {
-    if (groupById.has(take)) {
-      const g = groupById.get(take);
-      heading(g);
-      g.items.forEach((i) => out.push(item(i)));
-    } else {
-      const g = groupOf.get(take);
-      if (!g) throw new Error(`${page.id} takes ${take}, which is not a group or a requirement`);
-      heading(g);
-      out.push(item(g.items.find((i) => i.id === take)));
+  sectionsFor(page, spec).forEach((section) => {
+    if (section.heading) {
+      out.push(`        <h2 id="group-${esc(section.group.id)}">${esc(section.group.title)}</h2>`);
+      if (section.group.intro) out.push(`        <p class="muted">${esc(section.group.intro)}</p>`);
     }
-  }
+    section.items.forEach((i) => out.push(item(i)));
+  });
   return out.join("\n");
 }
 
@@ -83,9 +63,8 @@ AMBANG_PAGES.spec.children.forEach((page) => {
   const figures = steps.length
     ? [AMBANG_STEPS_DEFS, '<div class="steps">', ...steps.map(figure), "</div>"].join("\n")
     : "";
-  const body = pageBody(page) || "        <p class=\"muted\">This page has no requirement of its own yet.</p>";
   const blocks = [];
   if (steps.length) blocks.push(["steps", figures]);
-  if (page.take.length) blocks.push(["spec", body]);
+  if (page.take.length) blocks.push(["spec", pageBody(page)]);
   if (blocks.length) build(`spec/${page.id}/index.html`, blocks, { ok, stale });
 });

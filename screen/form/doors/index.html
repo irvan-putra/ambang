@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The doors · ambang</title>
+    <link rel="stylesheet" href="../../../assets/style.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../../../">ambang</a><a href="../../../spec/">the spec</a
+        ><a href="../../../screen/">screen a house</a><a href="../../../journey/">the plan</a
+        ><a href="../../../spec/#basis">which country's rules</a>
+      </nav>
+      <!-- head:begin -->
+      <a class="back" href="../">← the form</a>
+      <h1>The doors</h1>
+      <p class="lead">The clear opening, the force, and whether the doors and halls reach the rooms and the WC: six rows.</p>
+      <!-- head:end -->
+      <div class="form">
+        <!-- form:begin -->
+        <div class="item" data-item="door-clear">
+          <div class="row">
+            <div>
+              <h4>Clear opening of the narrowest door</h4>
+              <p class="muted">Requires 815 mm or more. Measured with the door open 90 degrees, from the face of the door to the stop. A 900 mm frame is not an 815 mm opening once the leaf is in it.</p>
+            </div>
+            <div>
+              <label for="in-door-clear">Measured (mm)</label>
+              <input type="number" id="in-door-clear" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-door-clear">If it fails, what would fixing it be?</label>
+          <select id="fix-door-clear">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch04/">ADA 2010, 404.2.3</a></p>
+        </div>
+        <div class="item" data-item="door-force">
+          <div class="row">
+            <div>
+              <h4>Force to open an interior door</h4>
+              <p class="muted">Requires 2.27 kg or less. Hook a luggage scale through the handle and pull the door open. The ADA's limit is 5 lbf, about 2.27 kg, on an interior hinged door, and 8.5 lbf, about 3.85 kg, on an exterior one.</p>
+            </div>
+            <div>
+              <label for="in-door-force">Measured (kg)</label>
+              <input type="number" id="in-door-force" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-door-force">If it fails, what would fixing it be?</label>
+          <select id="fix-door-force">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://www.access-board.gov/ada/chapter/ch04/">ADA 2010, 404.2.9</a></p>
+        </div>
+        <div class="item" data-item="door-hall">
+          <div class="row">
+            <div>
+              <h4>Doors and halls wide enough to reach the rooms and the WC</h4>
+              <p class="muted">Requires a yes. Walk the route from the entrance to the main rooms and the WC. Does every door and hall on it take the 815 mm opening without a pinch point?</p>
+            </div>
+            <div>
+              <label for="in-door-hall">Measured</label>
+              <select id="in-door-hall">
+                <option value="">not seen</option>
+                <option value="yes">yes</option>
+                <option value="no">no</option>
+              </select>
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-door-hall">If it fails, what would fixing it be?</label>
+          <select id="fix-door-hall">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://assets.publishing.service.gov.uk/media/5a7f8a82ed915d74e622b17b/BR_PDF_AD_M1_2015_with_2016_amendments_V3.pdf">Approved Document M, M4(1), 1.15 to 1.17</a></p>
+        </div>
+        <h2 id="group-indonesia">What Indonesia adds</h2>
+        <p class="muted">Each line below is a requirement from the annexes of Permen PUPR 14/2017, set beside the international line it touches. Where Indonesia allows more, the international number is the one to build to, and both are then met.</p>
+        <div class="item" data-item="id-door-main">
+          <div class="row">
+            <div>
+              <h4>Main entrance clear opening</h4>
+              <p class="muted">Requires 900 mm or more. The effective clear opening of the main entrance door, in millimetres.</p>
+            </div>
+            <div>
+              <label for="in-id-door-main">Measured (mm)</label>
+              <input type="number" id="in-id-door-main" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-door-main">If it fails, what would fixing it be?</label>
+          <select id="fix-id-door-main">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, A.1 butir 1</a></p>
+        </div>
+        <div class="item" data-item="id-door-other">
+          <div class="row">
+            <div>
+              <h4>Clear opening of every other door</h4>
+              <p class="muted">Requires 800 mm or more. Every door that is not the main entrance, measured the same way.</p>
+            </div>
+            <div>
+              <label for="in-id-door-other">Measured (mm)</label>
+              <input type="number" id="in-id-door-other" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-door-other">If it fails, what would fixing it be?</label>
+          <select id="fix-id-door-other">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, A.1 butir 1</a></p>
+        </div>
+        <div class="item" data-item="id-door-force">
+          <div class="row">
+            <div>
+              <h4>Force to open a door</h4>
+              <p class="muted">Requires 5 kg or less. The pull or push needed on the leaf, in kilograms. A luggage scale hooked to the handle measures it.</p>
+            </div>
+            <div>
+              <label for="in-id-door-force">Measured (kg)</label>
+              <input type="number" id="in-id-door-force" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-door-force">If it fails, what would fixing it be?</label>
+          <select id="fix-id-door-force">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, A.1 butir 2</a></p>
+        </div>
+        <!-- form:end -->
+      </div>
+    </main>
+    <script src="../../../assets/spec.js"></script>
+    <script src="../../../assets/ui.js"></script>
+    <script src="../../../assets/form.js"></script>
+  </body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The bathroom · ambang</title>
+    <link rel="stylesheet" href="../../../assets/style.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../../../">ambang</a><a href="../../../spec/">the spec</a
+        ><a href="../../../screen/">screen a house</a><a href="../../../journey/">the plan</a
+        ><a href="../../../spec/#basis">which country's rules</a>
+      </nav>
+      <!-- head:begin -->
+      <a class="back" href="../">← the form</a>
+      <h1>The bathroom</h1>
+      <p class="lead">The bathroom on the main floor, the WC on the entrance storey, and the three Indonesian toilet-room lines: five rows.</p>
+      <!-- head:end -->
+      <div class="form">
+        <!-- form:begin -->
+        <div class="item" data-item="wc-main-floor">
+          <div class="row">
+            <div>
+              <h4>A bathroom on the main floor you can get into in a wheelchair</h4>
+              <p class="muted">Requires a yes. Not a powder room you cannot turn in: a WC you can enter, close the door behind you and turn in.</p>
+            </div>
+            <div>
+              <label for="in-wc-main-floor">Measured</label>
+              <select id="in-wc-main-floor">
+                <option value="">not seen</option>
+                <option value="yes">yes</option>
+                <option value="no">no</option>
+              </select>
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-wc-main-floor">If it fails, what would fixing it be?</label>
+          <select id="fix-wc-main-floor">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://ncil.org/visitability/about-visitability/">Visitability, Feature 3</a></p>
+        </div>
+        <div class="item" data-item="wc-entrance-storey">
+          <div class="row">
+            <div>
+              <h4>A WC on the entrance storey</h4>
+              <p class="muted">Requires a yes. England's M4(1) asks for a room containing a WC on the storey you enter on, with clear space to reach it.</p>
+            </div>
+            <div>
+              <label for="in-wc-entrance-storey">Measured</label>
+              <select id="in-wc-entrance-storey">
+                <option value="">not seen</option>
+                <option value="yes">yes</option>
+                <option value="no">no</option>
+              </select>
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-wc-entrance-storey">If it fails, what would fixing it be?</label>
+          <select id="fix-wc-entrance-storey">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://assets.publishing.service.gov.uk/media/5a7f8a82ed915d74e622b17b/BR_PDF_AD_M1_2015_with_2016_amendments_V3.pdf">Approved Document M, M4(1), 1.17</a></p>
+        </div>
+        <h2 id="group-indonesia">What Indonesia adds</h2>
+        <p class="muted">Each line below is a requirement from the annexes of Permen PUPR 14/2017, set beside the international line it touches. Where Indonesia allows more, the international number is the one to build to, and both are then met.</p>
+        <div class="item" data-item="id-wc-room">
+          <div class="row">
+            <div>
+              <h4>Long side of an accessible toilet room</h4>
+              <p class="muted">Requires 2275 mm or more. The long side of the accessible toilet room, which the rule gives as 1525 by 2275 mm. The short side is the 1525 mm turning circle, checked in the international list.</p>
+            </div>
+            <div>
+              <label for="in-id-wc-room">Measured (mm)</label>
+              <input type="number" id="in-id-wc-room" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-wc-room">If it fails, what would fixing it be?</label>
+          <select id="fix-id-wc-room">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp3-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran III, butir 8</a></p>
+        </div>
+        <div class="item" data-item="id-wc-door">
+          <div class="row">
+            <div>
+              <h4>Clear opening of an accessible toilet door</h4>
+              <p class="muted">Requires 900 mm or more. The accessible WC door, measured with the door open. An ordinary toilet door is 700 mm under the same rule.</p>
+            </div>
+            <div>
+              <label for="in-id-wc-door">Measured (mm)</label>
+              <input type="number" id="in-id-wc-door" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-wc-door">If it fails, what would fixing it be?</label>
+          <select id="fix-id-wc-door">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp3-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran III, butir 10</a></p>
+        </div>
+        <div class="item" data-item="id-wc-turn">
+          <div class="row">
+            <div>
+              <h4>Space between the toilet door and the WC</h4>
+              <p class="muted">Requires 1525 mm or more. Clear distance from the door to the outer face of the WC pan, in millimetres.</p>
+            </div>
+            <div>
+              <label for="in-id-wc-turn">Measured (mm)</label>
+              <input type="number" id="in-id-wc-turn" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-wc-turn">If it fails, what would fixing it be?</label>
+          <select id="fix-id-wc-turn">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp3-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran III, butir 11</a></p>
+        </div>
+        <!-- form:end -->
+      </div>
+    </main>
+    <script src="../../../assets/spec.js"></script>
+    <script src="../../../assets/ui.js"></script>
+    <script src="../../../assets/form.js"></script>
+  </body>
+</html>

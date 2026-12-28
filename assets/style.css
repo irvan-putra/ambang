@@ -632,3 +632,10 @@ p.jump a {
   display: inline-block;
   margin: 0 12px 4px 0;
 }
+
+/* the heading an index groups its children under: the areas of the spec, then
+ * the examples, which are not areas and say so */
+h2.index-group {
+  font-size: 20px;
+  margin: 36px 0 4px;
+}

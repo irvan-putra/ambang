@@ -223,15 +223,45 @@ tools.forEach((t) => {
   }
 });
 
-const formHtml = read("screen/form/index.html") || "";
-if (!formHtml.includes("<!-- form:begin -->")) {
-  problems.push("screen/form/index.html has lost its form markers");
-}
-if (/<div id="(tools|form)"><\/div>/.test(formHtml)) {
-  problems.push("screen/form/index.html renders the form only in JavaScript: write it into the HTML");
-}
-if (!formHtml.includes('data-item="door-clear"')) {
-  problems.push("screen/form/index.html has no static requirement rows: the form is JavaScript-only");
+/* every form row is on exactly one form page, and the rows are the spec's own
+ * requirements: nothing dropped in the split, nothing counted twice */
+{
+  const form = AMBANG_PAGES.screen.children.find((c) => c.id === "form");
+  if (!form || !form.children || !form.children.length) {
+    problems.push("assets/pages.js has no form pages under screen");
+  } else {
+    const seenOn = new Map();
+    form.children.forEach((area) => {
+      const html = read(`screen/form/${area.id}/index.html`);
+      if (!html) {
+        problems.push(`missing page: screen/form/${area.id}/index.html`);
+        return;
+      }
+      if (!html.includes("<!-- form:begin -->")) {
+        problems.push(`screen/form/${area.id}/index.html has lost its form markers`);
+      }
+      if (/<div id="(tools|form)"><\/div>/.test(html)) {
+        problems.push(`screen/form/${area.id}/index.html renders its rows only in JavaScript`);
+      }
+      for (const m of html.matchAll(/data-item="([^"]+)"/g)) {
+        seenOn.set(m[1], (seenOn.get(m[1]) || []).concat(area.id));
+      }
+    });
+    spec.groups.forEach((g) =>
+      g.items.forEach((i) => {
+        const where = seenOn.get(i.id) || [];
+        if (where.length === 0) problems.push(`the form has no row for ${i.id}`);
+        if (where.length > 1) problems.push(`the form has ${where.length} rows for ${i.id} (${where.join(", ")})`);
+      }),
+    );
+    [...seenOn.keys()].forEach((id) => {
+      if (!seen.has(id)) problems.push(`the form carries ${id}, which is not in the spec`);
+    });
+    const index = read("screen/form/index.html") || "";
+    if (!index.includes('id="summary"')) {
+      problems.push("screen/form/index.html has lost the tally that counts the whole list");
+    }
+  }
 }
 /* a relation is a claim about two numbers, so the numbers have to bear it out:
  * a line called stricter must be stricter than the international one it names */
@@ -315,6 +345,71 @@ if (!quoted) {
   problems.push("README.md no longer says how many requirements are scored");
 } else if (Number(quoted[1]) !== scored) {
   problems.push(`README.md says ${quoted[1]} scored requirements, the spec has ${scored}`);
+}
+
+/* an index lists its children as a list, and lists all of them: a page that
+ * lost its <ul> still shows the lines, so the list has to be checked as markup */
+{
+  const checkIndex = (path, node) => {
+    const html = read(`${path}/index.html`);
+    if (!html) return;
+    const a = html.indexOf("<!-- children:begin -->");
+    const b = html.indexOf("<!-- children:end -->");
+    if (a < 0 || b < 0) {
+      problems.push(`${path}/index.html has no children markers`);
+      return;
+    }
+    const block = html.slice(a, b);
+    const items = (block.match(/<li>/g) || []).length;
+    if (items !== (node.children || []).length) {
+      problems.push(`${path}/index.html lists ${items} children, the tree has ${(node.children || []).length}`);
+    }
+    if (!block.includes('<ul class="index">')) {
+      problems.push(`${path}/index.html lists its children without the index list`);
+    }
+    (node.children || []).forEach((c) => {
+      if (c.children) checkIndex(`${path}/${c.id}`, c);
+    });
+  };
+  ["spec", "screen", "journey"].forEach((s) => checkIndex(s, AMBANG_PAGES[s]));
+}
+
+/* every link and every asset a page asks for has to exist: a page one directory
+ * deeper than its neighbours is one ../ short of a stylesheet, and that is a
+ * page that renders unstyled and says nothing about it */
+{
+  const all = ["index.html", "spec/index.html", "screen/index.html", "journey/index.html"];
+  const collect = (section, node, path) => {
+    (node.children || []).forEach((c) => {
+      all.push(`${path}/${c.id}/index.html`);
+      if (c.children) collect(section, c, `${path}/${c.id}`);
+    });
+  };
+  ["spec", "screen", "journey"].forEach((s) => collect(s, AMBANG_PAGES[s], s));
+
+  all.forEach((page) => {
+    const html = read(page);
+    if (!html) return;
+    const dir = page.split("/").slice(0, -1).join("/");
+    for (const m of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      const href = m[1];
+      if (/^(https?:|mailto:|#)/.test(href)) continue;
+      const [target, hash] = href.split("#");
+      if (!target) continue;
+      const resolved = target.startsWith("/")
+        ? join(root, target)
+        : join(root, dir, target);
+      const file = target.endsWith("/") ? join(resolved, "index.html") : resolved;
+      if (!existsSync(file)) problems.push(`${page} links to ${href}, which is not there`);
+      else if (hash && target.endsWith(".html")) {
+        const dest = readFileSync(file, "utf8");
+        if (!dest.includes(`id="${hash}"`)) problems.push(`${page} links to ${href}, and that page has no #${hash}`);
+      } else if (hash && target.endsWith("/")) {
+        const dest = readFileSync(file, "utf8");
+        if (!dest.includes(`id="${hash}"`)) problems.push(`${page} links to ${href}, and that page has no #${hash}`);
+      }
+    }
+  });
 }
 
 /* an inline script has to parse, on every page: a page that ships a syntax
