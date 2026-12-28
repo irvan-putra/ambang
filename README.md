@@ -58,18 +58,19 @@ carried through to the money.
 `node tools/build-figures.mjs` generates the worked example from the data, and
 `--check` fails when the page has gone stale, the same way `build-spec.mjs` does.
 
-**The numbers on the page are controls.** `assets/plan.js` is the only place the
-plan's geometry lives: the build writes the static block from it, and the page
-draws the same block from it again, so the drawing and the generated HTML cannot
-drift apart. `assets/plan-live.js` wires the numbers to it with
+**The numbers in the plan are the controls.** `assets/plan.js` is the only place
+the plan's geometry lives: the build writes the static block from it, and the
+page draws the same block from it again, so the drawing and the generated HTML
+cannot drift apart. `assets/plan-live.js` lays a handle over every dimension the
+plan labels and wires it to the same data with
 [Tangle](https://github.com/worrydream/Tangle) (Bret Victor, MIT), vendored from
 masak's copy in `assets/tangle/` rather than pulled in as a dependency. Drag the
 step and the ramp run, both landings and the plot-depth check move with it; drag
 a width and every label that carries it, and the pass or fail state of each check
 that depends on it, changes with it, so a number that breaks a rule shows the
 rule broken instead of leaving the page claiming a pass. With JavaScript off the
-page still draws the same plan from the same data at the default numbers, and the
-controls are simply absent: every control carries its default in `<noscript>`.
+page draws the same plan at the same numbers, because the labels are part of the
+drawing rather than a panel beside it.
 
 **Prices.** Every price carries the listing it came from and the day it was read,
 or it stays empty and the page says "not sourced yet". `tools/check.mjs` refuses

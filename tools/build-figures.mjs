@@ -25,7 +25,6 @@ if (!P) throw new Error("assets/plan.js did not define AMBANG_PLAN");
 
 const p = P.defaults();
 const block = `<div id="plan-box">
-        ${P.controls(p)}
         <div id="plan-out">${P.block(p)}</div>
       </div>`;
 

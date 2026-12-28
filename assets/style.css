@@ -284,6 +284,7 @@ figure.illustration svg {
  * below the two-column width they stack, plan first, with nothing between them */
 .pair {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
   align-items: start;
   margin: 24px 0;
@@ -301,9 +302,19 @@ figure.rail-detail {
   margin-left: auto;
   margin-right: auto;
 }
+figure.rail-detail svg {
+  max-width: 100%;
+  height: auto;
+}
 @media (max-width: 620px) {
   figure.illustration svg {
     max-width: 100%;
+  }
+  figure.plan {
+    overflow-x: auto;
+  }
+  figure.plan svg {
+    min-width: 560px;
   }
 }
 .step svg {
@@ -323,30 +334,54 @@ figure.rail-detail {
 }
 
 /* ---- the worked example's draggable numbers ---- */
-.plan-controls {
-  background: var(--card);
-  border: 1px solid var(--ln);
-  border-radius: 10px;
-  padding: 14px 16px;
-  margin: 24px 0 8px;
-  font-size: 15px;
+/* the numbers are drawn in the plan itself; with the scripts on, a Tangle
+ * handle sits exactly over each one and the drawing's own text is hidden, so
+ * there is one number in one place rather than a control panel above a picture */
+#plan-box {
+  position: relative;
 }
-.plan-controls p {
-  margin: 0;
+/* the plan is its own scroller: at phone width it keeps a readable size and
+ * scrolls sideways, so the numbers stay legible instead of colliding */
+figure.plan {
+  position: relative;
 }
-.plan-controls .TKAdjustableNumber {
-  color: var(--ac);
-  font-weight: 600;
-  border-bottom: 1px dashed var(--ac);
+.pair > figure {
+  min-width: 0;
+}
+.plan-dims {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+.plan-dim {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  line-height: 1;
+  font-family: system-ui, sans-serif;
+  font-weight: 400;
+}
+.plan-dim-rot {
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+.plan-live figure.plan text.dim {
+  visibility: hidden;
+}
+.plan-dim .TKAdjustableNumber,
+.plan-dim .TKAdjustableNumber.TKAdjustableNumberDown {
+  color: inherit;
+  border-bottom: 1px dashed currentColor;
   cursor: col-resize;
   padding: 0 1px;
 }
-.plan-controls .TKAdjustableNumber:hover,
-.plan-controls .TKAdjustableNumber.TKAdjustableNumberHover {
-  background: color-mix(in srgb, var(--ac) 14%, transparent);
+.plan-dim .TKAdjustableNumber:hover,
+.plan-dim .TKAdjustableNumber.TKAdjustableNumberHover {
+  background: color-mix(in srgb, currentColor 16%, transparent);
 }
-.plan-controls [data-var="run"] {
-  font-weight: 600;
+.plan-dim .TKAdjustableNumber.TKAdjustableNumberDown {
+  background: color-mix(in srgb, currentColor 26%, transparent);
 }
 /* the checks the numbers decide */
 .plan-checks {

@@ -8,8 +8,8 @@
  *
  *   AMBANG_PLAN.defaults()   the numbers the page starts with
  *   AMBANG_PLAN.derive(p)    what follows from them (the ramp run, the fit)
- *   AMBANG_PLAN.block(p)     the whole example: controls, plan, table, checks
- *   AMBANG_PLAN.controls(p)  the draggable numbers on their own
+ *   AMBANG_PLAN.block(p)     the whole example: plan, cutaway, ramp, table, checks
+ *   AMBANG_PLAN.dims(p)      the numbers on the drawing that can be dragged
  *   AMBANG_PLAN.figure(p)    the plan, the section and the illustration
  *   AMBANG_PLAN.table(p)     what the example meets and misses
  *   AMBANG_PLAN.checks(p)    every requirement the numbers decide, pass or fail
@@ -355,13 +355,9 @@
       /* the turning circle */
       '<circle cx="' + circleX + '" cy="' + circleY + '" r="' + turn / 2 +
       '" fill="none" stroke="#156c60" stroke-width="30" stroke-dasharray="110 70" />' +
-      '<text x="' + circleX + '" y="' + (circleY + 130) + '" text-anchor="middle" font-size="380" fill="#156c60">' +
-      turn + "</text>" +
       /* the WC room */
       '<rect x="' + wcX + '" y="' + y0 + '" width="' + p.wcLong + '" height="' + p.wcShort +
       '" fill="none" stroke="#8a5a00" stroke-width="20" stroke-dasharray="80 55" />' +
-      '<text x="' + (wcX + 70) + '" y="' + (y0 + p.wcShort - 80) + '" font-size="330" fill="#8a5a00">' +
-      p.wcLong + " × " + p.wcShort + "</text>" +
       '<rect x="' + (right - 600) + '" y="' + (y0 + 420) + '" width="380" height="640" rx="120" ' +
       'fill="#9db5a9" stroke="#35544b" stroke-width="18" />' +
       /* the bath, the basin, and the clear floor in front of it */
@@ -376,41 +372,23 @@
       /* the kitchen counter */
       '<rect x="' + (x0 + 60) + '" y="' + (y0 + 400) + '" width="600" height="2000" fill="#e4e0d6" ' +
       'stroke="#8a8778" stroke-width="18" />' +
-      /* the corridor's own width */
-      '<g><line x1="' + corrX + '" y1="' + (y0 + 1500) + '" x2="' + corrX2 + '" y2="' + (y0 + 1500) +
-      '" stroke="#9c1c1c" stroke-width="22" marker-start="url(#tick)" marker-end="url(#tick)" />' +
-      '<text x="' + (corrX + p.corridor / 2) + '" y="' + (y0 + 1420) +
-      '" text-anchor="middle" font-size="400" fill="#9c1c1c">' + p.corridor + "</text></g>" +
-      /* the entrance */
-      '<rect x="' + landingL + '" y="' + houseD + '" width="' + (landingR - landingL) + '" height="' +
-      REQ.landing + '" fill="#e8e5dc" stroke="#8a8778" stroke-width="18" />' +
-      '<rect x="' + rampL + '" y="' + rampY0 + '" width="' + FIXED.rampW + '" height="' + run +
-      '" fill="#dfe4d8" stroke="#8a8778" stroke-width="18" />' +
-      '<rect x="' + landingL + '" y="' + rampY1 + '" width="' + (landingR - landingL) + '" height="' +
-      REQ.landing + '" fill="#e8e5dc" stroke="#8a8778" stroke-width="18" />' +
-      (g.pathH > 0
-        ? '<rect x="' + rampL + '" y="' + g.pathY + '" width="' + FIXED.rampW + '" height="' + g.pathH +
-          '" fill="#e8e5dc" stroke="#8a8778" stroke-width="18" />'
-        : "") +
-      rails +
-      /* the ramp's own labels */
-      '<text x="' + (rampL - 360) + '" y="' + (rampY0 + rampY1) / 2 +
-      '" text-anchor="middle" font-size="400" fill="#9c1c1c" transform="rotate(-90 ' + (rampL - 360) + " " +
-      (rampY0 + rampY1) / 2 + ')">ramp · 1 in ' + REQ.slope + " · " + nf(run) + " run</text>" +
-      '<text x="' + (landingL - 220) + '" y="' + (houseD + 330) +
-      '" text-anchor="end" font-size="380" fill="#9c1c1c">step ' + p.step + "</text>" +
-      '<text x="' + (landingR + 60) + '" y="' + (houseD + 330) + '" font-size="380" fill="#35544b">' +
-      p.frontDoor + " clear</text>" +
-      '<text x="' + (landingR + 40) + '" y="' + (houseD + 700) + '" font-size="380" fill="#35544b">' +
-      REQ.landing + "</text>" +
-      '<text x="' + (landingR + 40) + '" y="' + (rampY1 + REQ.landing - 60) + '" font-size="380" fill="#35544b">' +
-      REQ.landing + "</text>" +
-      '<text x="' + (g.rampR + 200) + '" y="' + (rampY0 + 700) + '" font-size="380" fill="#202b29">' +
-      "handrails both sides</text>" +
-      '<text x="' + (g.rampR + 200) + '" y="' + (rampY0 + 1120) + '" font-size="380" fill="#202b29">' +
-      FIXED.railHeights.join(" · ") + " mm</text>" +
-      '<text x="' + (g.rampR + 200) + '" y="' + (rampY0 + 1540) + '" font-size="380" fill="#202b29">' +
-      "above the surface</text>" +
+      /* every number that can be dragged, from the one list of them */
+      dims(p)
+        .map(function (d) {
+          var text = d.parts
+            .map(function (part) {
+              return part.text !== undefined ? part.text : part.format === "thousands" ? nf(part.value) : part.value;
+            })
+            .join("");
+          return (
+            '<text class="dim" data-dim="' + d.name + '" x="' + d.x + '" y="' + d.y + '"' +
+            (d.anchor === "middle" ? ' text-anchor="middle"' : d.anchor === "end" ? ' text-anchor="end"' : "") +
+            ' font-size="' + d.size + '" fill="' + d.fill + '"' +
+            (d.rotate ? ' transform="rotate(-90 ' + d.x + " " + d.y + ')"' : "") +
+            ">" + esc(text) + "</text>"
+          );
+        })
+        .join("") +
       '<text x="' + (plotL + 120) + '" y="' + (plotFront - 120) + '" font-size="400" fill="#6b6a5e">' +
       "plot edge</text>" +
       '<text x="' + (plotL + 120) + '" y="' + (plotBack + 330) + '" font-size="400" fill="#6b6a5e">' +
@@ -448,7 +426,7 @@
         '<text x="' + (right + 76) + '" y="' + (y(mm) + 4) + '" font-size="14" fill="#9c1c1c">' + mm + "</text>";
     });
     return (
-      '<svg viewBox="0 0 620 560" role="img" aria-label="The ramp seen end on, 1200 millimetres wide with handrails on both sides at 650, 800 and 900 millimetres.">' +
+      '<svg viewBox="0 0 660 560" role="img" aria-label="The ramp seen end on, 1200 millimetres wide with handrails on both sides at 650, 800 and 900 millimetres.">' +
       '<rect x="' + (left - 30) + '" y="' + base + '" width="' + (right - left + 60) + '" height="26" fill="#dfe4d8" stroke="#35544b" stroke-width="2" />' +
       marks +
       '<line x1="' + (right + 40) + '" y1="' + y(950) + '" x2="' + (right + 40) + '" y2="' + (base + 20) +
@@ -457,28 +435,42 @@
     );
   }
 
-  function controls(p) {
-    var c = function (name, value, min, max, step, unit) {
-      return (
-        '<span class="TKAdjustableNumber" data-var="' + name + '" data-min="' + min + '" data-max="' + max +
-        '" data-step="' + step + '"><noscript>' + value + "</noscript></span>" + (unit || "")
-      );
-    };
-    return (
-      '<div class="plan-controls">' +
-      "<p><b>Drag the numbers.</b> The plan, its labels and the checks below follow them. " +
-      "The step at the front door is " + c("step", p.step, 100, 600, 10, " mm") +
-      ", so at 1 in " + REQ.slope + " the ramp runs " +
-      '<span id="run-out">' + nf(derive(p).run) + "</span> mm. " +
-      "The corridor is " + c("corridor", p.corridor, 700, 1800, 5, " mm") + " clear, " +
-      "the doors inside are " + c("door", p.door, 700, 1200, 5, " mm") + ", " +
-      "the front door is " + c("frontDoor", p.frontDoor, 800, 1400, 5, " mm") + ", " +
-      "the turning circle is " + c("turn", p.turn, 1200, 2100, 5, " mm") + ", " +
-      "the WC room is " + c("wcLong", p.wcLong, 1500, 3000, 5, "") + " by " +
-      c("wcShort", p.wcShort, 1200, 2400, 5, " mm") + ", " +
-      "and the plot has " + c("plotDepth", p.plotDepth, 4000, 14000, 50, " mm") + " in front of the house.</p>" +
-      "</div>"
-    );
+  /* Every number the drawing shows that can be dragged: one list, drawn as
+   * text for the page with JavaScript off and laid over as Tangle handles with
+   * it on, so the two cannot disagree about where a number sits or what it says.
+   * The run is the step at 1 in 12: drag either and the other follows. */
+  function dims(p) {
+    var g = geom(p);
+    var d = derive(p);
+    return [
+      { name: "corridor", x: g.corrX + p.corridor / 2, y: g.y0 + 1420, size: 400, fill: "#9c1c1c", anchor: "middle",
+        parts: [{ var: "corridor", value: p.corridor, min: 700, max: 1800, step: 5 }] },
+      { name: "turn", x: g.circleX, y: g.circleY + 130, size: 380, fill: "#156c60", anchor: "middle",
+        parts: [{ var: "turn", value: p.turn, min: 1200, max: 2100, step: 5 }] },
+      { name: "wc", x: g.wcX + 60, y: g.y0 + p.wcShort - 120, size: 250, fill: "#8a5a00", anchor: "start",
+        parts: [
+          { var: "wcLong", value: p.wcLong, min: 1500, max: 3000, step: 5 },
+          { text: " × " },
+          { var: "wcShort", value: p.wcShort, min: 1200, max: 2400, step: 5 },
+        ] },
+      { name: "door", x: g.livDoorL + p.door / 2, y: g.livY + 620, size: 340, fill: "#35544b", anchor: "middle",
+        parts: [{ var: "door", value: p.door, min: 700, max: 1200, step: 5 }] },
+      { name: "frontDoor", x: g.landingR + 60, y: g.houseD + 330, size: 380, fill: "#35544b", anchor: "start",
+        parts: [
+          { var: "frontDoor", value: p.frontDoor, min: 800, max: 1400, step: 5 },
+          { text: " clear" },
+        ] },
+      { name: "step", x: g.landingL - 220, y: g.houseD + 330, size: 380, fill: "#9c1c1c", anchor: "end",
+        parts: [{ text: "step " }, { var: "step", value: p.step, min: 100, max: 600, step: 10 }] },
+      { name: "run", x: g.rampL - 360, y: (g.rampY0 + g.rampY1) / 2, size: 400, fill: "#9c1c1c", anchor: "middle", rotate: true,
+        parts: [
+          { text: "ramp · 1 in " + REQ.slope + " · " },
+          { var: "run", value: d.run, min: 600, max: 7200, step: 120, format: "thousands" },
+          { text: " run" },
+        ] },
+      { name: "plot", x: g.plotR - 320, y: (g.houseD + g.plotFront) / 2, size: 380, fill: "#6b6a5e", anchor: "middle", rotate: true,
+        parts: [{ var: "plotDepth", value: p.plotDepth, min: 4000, max: 14000, step: 50 }] },
+    ];
   }
 
   function checks(p) {
@@ -591,18 +583,14 @@
   }
 
   function figure(p) {
-    var g = geom(p);
     return (
       '<div class="pair">' +
-      '<figure class="plan">' + plan(p) +
-      "<figcaption>A plan of the requirements, not a design of a building: a " +
-      g.houseW + " by " + g.houseD + " mm house on a " + (g.plotR - g.plotL) + " by " + (g.plotFront - g.plotBack) +
-      " mm plot, all at one scale.</figcaption></figure>" +
+      '<figure class="plan">' + plan(p) + "</figure>" +
       '<figure class="illustration">' + elevation(p) +
-      "<figcaption><b>The same house, seen from the front corner.</b> Not an artist's impression: every wall, opening and fitting is the plan's own geometry, projected into a cutaway, so a wall that moves in the plan moves here too. The two nearest walls are cut to a plinth so you can see in, and the ramp and its rails are at their real length and heights. It carries no numbers: the plan is the one to measure from.</figcaption></figure>" +
+      "<figcaption><b>The same house, seen from the front corner,</b> drawn from the same geometry.</figcaption></figure>" +
       "</div>" +
       '<figure class="rail-detail">' + section() +
-      "<figcaption>The ramp seen end on. The annex asks for two rails, at 650 mm for children and 800 mm for adults; the ADA asks for one between 865 and 965 mm. Both go on, on both sides, so one ramp carries three.</figcaption></figure>"
+      "<figcaption>Two rails a side, at 650 mm for children and 800 mm for adults (the annex), and one at 865 to 965 mm (the ADA): three on one ramp.</figcaption></figure>"
     );
   }
 
@@ -620,7 +608,7 @@
     rooms: rooms,
     fittings: fittings,
     plan: plan,
-    controls: controls,
+    dims: dims,
     figure: figure,
     table: table,
     checks: checks,
