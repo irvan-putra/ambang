@@ -298,6 +298,60 @@ case_(
   "has lost the tally",
 );
 
+// Nothing may be lost in the move: every requirement on exactly one spec page,
+// and no page carrying one the spec does not have.
+case_(
+  "a spec page carrying a requirement the spec does not have",
+  (d) =>
+    writeFileSync(
+      join(d, "spec", "stairs", "index.html"),
+      readFileSync(join(d, "spec", "stairs", "index.html"), "utf8").replace(
+        'data-item="stair-riser"',
+        'data-item="stair-riser" data-item="not-in-the-spec"',
+      ),
+    ),
+  "which is not in the spec",
+);
+case_(
+  "a requirement that is on two spec pages",
+  (d) =>
+    writeFileSync(
+      join(d, "spec", "ramps", "index.html"),
+      readFileSync(join(d, "spec", "ramps", "index.html"), "utf8").replace(
+        'data-item="ramp-slope"',
+        'data-item="ramp-slope" data-item="stair-riser"',
+      ),
+    ),
+  "is on 2 spec pages",
+);
+case_(
+  "a requirement that is on no spec page",
+  (d) =>
+    writeFileSync(
+      join(d, "spec", "stairs", "index.html"),
+      readFileSync(join(d, "spec", "stairs", "index.html"), "utf8").replace(/data-item="handrail-height"/g, 'data-item="handrail-height-gone"'),
+    ),
+  "is on no spec page",
+);
+
+// The tools page is content, so the price, the listing, the model and the day
+// have to be in the HTML and not only in the script.
+case_(
+  "a tools page that does not carry a price",
+  (d) => tools(d, "window.AMBANG.tools[0].price.amount = 999999;"),
+  "does not carry the price for",
+);
+case_(
+  "a tools page that does not carry the listing link",
+  (d) => tools(d, "window.AMBANG.tools[0].price.source = 'https://acehardware.co.id/other';"),
+  "does not carry the listing link for",
+);
+case_(
+  "a tools page that does not carry the model",
+  (d) => tools(d, "window.AMBANG.tools[0].model = 'A different model entirely';"),
+  "does not carry the model for",
+);
+
 // The harness's own failure path, which nothing else can reach: a case whose
 // expected message is wrong has to be reported as a failure, and the run has to
 // exit non-zero because of it. A harness that cannot tell you it is broken is
