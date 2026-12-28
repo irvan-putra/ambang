@@ -252,3 +252,28 @@ footer {
 .relation.rel-tighter {
   color: var(--fg);
 }
+
+.steps {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  margin: 20px 0 8px;
+}
+.step {
+  margin: 0;
+}
+.step svg {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  border: 1px solid var(--ln);
+  border-radius: 10px;
+  background: var(--card);
+  display: block;
+}
+.step figcaption {
+  font-size: 14px;
+  color: var(--mu);
+  margin-top: 8px;
+  max-width: 34ch;
+}

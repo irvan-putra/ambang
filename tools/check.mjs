@@ -77,6 +77,27 @@ if (!spec || !Array.isArray(spec.groups) || !spec.groups.length) {
   });
 });
 
+/* every price in the tool list carries its listing and the day it was read */
+const toolsSandbox = { window: {} };
+vm.runInNewContext(readFileSync(join(root, "assets/tools.js"), "utf8"), toolsSandbox);
+const tools = toolsSandbox.window.AMBANG.tools || [];
+if (!tools.length) problems.push("no tools listed");
+tools.forEach((t) => {
+  if (!t.id || !t.name || !t.for) problems.push(`tool without id, name or purpose: ${JSON.stringify(t.name)}`);
+  const price = t.price || {};
+  const hasAmount = typeof price.amount === "number" && price.amount > 0;
+  if (hasAmount) {
+    if (!price.source || !/^https:\/\//.test(price.source)) {
+      problems.push(`tool ${t.id}: a price needs the listing it came from, as an https link`);
+    }
+    if (!price.read_on || !/^\d{4}-\d{2}-\d{2}$/.test(price.read_on)) {
+      problems.push(`tool ${t.id}: a price needs the day it was read, as YYYY-MM-DD`);
+    }
+  } else if (price.amount !== null && price.amount !== undefined) {
+    problems.push(`tool ${t.id}: a price is either a number with a source and a date, or null`);
+  }
+});
+
 ["index.html", "spec/index.html", "screen/index.html", "journey/index.html"].forEach((page) => {
   if (!existsSync(join(root, page))) problems.push(`missing page: ${page}`);
 });

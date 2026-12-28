@@ -26,6 +26,8 @@ jobs:
         run: node tools/check.mjs
       - name: Check the spec page is not stale
         run: node tools/build-spec.mjs --check
+      - name: Check the worked example is not stale
+        run: node tools/build-figures.mjs --check
       - name: Check the verdicts and the arithmetic
         run: node tools/test.mjs
 

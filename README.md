@@ -27,12 +27,19 @@ browser, or read it on GitHub Pages.
 
 - **`spec/`** - the specification as data, one line per measurement, each with
   the clause it comes from and a link to it. The source is `assets/spec.js`.
-- **`screen/`** - the same list as a form: enter what you measured, get pass or
-  fail, and give each failure a fix class (cheap, expensive, cannot be fixed).
-  It is saved in the browser's local storage and sent nowhere.
+  Above the list is a worked example: a plan generated from the same data, with
+  the corridor drawn at exactly the required clear width, the turning circle at
+  its real diameter, and the entrance ramp at the length a real plot allows
+  rather than the length the requirement needs. It says which requirements the
+  example meets and which it misses.
+- **`screen/`** - four step-by-step drawings for taking the measurements, then
+  the same list as a form: enter what you measured, get pass or fail, and give
+  each failure a fix class (cheap, expensive, cannot be fixed). Below that is
+  the tool list with a box for what you already own. It is saved in the
+  browser's local storage and sent nowhere.
 - **`journey/`** - the failures become a modification list you price, then the
   purchase, the fees, the upkeep and the rent you no longer pay are compared at
-  today's prices, with the arithmetic shown.
+  today's prices, with the arithmetic shown and drawn as three bars to scale.
 
 `spec/index.html` carries its list as static HTML, generated from the data by
 `node tools/build-spec.mjs`; the same script with `--check` fails when the page
@@ -41,6 +48,14 @@ has gone stale against the data, and that is what CI runs.
 `tools/flow.html` is a manual flow test: opened from a local server it seeds one
 screened house into the browser and opens the plan, so you can see the failures
 carried through to the money.
+
+`node tools/build-figures.mjs` generates the worked example from the data, and
+`--check` fails when the page has gone stale, the same way `build-spec.mjs` does.
+
+**Prices.** Every price carries the listing it came from and the day it was read,
+or it stays empty and the page says "not sourced yet". `tools/check.mjs` refuses
+a price with no https source or no date, which is why the tool list currently
+shows no prices at all: none have been sourced yet.
 
 `node tools/check.mjs` checks the specification data: every scored requirement
 needs a number, a unit, and a source with a clause and an https link, and the

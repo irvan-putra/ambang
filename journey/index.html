@@ -90,6 +90,14 @@
 
       <h2 id="result-h">The result</h2>
       <div class="box out" id="result" aria-live="polite"></div>
+      <figure id="chart" hidden>
+        <div id="chart-svg"></div>
+        <figcaption>
+          The same three numbers as bars, so the shape of the trade is visible:
+          what it costs to get in, what the rent would need in portfolio, and
+          what the rent you avoid is worth once the upkeep is taken off.
+        </figcaption>
+      </figure>
       <p class="muted">
         What this does not do: it does not compound the house's value, inflate the
         rent you avoid, or model a mortgage. It compares two numbers at today's
@@ -242,6 +250,8 @@
               "at " + num("rate") + " percent"
             );
           }
+          drawChart(cashIn, portfolioIfRenting, portfolioEquivalent);
+
           if (isFinite(breakEven)) {
             line(
               "Years to break even on the cash",
@@ -255,6 +265,51 @@
               "Nothing to break even with yet: either no rent is entered, or the upkeep is as large as the rent.";
             out.appendChild(w);
           }
+        }
+
+        /* three bars, drawn to scale from the numbers just computed */
+        function drawChart(a, b, c) {
+          var fig = document.getElementById("chart");
+          var host = document.getElementById("chart-svg");
+          var rows = [
+            ["Cash to get in", a, "#202b29"],
+            ["Portfolio the rent would need", b, "#156c60"],
+            ["Portfolio the net is worth", c, "#6fd1ad"],
+          ].filter(function (r) {
+            return isFinite(r[1]) && r[1] > 0;
+          });
+          if (!rows.length) {
+            fig.hidden = true;
+            return;
+          }
+          fig.hidden = false;
+          var max = Math.max.apply(
+            null,
+            rows.map(function (r) {
+              return r[1];
+            }),
+          );
+          var w = 640;
+          var barH = 34;
+          var gap = 18;
+          var labelW = 250;
+          var h = rows.length * (barH + gap) + 10;
+          var svg =
+            '<svg viewBox="0 0 ' +
+            w +
+            " " +
+            h +
+            '" role="img" aria-label="Three bars to scale: cash to get in, the portfolio the rent would need, and the portfolio the net is worth." font-family="system-ui, sans-serif">';
+          rows.forEach(function (r, i) {
+            var y = i * (barH + gap) + 4;
+            var bw = Math.max(2, ((w - labelW - 150) * r[1]) / max);
+            svg +=
+              '<text x="0" y="' + (y + barH / 2 + 5) + '" font-size="13" fill="#202b29">' + r[0] + "</text>" +
+              '<rect x="' + labelW + '" y="' + y + '" width="' + bw + '" height="' + barH + '" rx="4" fill="' + r[2] + '"/>' +
+              '<text x="' + (labelW + bw + 8) + '" y="' + (y + barH / 2 + 5) + '" font-size="12" fill="#5c6b66">' + A.idr(r[1]) + "</text>";
+          });
+          svg += "</svg>";
+          host.innerHTML = svg;
         }
 
         render();
