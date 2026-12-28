@@ -1,0 +1,37 @@
+name: Open question
+description: Something the project has to answer before it can be built.
+title: "[question] "
+body:
+  - type: markdown
+    attributes:
+      value: The open questions live here rather than in the README. If it changes what gets specified, screened or costed, it belongs in this list.
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part
+      options:
+        - universal design - what has to be specified
+        - screening - telling a house that can be modified from one that cannot
+        - the financial plan
+        - something else
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: The question
+      description: The decision that has to be made, stated as a question with an answer someone could disagree with.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: What changes depending on the answer - a measurement, a price, a house being ruled out.
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Standards, research or listings that bear on it. One per line.
+      placeholder: |
+        - https://

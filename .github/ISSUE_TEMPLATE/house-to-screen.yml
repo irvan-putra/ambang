@@ -1,0 +1,36 @@
+name: A house to screen
+description: A listing that should be measured against the spec.
+title: "[house] "
+body:
+  - type: markdown
+    attributes:
+      value: A house on the market, put up to be screened for whether it can become one a person can still live in when they are old. The listing is the evidence; anything the listing does not say is a gap worth naming.
+  - type: input
+    id: listing
+    attributes:
+      label: The listing
+      description: The link, and the asking price as listed.
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Where it is
+      description: Town or district, and the country, since the standards that apply are local.
+    validations:
+      required: true
+  - type: textarea
+    id: known
+    attributes:
+      label: What the listing says
+      description: The facts it gives that bear on accessibility - floor area, storeys, doorway widths, bathroom layout, lift, step-free entry, plot size.
+  - type: textarea
+    id: gaps
+    attributes:
+      label: What it does not say
+      description: The measurements nobody can answer from the listing, which is usually most of them.
+  - type: textarea
+    id: changes
+    attributes:
+      label: What it would take
+      description: The modifications you can see it needing, and the ones you suspect it cannot take at all.

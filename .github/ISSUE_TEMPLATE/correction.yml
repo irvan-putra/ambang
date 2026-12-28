@@ -1,0 +1,28 @@
+name: Correction
+description: Something here or on the Kaji page that is wrong.
+title: "[correction] "
+body:
+  - type: markdown
+    attributes:
+      value: A measurement, a standard, a price or a claim that is wrong, with the source that shows it.
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: The file here, or the section of the Kaji page.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What it says now
+      description: Quote the line, so it can be found.
+    validations:
+      required: true
+  - type: textarea
+    id: should-say
+    attributes:
+      label: What it should say
+      description: The correction, and the source behind it.
+    validations:
+      required: true
