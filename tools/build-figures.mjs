@@ -19,6 +19,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const sandbox = { window: {} };
 vm.createContext(sandbox);
 vm.runInContext(readFileSync(join(root, "assets/plan.js"), "utf8"), sandbox);
+vm.runInContext(readFileSync(join(root, "assets/plan-3d.js"), "utf8"), sandbox);
 const P = sandbox.window.AMBANG_PLAN;
 if (!P) throw new Error("assets/plan.js did not define AMBANG_PLAN");
 

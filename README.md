@@ -33,7 +33,11 @@ browser, or read it on GitHub Pages.
   the basin, a WC inside the bedroom, and the entrance ramp drawn at the length
   its rise needs at 1 in 12, with a landing at each end, inside a plot drawn to
   the same scale. It says what the example draws; the checks under it say whether
-  each number passes at the numbers on screen.
+  each number passes at the numbers on screen. Beside the plan is the same house
+  in cutaway, projected from the plan's own geometry by `assets/plan-3d.js`: not
+  a drawing of a house but the plan seen from the front corner, so the walls,
+  the openings, the WC, the bathroom, the bath and the ramp are the plan's, not
+  a second version of them.
 - **`screen/`** - four step-by-step drawings for taking the measurements, then
   the same list as a form: enter what you measured, get pass or fail, and give
   each failure a fix class (cheap, expensive, cannot be fixed). Below that is

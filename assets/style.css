@@ -269,15 +269,16 @@ figure svg {
   height: auto;
   display: block;
 }
-/* the illustration is a picture of the plan, not a second plan: keep it
+/* the cutaway is the plan seen from a corner, not a second plan: keep it
  * smaller than the drawing on every screen */
-figure.illustration img {
+figure.illustration svg {
   width: 100%;
-  max-width: 520px;
+  max-width: 760px;
   height: auto;
   display: block;
   margin: 0 auto;
   border-radius: 10px;
+  background: #f7f6f1;
 }
 figure.rail-detail {
   max-width: 620px;
@@ -285,8 +286,8 @@ figure.rail-detail {
   margin-right: auto;
 }
 @media (max-width: 620px) {
-  figure.illustration img {
-    max-width: 74%;
+  figure.illustration svg {
+    max-width: 100%;
   }
 }
 .step svg {

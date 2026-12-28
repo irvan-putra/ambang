@@ -135,6 +135,77 @@
     return g;
   }
 
+  /* ---- the walls, the rooms and the fittings, once, for both pictures ----
+   *
+   * plan() draws the plan from these lists and plan-3d.js builds the cutaway
+   * from the same lists, so the two pictures cannot disagree about where a wall
+   * is or where a door opens. The exterior is four runs of wall with the front
+   * door left out of the south run, exactly as the partitions leave their own
+   * doorways out.
+   */
+  function walls(p) {
+    var g = geom(p);
+    var w = [];
+    var ext = function (x, y, ww, hh, side) {
+      w.push({ x: x, y: y, w: ww, h: hh, ext: true, side: side });
+    };
+    ext(0, 0, g.houseW, g.wall, "north");
+    ext(0, g.wall, g.wall, g.houseD - g.wall * 2, "west");
+    ext(g.houseW - g.wall, g.wall, g.wall, g.houseD - g.wall * 2, "east");
+    ext(g.wall, g.houseD - g.wall, g.doorL - g.wall, g.wall, "south");
+    ext(g.doorL + p.frontDoor, g.houseD - g.wall, g.houseW - g.wall - (g.doorL + p.frontDoor), g.wall, "south");
+    var part = function (x, y, ww, hh) {
+      w.push({ x: x, y: y, w: ww, h: hh, ext: false });
+    };
+    part(g.x0, g.livWall, g.livDoorL - g.x0, g.cw);
+    part(g.livDoorR, g.livWall, g.right - g.livDoorR, g.cw);
+    part(g.corrWallL, g.y0, g.cw, 2200 - g.y0);
+    part(g.corrWallL, 3015, g.cw, g.livWall - 3015);
+    part(g.corrX2, g.y0, g.cw, 800 - g.y0);
+    part(g.corrX2, 1615, g.cw, g.bedWall - 1615);
+    part(g.corrX2, 3615, g.cw, g.livWall - 3615);
+    part(g.corrWallR, g.bedY, g.right - g.corrWallR, g.cw);
+    part(g.wcWall, g.y0, g.cw, g.wcWallY - g.y0);
+    part(g.wcWall, g.wcY2, g.wcDoorL - g.wcWall, g.cw);
+    part(g.wcDoorR, g.wcY2, g.right - g.wcDoorR, g.cw);
+    return w;
+  }
+
+  /* the rooms as floor areas, with the label the plan puts in each */
+  function rooms(p) {
+    var g = geom(p);
+    return [
+      { id: "living", x: g.x0, y: g.livY, w: g.innerW, h: FIXED.livingD, tint: "#f7f3e9",
+        label: "living", lx: g.x0 + 200, ly: g.livY + 640, size: 470 },
+      { id: "kitchen", x: g.x0, y: g.y0, w: FIXED.kitchenW, h: g.livWall - g.y0, tint: "#ece4cd",
+        label: "kitchen", lx: g.x0 + 620, ly: g.y0 + 3450, size: 400 },
+      { id: "corridor", x: g.corrX, y: g.y0, w: p.corridor, h: g.livWall - g.y0, fill: "#e6efe9", tint: "#cfe0d7",
+        label: "corridor", lx: g.corrX + p.corridor / 2 + 150, ly: g.y0 + 3200, size: 430, rotate: true },
+      { id: "bedroom", x: g.corrWallR, y: g.y0, w: g.right - g.corrWallR, h: g.bedY - g.y0, tint: "#f0e6cd",
+        label: "bedroom", lx: g.corrWallR + 200, ly: g.y0 + 640, size: 440 },
+      { id: "bathroom", x: g.eastX, y: g.bathTop, w: g.bathW, h: g.bathD, tint: "#d3e3e9",
+        label: "bathroom", lx: g.tubX + 60, ly: g.livWall - 70, size: 300 },
+      { id: "wc", x: g.wcX, y: g.y0, w: p.wcLong, h: p.wcShort, tint: "#e2e8d5",
+        label: "WC", lx: g.wcX + 100, ly: g.y0 + 380, size: 400 },
+    ];
+  }
+
+  /* the fittings the plan draws, with the height each one stands to */
+  function fittings(p) {
+    var g = geom(p);
+    var t = FIXED.tubW / 2 > 120 ? 110 : 90;
+    return [
+      { id: "counter", x: g.x0 + 60, y: g.y0 + 400, w: 600, h: 2000, z0: 0, z1: 900, fill: "#e4e0d6" },
+      { id: "pan", x: g.right - 600, y: g.y0 + 420, w: 380, h: 640, z0: 0, z1: 420, fill: "#b7c8bf" },
+      { id: "basin", x: g.basinX, y: g.basinY, w: FIXED.basinW, h: FIXED.basinD, z0: 0, z1: 850, fill: "#b7c8bf" },
+      { id: "tubBody", x: g.tubX, y: g.tubY, w: FIXED.tubL, h: FIXED.tubW, z0: 0, z1: 400, fill: "#dfe8e4" },
+      { id: "tubRimN", x: g.tubX, y: g.tubY, w: FIXED.tubL, h: t, z0: 400, z1: 560, fill: "#eef4f1" },
+      { id: "tubRimS", x: g.tubX, y: g.tubY + FIXED.tubW - t, w: FIXED.tubL, h: t, z0: 400, z1: 560, fill: "#eef4f1" },
+      { id: "tubRimW", x: g.tubX, y: g.tubY + t, w: t, h: FIXED.tubW - t * 2, z0: 400, z1: 560, fill: "#eef4f1" },
+      { id: "tubRimE", x: g.tubX + FIXED.tubL - t, y: g.tubY + t, w: t, h: FIXED.tubW - t * 2, z0: 400, z1: 560, fill: "#eef4f1" },
+    ];
+  }
+
   function swing(hx, hy, len, a1, a2) {
     var p1 = [hx + len * Math.cos((a1 * Math.PI) / 180), hy + len * Math.sin((a1 * Math.PI) / 180)];
     var p2 = [hx + len * Math.cos((a2 * Math.PI) / 180), hy + len * Math.sin((a2 * Math.PI) / 180)];
@@ -239,35 +310,32 @@
       (plotFront - plotBack) + '" fill="#f2f4ec" />' +
       '<rect x="' + plotL + '" y="' + plotBack + '" width="' + (plotR - plotL) + '" height="' +
       (plotFront - plotBack) + '" fill="none" stroke="#8a8778" stroke-width="26" stroke-dasharray="170 110" />' +
-      /* the building */
-      '<rect x="0" y="0" width="' + houseW + '" height="' + houseD + '" fill="#202b29" />' +
+      /* the building: the floor, then every wall from the one list, with the
+       * front door and the interior doorways left out of it as openings */
       '<rect x="' + x0 + '" y="' + y0 + '" width="' + g.innerW + '" height="' + g.innerD + '" fill="#f4f1eb" />' +
-      /* partitions, with the door openings left out */
       '<g fill="#202b29">' +
-      '<rect x="' + x0 + '" y="' + livWall + '" width="' + (livDoorL - x0) + '" height="' + cw + '" />' +
-      '<rect x="' + livDoorR + '" y="' + livWall + '" width="' + (right - livDoorR) + '" height="' + cw + '" />' +
-      '<rect x="' + corrWallL + '" y="' + y0 + '" width="' + cw + '" height="' + (2200 - y0) + '" />' +
-      '<rect x="' + corrWallL + '" y="3015" width="' + cw + '" height="' + (livWall - 3015) + '" />' +
-      '<rect x="' + corrX2 + '" y="' + y0 + '" width="' + cw + '" height="' + (800 - y0) + '" />' +
-      '<rect x="' + corrX2 + '" y="1615" width="' + cw + '" height="' + (bedWall - 1615) + '" />' +
-      '<rect x="' + corrX2 + '" y="3615" width="' + cw + '" height="' + (livWall - 3615) + '" />' +
-      '<rect x="' + corrWallR + '" y="' + bedY + '" width="' + (right - corrWallR) + '" height="' + cw + '" />' +
-      '<rect x="' + wcWall + '" y="' + y0 + '" width="' + cw + '" height="' + (wcWallY - y0) + '" />' +
-      '<rect x="' + wcWall + '" y="' + wcY2 + '" width="' + (wcDoorL - wcWall) + '" height="' + cw + '" />' +
-      '<rect x="' + wcDoorR + '" y="' + wcY2 + '" width="' + (right - wcDoorR) + '" height="' + cw + '" />' +
+      walls(p)
+        .map(function (w) {
+          return '<rect x="' + w.x + '" y="' + w.y + '" width="' + w.w + '" height="' + w.h + '" />';
+        })
+        .join("") +
       "</g>" +
-      /* the corridor */
-      '<rect x="' + corrX + '" y="' + y0 + '" width="' + p.corridor + '" height="' + (livWall - y0) +
-      '" fill="#e6efe9" />' +
-      '<text x="' + (corrX + p.corridor / 2 + 150) + '" y="' + (y0 + 3200) +
-      '" text-anchor="middle" font-size="430" fill="#35544b" transform="rotate(-90 ' +
-      (corrX + p.corridor / 2 + 150) + " " + (y0 + 3200) + ')">corridor</text>' +
-      /* rooms */
-      room(x0 + 200, livY + 640, "living") +
-      room(x0 + 620, y0 + 3450, "kitchen", 400) +
-      room(corrWallR + 200, y0 + 640, "bedroom", 440) +
-      room(tubX + 60, livWall - 70, "bathroom", 300) +
-      room(wcX + 100, y0 + 380, "WC", 400) +
+      /* the corridor's own floor, and every room named from the same list */
+      rooms(p)
+        .map(function (r) {
+          var out = "";
+          if (r.fill) {
+            out += '<rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="' + r.fill + '" />';
+          }
+          if (r.rotate) {
+            out += '<text x="' + r.lx + '" y="' + r.ly + '" text-anchor="middle" font-size="' + r.size +
+              '" fill="#35544b" transform="rotate(-90 ' + r.lx + " " + r.ly + ')">' + esc(r.label) + "</text>";
+          } else {
+            out += room(r.lx, r.ly, r.label, r.size);
+          }
+          return out;
+        })
+        .join("") +
       /* windows */
       win(10, 900, 130, 1500) +
       win(10, livY + 450, 130, 1500) +
@@ -516,6 +584,12 @@
     return rows.filter(function (r) { return !r[4]; });
   }
 
+  function elevation(p) {
+    var E = root.AMBANG_PLAN3D;
+    if (!E) throw new Error("assets/plan-3d.js has to be loaded before the example can be drawn in cutaway");
+    return E.elevation(p);
+  }
+
   function figure(p) {
     var g = geom(p);
     return (
@@ -525,8 +599,8 @@
       " mm: the corridor is drawn at exactly the clear width the requirement asks, the turning circle at its real diameter, and the ramp at the length its own rule asks for: it is a ramp, not a path, so the 1 in 20 path figure does not apply to it and the ramp lines do. It is a plan of the requirements, not a design of a building.</figcaption></figure>" +
       '<figure class="rail-detail">' + section() +
       "<figcaption>The ramp seen end on. The annex asks for two rails, at 650 mm for children and 800 mm for adults; the ADA asks for one between 865 and 965 mm. Both go on, on both sides, so one ramp carries three.</figcaption></figure>" +
-      '<figure class="illustration"><img src="../assets/illustration.jpg" alt="An illustration of the same house in cutaway view: living room across the front, kitchen, bedroom with its own WC, and a bathroom with a bath behind them in the plan\u2019s own arrangement, with the same ramp and handrails at the front door." width="1400" height="1050" />' +
-      "<figcaption><b>An illustration, not the drawing.</b> What the same arrangement might look like lived in. It was made from the plan above as its reference, it carries no numbers, and where the picture and the drawing disagree, the drawing is right.</figcaption></figure>"
+      '<figure class="illustration">' + elevation(p) +
+      "<figcaption><b>The same house, seen from the front corner.</b> Not an artist's impression: every wall, every opening and every fitting here is the plan's own geometry, projected into a cutaway view, so a wall that moves in the plan moves here too. The two walls nearest you are cut to a plinth so you can see in, and the ramp and its three rails are at their real length and heights. It carries no numbers: the plan above is the one to measure from.</figcaption></figure>"
     );
   }
 
@@ -540,6 +614,9 @@
     defaults: defaults,
     derive: derive,
     geom: geom,
+    walls: walls,
+    rooms: rooms,
+    fittings: fittings,
     plan: plan,
     controls: controls,
     figure: figure,
