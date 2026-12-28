@@ -87,8 +87,10 @@ it touches, and none of them is a clash:
   the ADA wants 1:12 and 815 mm; build the ADA's numbers and the Indonesian rule
   is satisfied too.
 - **two elements**: the two rules want different heights on the same thing, so
-  you fit both. The handrail is the only one: a rail at 800 mm and a second
-  inside 865 to 965 mm on the same run.
+  you fit both. The handrail is the case: Indonesia requires two continuous
+  rails, at 650 mm for children and 800 mm for adults (Lampiran II B.2 butir 7
+  for ramps, B.1 butir 11 for stairs against a wall), and the ADA requires one
+  between 865 and 965 mm, so the same run carries three.
 - **adds**: a check the international set does not make at all, such as stair
   angle, the distance from the WC door to the pan, or circulation at 30 per cent
   of the space need.

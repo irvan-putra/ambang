@@ -981,7 +981,7 @@
           <div class="row">
             <div>
               <h4>Handrail heights on a ramp</h4>
-              <p class="muted">Requires 800 mm or less. The adult handrail height, with a second rail at 650 mm for children.</p>
+              <p class="muted">Requires 800 mm or less. The adult handrail height. The annex asks for two continuous rails on both sides of a ramp: 650 mm for children and 800 mm for adults.</p>
             </div>
             <div>
               <label for="in-id-ramp-handrail">Measured (mm)</label>
@@ -1018,6 +1018,27 @@
             <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
           </select>
           <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, B.1 butir 4</a></p>
+        </div>
+        <div class="item" data-item="id-stair-handrail">
+          <div class="row">
+            <div>
+              <h4>Handrails on a stair against a wall</h4>
+              <p class="muted">Requires 650 mm or more. The lower of the two rails. Butir 11 asks for two continuous rails at 65 to 80 cm on at least one wall side of a stair that runs against a wall.</p>
+            </div>
+            <div>
+              <label for="in-id-stair-handrail">Measured (mm)</label>
+              <input type="number" id="in-id-stair-handrail" inputmode="numeric" min="0" step="1" />
+            </div>
+          </div>
+          <p class="muted" data-verdict>not measured</p>
+          <label for="fix-id-stair-handrail">If it fails, what would fixing it be?</label>
+          <select id="fix-id-stair-handrail">
+            <option value="">not decided</option>
+            <option value="cheap">cheap: a threshold, a handle, a grab bar, a light</option>
+            <option value="expensive">expensive: a widened opening, a rebuilt bathroom, a ramp with its run</option>
+            <option value="cannot">cannot be fixed: the site, the storey count, the plot</option>
+          </select>
+          <p class="src"><a href="https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf">Permen PUPR 14/2017, Lampiran II, B.1 butir 11</a></p>
         </div>
         <div class="item" data-item="id-stair-tread">
           <div class="row">
