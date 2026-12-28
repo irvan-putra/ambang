@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>the spec: every dimension, with its clause</title>
+    <link rel="stylesheet" href="../assets/tangle/TangleKit.css" />
     <link rel="stylesheet" href="../assets/style.css" />
   </head>
   <body>
@@ -49,166 +50,11 @@
         it.
       </p>
       <!-- plan:begin -->
-        <figure>
-          <svg viewBox="-1920 -1420 12840 16040" role="img" aria-label="A worked example drawn from the requirements: a complete single-storey house 9000 by 7200 millimetres in plan on a plot 12000 millimetres wide, with the living room across the front, kitchen, bedroom, bathroom and WC behind it, a 915 millimetre corridor, 815 millimetre door openings, a 1525 millimetre turning circle in the bathroom, a 760 by 1220 millimetre clear floor at the basin, a WC room 2275 by 1525 millimetres at the back of the plan, and an entrance with a 300 millimetre step climbed by a ramp, not a path, at 1 in 12: 3,600 millimetres of run with a 1525 millimetre landing at each end, handrails on both sides at 650, 800, 900 millimetres, all inside the plot edge." font-family="system-ui, sans-serif">
-  <defs>
-    <marker id="tick" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="9" markerHeight="9" orient="auto">
-      <path d="M4,0 L4,8 M0,4 L8,4" stroke="#35544b" stroke-width="1.4" fill="none" />
-    </marker>
-    <pattern id="hatch" width="110" height="110" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <line x1="0" y1="0" x2="0" y2="110" stroke="#9db5a9" stroke-width="14" />
-    </pattern>
-  </defs>
-
-  <!-- the plot -->
-  <rect x="-1500" y="-1000" width="12000" height="15200" fill="#f2f4ec" />
-  <rect x="-1500" y="-1000" width="12000" height="15200" fill="none" stroke="#8a8778" stroke-width="26" stroke-dasharray="170 110" />
-
-  <!-- the building: walls are the dark band, the floor is what is left -->
-  <rect x="0" y="0" width="9000" height="7200" fill="#202b29" />
-  <rect x="150" y="150" width="8700" height="6900" fill="#f4f1eb" />
-
-  <!-- interior partitions, with the door openings left out -->
-  <g fill="#202b29">
-    <!-- the wall between the living room and the back rooms, with the corridor's mouth in it -->
-    <rect x="150" y="4450" width="3000" height="100" />
-    <rect x="4065" y="4450" width="4785" height="100" />
-    <!-- the corridor's two walls, with the kitchen and bedroom doors in the west and east ones -->
-    <rect x="3050" y="150" width="100" height="2050" />
-    <rect x="3050" y="3015" width="100" height="1435" />
-    <rect x="4065" y="150" width="100" height="650" />
-    <rect x="4065" y="1615" width="100" height="1685" />
-    <rect x="4065" y="4115" width="100" height="335" />
-    <!-- the wall between the bedroom and the bathroom and WC room -->
-    <rect x="4165" y="2250" width="4685" height="100" />
-    <!-- the wall between the bathroom and the WC room, with the WC door in it -->
-    <rect x="6465" y="2350" width="100" height="850" />
-    <rect x="6465" y="4100" width="100" height="350" />
-  </g>
-
-  <!-- the corridor, exactly the requirement wide -->
-  <rect x="3150" y="150" width="915" height="4300" fill="#e6efe9" />
-  <text x="3757.5" y="3350" text-anchor="middle" font-size="430" fill="#35544b" transform="rotate(-90 3757.5 3350)">corridor</text>
-
-  <!-- rooms -->
-  <text x="350" y="5190" font-size="470" fill="#202b29" font-weight="600">living</text>
-  <text x="1050" y="790" font-size="470" fill="#202b29" font-weight="600">kitchen</text>
-  <text x="4385" y="790" font-size="440" fill="#202b29" font-weight="600">bedroom</text>
-  <text x="4700" y="4400" font-size="280" fill="#202b29" font-weight="600">bathroom</text>
-  <text x="6675" y="2730" font-size="400" fill="#202b29" font-weight="600">WC</text>
-
-  <!-- windows -->
-  <g><rect x="10" y="900" width="130" height="1500" fill="#dceaf0" stroke="#47605a" stroke-width="16" /><line x1="75" y1="900" x2="75" y2="2400" stroke="#47605a" stroke-width="16" /></g>
-  <g><rect x="10" y="5000" width="130" height="1500" fill="#dceaf0" stroke="#47605a" stroke-width="16" /><line x1="75" y1="5000" x2="75" y2="6500" stroke="#47605a" stroke-width="16" /></g>
-  <g><rect x="700" y="10" width="1500" height="130" fill="#dceaf0" stroke="#47605a" stroke-width="16" /><line x1="700" y1="75" x2="2200" y2="75" stroke="#47605a" stroke-width="16" /></g>
-  <g><rect x="4700" y="10" width="1500" height="130" fill="#dceaf0" stroke="#47605a" stroke-width="16" /><line x1="4700" y1="75" x2="6200" y2="75" stroke="#47605a" stroke-width="16" /></g>
-  <g><rect x="8860" y="400" width="130" height="900" fill="#dceaf0" stroke="#47605a" stroke-width="16" /><line x1="8925" y1="400" x2="8925" y2="1300" stroke="#47605a" stroke-width="16" /></g>
-  <g><rect x="8860" y="2800" width="130" height="1100" fill="#dceaf0" stroke="#47605a" stroke-width="16" /><line x1="8925" y1="2800" x2="8925" y2="3900" stroke="#47605a" stroke-width="16" /></g>
-  <g><rect x="3300" y="7060" width="1500" height="130" fill="#dceaf0" stroke="#47605a" stroke-width="16" /><line x1="3300" y1="7125" x2="4800" y2="7125" stroke="#47605a" stroke-width="16" /></g>
-  <g><rect x="6000" y="7060" width="1500" height="130" fill="#dceaf0" stroke="#47605a" stroke-width="16" /><line x1="6000" y1="7125" x2="7500" y2="7125" stroke="#47605a" stroke-width="16" /></g>
-
-  <!-- doors, with their swings -->
-  <g><line x1="1400" y1="7050" x2="2300" y2="7050" stroke="#202b29" stroke-width="40" /><path d="M 2300 7050 A 900 900 0 0 0 1400 6150" fill="none" stroke="#7d8b86" stroke-width="24" stroke-dasharray="70 50" /></g>
-  <g><line x1="3050" y1="3015" x2="3050" y2="2200" stroke="#202b29" stroke-width="40" /><path d="M 3050 2200 A 815 815 0 0 0 2235 3015" fill="none" stroke="#7d8b86" stroke-width="24" stroke-dasharray="70 50" /></g>
-  <g><line x1="4165" y1="1615" x2="4165" y2="800" stroke="#202b29" stroke-width="40" /><path d="M 4165 800 A 815 815 0 0 0 4980 1615" fill="none" stroke="#7d8b86" stroke-width="24" stroke-dasharray="70 50" /></g>
-  <g><line x1="4165" y1="4115" x2="4165" y2="3300" stroke="#202b29" stroke-width="40" /><path d="M 4165 3300 A 815 815 0 0 0 4980 4115" fill="none" stroke="#7d8b86" stroke-width="24" stroke-dasharray="70 50" /></g>
-  <g><line x1="6565" y1="4100" x2="6565" y2="3200" stroke="#202b29" stroke-width="40" /><path d="M 6565 3200 A 900 900 0 0 0 7465 4100" fill="none" stroke="#7d8b86" stroke-width="24" stroke-dasharray="70 50" /></g>
-
-  <!-- the turning circle, drawn at its real size -->
-  <circle cx="4987.5" cy="3112.5" r="762.5" fill="none" stroke="#156c60" stroke-width="30" stroke-dasharray="110 70" />
-  <text x="4987.5" y="3242.5" text-anchor="middle" font-size="380" fill="#156c60">1525</text>
-
-  <!-- the WC room, at the rule's own two dimensions -->
-  <rect x="6565" y="2350" width="2275" height="1525" fill="none" stroke="#8a5a00" stroke-width="20" stroke-dasharray="80 55" />
-  <text x="6635" y="3795" font-size="330" fill="#8a5a00">2275 × 1525</text>
-  <rect x="8250" y="2770" width="380" height="640" rx="120" fill="#9db5a9" stroke="#35544b" stroke-width="18" />
-
-  <!-- the clear floor at the basin -->
-  <rect x="5645" y="2410" width="760" height="1220" fill="none" stroke="#8a5a00" stroke-width="22" stroke-dasharray="60 45" />
-  <rect x="6005" y="2370" width="420" height="170" rx="60" fill="#9db5a9" stroke="#35544b" stroke-width="18" />
-  
-
-  <!-- kitchen counter -->
-  <rect x="210" y="550" width="600" height="2000" fill="#e4e0d6" stroke="#8a8778" stroke-width="18" />
-
-  <!-- the corridor's own width, measured where it matters -->
-  <g><line x1="3150" y1="1650" x2="4065" y2="1650" stroke="#9c1c1c" stroke-width="22" marker-start="url(#tick)" marker-end="url(#tick)" /><text x="3607.5" y="1560" text-anchor="middle" font-size="400" fill="#9c1c1c">915</text></g>
-
-  <!-- the entrance: a step, a ramp at 1 in 12, a landing at each end -->
-  <rect x="1050" y="7200" width="1600" height="1525" fill="#e8e5dc" stroke="#8a8778" stroke-width="18" />
-  <rect x="1250" y="8725" width="1200" height="3600" fill="#dfe4d8" stroke="#8a8778" stroke-width="18" />
-  <rect x="1050" y="12325" width="1600" height="1525" fill="#e8e5dc" stroke="#8a8778" stroke-width="18" />
-  <rect x="1250" y="13850" width="1200" height="350" fill="#e8e5dc" stroke="#8a8778" stroke-width="18" />
-  <!-- handrails: two sides, three heights -->
-  <g stroke="#202b29" stroke-width="34" stroke-linecap="round">
-    <line x1="1310" y1="8425" x2="1310" y2="12625" />
-    <line x1="2390" y1="8425" x2="2390" y2="12625" />
-  </g>
-  <text x="2770" y="9425" font-size="360" fill="#202b29">handrails both sides</text>
-  <text x="2770" y="9845" font-size="360" fill="#202b29">650 · 800 · 900 mm</text>
-  <text x="2770" y="10265" font-size="360" fill="#202b29">above the surface</text>
-
-  <!-- the ramp's length, its landings, and the step at the door -->
-  <g><line x1="1010" y1="8725" x2="1010" y2="12325" stroke="#9c1c1c" stroke-width="22" marker-start="url(#tick)" marker-end="url(#tick)" />
-  <text x="890" y="10525" text-anchor="middle" font-size="400" fill="#9c1c1c" transform="rotate(-90 890 10525)">ramp · 1 in 12 · 3,600 run</text></g>
-  <g><line x1="2670" y1="7200" x2="2670" y2="8725" stroke="#35544b" stroke-width="22" marker-start="url(#tick)" marker-end="url(#tick)" /><text x="2760" y="7962.5" text-anchor="middle" font-size="340" fill="#35544b">1525</text></g>
-  <g><line x1="2670" y1="12325" x2="2670" y2="13850" stroke="#35544b" stroke-width="22" marker-start="url(#tick)" marker-end="url(#tick)" /><text x="2760" y="13087.5" text-anchor="middle" font-size="340" fill="#35544b">1525</text></g>
-  <text x="830" y="7530" text-anchor="end" font-size="380" fill="#9c1c1c">step 300</text>
-  <text x="1850" y="7530" text-anchor="middle" font-size="330" fill="#156c60">900 clear</text>
-
-  <text x="-1380" y="14040" font-size="360" fill="#8a8778">plot edge</text>
-  <text x="-1380" y="-530" font-size="340" fill="#4a4a44">9000 × 7200 mm house · plot 12000 × 15200 mm</text>
-</svg>
-          <figcaption>The worked example, drawn from the requirements in the list below, with the plot, the ramp and the house at one scale. A single-storey plan of 9000 by 7200 mm on a plot 12000 by 15200 mm: the corridor is drawn at exactly the clear width the requirement asks, the turning circle at its real diameter, and the ramp at the length its own rule asks for: it is a ramp, not a path, so the 1 in 20 path figure does not apply to it and the ramp lines do. It is a plan of the requirements, not a design of a building.</figcaption>
-        </figure>
-        <figure class="rail-detail">
-          <svg viewBox="-220 -1300 2780 2010" role="img" aria-label="A section across the ramp: 1200 millimetres wide, with a handrail on each side carrying three rails at 650, 800, 900 millimetres above the surface. The two lower rails are the annex's, at 650 for children and 800 for adults; the upper one is the ADA's, between 865 and 965." font-family="system-ui, sans-serif">
-  <text x="620" y="-1130" text-anchor="middle" font-size="125" font-weight="600" fill="#202b29">the ramp, seen end on</text>
-  <!-- the ramp, end on -->
-  <rect x="0" y="0" width="1200" height="150" fill="#dfe4d8" stroke="#35544b" stroke-width="18" />
-  <!-- the posts and the rails, both sides -->
-  <g stroke="#4a4a44" stroke-width="36" stroke-linecap="round">
-    <line x1="60" y1="0" x2="60" y2="-900" />
-    <line x1="1140" y1="0" x2="1140" y2="-900" />
-  </g>
-  <g fill="#8a5a00"><circle cx="60" cy="-650" r="48" /><circle cx="1140" cy="-650" r="48" /></g><g fill="#8a5a00"><circle cx="60" cy="-800" r="48" /><circle cx="1140" cy="-800" r="48" /></g><g fill="#156c60"><circle cx="60" cy="-900" r="48" /><circle cx="1140" cy="-900" r="48" /></g>
-  <!-- the heights, dimensioned to the right -->
-  <g stroke="#9c1c1c" stroke-width="16" fill="none">
-    <line x1="1500" y1="0" x2="1500" y2="-900" marker-start="url(#tickd)" marker-end="url(#tickd)" />
-    <line x1="1260" y1="-650" x2="1520" y2="-650" stroke-dasharray="50 40" /><line x1="1260" y1="-800" x2="1520" y2="-800" stroke-dasharray="50 40" /><line x1="1260" y1="-900" x2="1520" y2="-900" stroke-dasharray="50 40" />
-  </g>
-  <text x="1570" y="-615" font-size="120" fill="#9c1c1c">650</text><text x="1570" y="-765" font-size="120" fill="#9c1c1c">800</text><text x="1570" y="-865" font-size="120" fill="#9c1c1c">900</text>
-  <!-- what each rail is there for -->
-  <g font-size="105">
-    <circle cx="30" cy="290" r="30" fill="#8a5a00" /><text x="100" y="325" fill="#8a5a00">650 and 800: the annex's two rails</text>
-    <circle cx="30" cy="430" r="30" fill="#156c60" /><text x="100" y="465" fill="#156c60">900: the ADA's one, 865 to 965</text>
-    <text x="30" y="600" font-size="100" fill="#35544b">1200 wide · 1080 clear between the rails</text>
-  </g>
-  <defs>
-    <marker id="tickd" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="9" markerHeight="9" orient="auto">
-      <path d="M4,0 L4,8 M0,4 L8,4" stroke="#9c1c1c" stroke-width="1.6" fill="none" />
-    </marker>
-  </defs>
-</svg>
-          <figcaption>The ramp seen end on. The annex asks for two rails, at 650 mm for children and 800 mm for adults; the ADA asks for one between 865 and 965 mm. Both go on, on both sides, so one ramp carries three.</figcaption>
-        </figure>
-        <figure class="illustration">
-          <img src="../assets/illustration.jpg" alt="An illustration of the same house in cutaway view: living room across the front, kitchen, bedroom, bathroom and WC behind it in the plan's own arrangement, with the same ramp and handrails at the front door." width="1400" height="1050" />
-          <figcaption><b>An illustration, not the drawing.</b> What the same arrangement might look like lived in. It was made from the plan above as its reference, it carries no numbers, and where the picture and the drawing disagree, the drawing is right.</figcaption>
-        </figure>
-        <!-- plan:end -->
-      <!-- plan-table:begin -->
-        <table>
-          <thead>
-            <tr><th scope="col">The example</th><th scope="col">What it does</th></tr>
-          </thead>
-          <tbody>
-            <tr><td class="q">Meets</td><td><ul class="plain"><li>A whole house in plan: living across the front, kitchen, bedroom, bathroom and WC behind it, with the corridor between them.</li><li>The front door opens into the living room, and the WC is at the back of the plan behind a turn, not facing or beside the door.</li><li>An entrance with a 300 mm step, climbed by a ramp rather than a path: 3,600 mm of run at 1 in 12, a 1525 mm landing at each end, 1200 mm wide with handrails on both sides, drawn inside the plot edge. The 1 in 20 figure is the rule for a path and does not apply to this route: it is a ramp, built to the ramp lines instead (ADA 405.2 for the slope, 405.7 for the landings, 505.4 for the rail heights), so no part of it is a step.</li><li>Handrails on both sides of the ramp, drawn at 650, 800, 900 mm above the surface.</li><li>A 915 mm clear corridor, at the requirement's own width.</li><li>Every door opening 815 mm clear, measured with the leaf open, and the two entrance doors at 900 mm.</li><li>A 1525 mm turning circle drawn at full size in the bathroom, with a 760 by 1220 mm clear floor at the basin.</li><li>A WC room 2275 by 1525 mm, the Indonesian rule's own two dimensions, with a 900 mm door.</li></ul></td></tr>
-            <tr><td class="q">Misses</td><td><ul class="plain"><li>Nothing structural, no services, no site: this is a plan of the requirements, not a design of a building.</li></ul></td></tr>
-          </tbody>
-        </table>
-        <p class="muted">A 600 mm step at this door would need 7,200 mm of run at 1 in 12, plus a 1525 mm landing at each end, and the plot has 7,000 mm in front of the house. That is why the example's step is 300 mm: 3,600 mm of run and two landings take 6,650 mm of it. The step is the first number to fix on a plot, because it decides how much of the garden the ramp will take.</p>
-        <!-- plan-table:end -->
+      <div id="plan-box">
+        <div class="plan-controls"><p><b>Drag the numbers.</b> The plan, its labels and the checks below follow them. The step at the front door is <span class="TKAdjustableNumber" data-var="step" data-min="100" data-max="600" data-step="10"><noscript>300</noscript></span> mm, so at 1 in 12 the ramp runs <span id="run-out">3,600</span> mm. The corridor is <span class="TKAdjustableNumber" data-var="corridor" data-min="700" data-max="1800" data-step="5"><noscript>915</noscript></span> mm clear, the doors inside are <span class="TKAdjustableNumber" data-var="door" data-min="700" data-max="1200" data-step="5"><noscript>815</noscript></span> mm, the front door is <span class="TKAdjustableNumber" data-var="frontDoor" data-min="800" data-max="1400" data-step="5"><noscript>900</noscript></span> mm, the turning circle is <span class="TKAdjustableNumber" data-var="turn" data-min="1200" data-max="2100" data-step="5"><noscript>1525</noscript></span> mm, the WC room is <span class="TKAdjustableNumber" data-var="wcLong" data-min="1500" data-max="3000" data-step="5"><noscript>2275</noscript></span> by <span class="TKAdjustableNumber" data-var="wcShort" data-min="1200" data-max="2400" data-step="5"><noscript>1525</noscript></span> mm, and the plot has <span class="TKAdjustableNumber" data-var="plotDepth" data-min="4000" data-max="14000" data-step="50"><noscript>7000</noscript></span> mm in front of the house.</p></div>
+        <div id="plan-out"><figure class="plan"><svg viewBox="-1920 -1420 12840 16040" role="img" aria-label="A worked example drawn from the requirements: a complete single-storey house 9000 by 7200 millimetres in plan on a plot 12000 millimetres wide, with the living room across the front, the kitchen behind it, a bedroom at the back with its own WC, and a bathroom off the corridor with a 1700 by 750 millimetre bath, a 915 millimetre corridor, 815 millimetre door openings, a 1525 millimetre turning circle in the bathroom, a 760 by 1220 millimetre clear floor at the basin, a WC room 2275 by 1525 millimetres inside the bedroom, and an entrance with a 300 millimetre step climbed by a ramp, not a path, at 1 in 12: 3,600 millimetres of run with a 1525 millimetre landing at each end, handrails on both sides at 650, 800, 900 millimetres, all inside the plot edge." font-family="system-ui, sans-serif"><defs><marker id="tick" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="9" markerHeight="9" orient="auto"><path d="M4,0 L4,8 M0,4 L8,4" stroke="#35544b" stroke-width="1.4" fill="none" /></marker></defs><rect x="-1500" y="-1000" width="12000" height="15200" fill="#f2f4ec" /><rect x="-1500" y="-1000" width="12000" height="15200" fill="none" stroke="#8a8778" stroke-width="26" stroke-dasharray="170 110" /><rect x="0" y="0" width="9000" height="7200" fill="#202b29" /><rect x="150" y="150" width="8700" height="6900" fill="#f4f1eb" /><g fill="#202b29"><rect x="150" y="4450" width="2400" height="100" /><rect x="3365" y="4450" width="5485" height="100" /><rect x="2400" y="150" width="100" height="2050" /><rect x="2400" y="3015" width="100" height="1435" /><rect x="3415" y="150" width="100" height="650" /><rect x="3415" y="1615" width="100" height="1085" /><rect x="3415" y="3615" width="100" height="835" /><rect x="3515" y="2600" width="5335" height="100" /><rect x="6475" y="150" width="100" height="1625" /><rect x="6475" y="1675" width="225" height="100" /><rect x="7600" y="1675" width="1250" height="100" /></g><rect x="2500" y="150" width="915" height="4300" fill="#e6efe9" /><text x="3107.5" y="3350" text-anchor="middle" font-size="430" fill="#35544b" transform="rotate(-90 3107.5 3350)">corridor</text><text x="350" y="5190" font-size="470" fill="#202b29" font-weight="600">living</text><text x="770" y="3600" font-size="400" fill="#202b29" font-weight="600">kitchen</text><text x="3715" y="790" font-size="440" fill="#202b29" font-weight="600">bedroom</text><text x="7060" y="4380" font-size="300" fill="#202b29" font-weight="600">bathroom</text><text x="6675" y="530" font-size="400" fill="#202b29" font-weight="600">WC</text><g><rect x="10" y="900" width="130" height="1500" fill="#dceaf0" stroke="#47605a" stroke-width="16" /><line x1="75" y1="900" x2="75" y2="2400" stroke="#47605a" stroke-width="16" /></g><g><rect x="10" y="5000" width="130" height="1500" fill="#dceaf0" stroke="#47605a" stroke-width="16" /><line x1="75" y1="5000" x2="75" y2="6500" stroke="#47605a" stroke-width="16" /></g><g><rect x="700" y="10" width="1500" height="130" fill="#dceaf0" stroke="#47605a" stroke-width="16" /><line x1="700" y1="75" x2="2200" y2="75" stroke="#47605a" stroke-width="16" /></g><g><rect x="3900" y="10" width="1500" height="130" fill="#dceaf0" stroke="#47605a" stroke-width="16" /><line x1="3900" y1="75" x2="5400" y2="75" stroke="#47605a" stroke-width="16" /></g><g><rect x="8860" y="400" width="130" height="900" fill="#dceaf0" stroke="#47605a" stroke-width="16" /><line x1="8925" y1="400" x2="8925" y2="1300" stroke="#47605a" stroke-width="16" /></g><g><rect x="8860" y="2900" width="130" height="1100" fill="#dceaf0" stroke="#47605a" stroke-width="16" /><line x1="8925" y1="2900" x2="8925" y2="4000" stroke="#47605a" stroke-width="16" /></g><g><rect x="3300" y="7060" width="1500" height="130" fill="#dceaf0" stroke="#47605a" stroke-width="16" /><line x1="3300" y1="7125" x2="4800" y2="7125" stroke="#47605a" stroke-width="16" /></g><g><rect x="6000" y="7060" width="1500" height="130" fill="#dceaf0" stroke="#47605a" stroke-width="16" /><line x1="6000" y1="7125" x2="7500" y2="7125" stroke="#47605a" stroke-width="16" /></g><g><line x1="1400" y1="7050" x2="2300" y2="7050" stroke="#202b29" stroke-width="40" /><path d="M 2300 7050 A 900 900 0 0 0 1400 6150" fill="none" stroke="#7d8b86" stroke-width="24" stroke-dasharray="70 50" /></g><g><line x1="3365" y1="4550" x2="2550" y2="4550" stroke="#202b29" stroke-width="40" /><path d="M 2550 4550 A 815 815 0 0 0 3365 5365" fill="none" stroke="#7d8b86" stroke-width="24" stroke-dasharray="70 50" /></g><g><line x1="2400" y1="3015" x2="2400" y2="2200" stroke="#202b29" stroke-width="40" /><path d="M 2400 2200 A 815 815 0 0 0 1585 3015" fill="none" stroke="#7d8b86" stroke-width="24" stroke-dasharray="70 50" /></g><g><line x1="3515" y1="1615" x2="3515" y2="800" stroke="#202b29" stroke-width="40" /><path d="M 3515 800 A 815 815 0 0 0 4330 1615" fill="none" stroke="#7d8b86" stroke-width="24" stroke-dasharray="70 50" /></g><g><line x1="3515" y1="3615" x2="3515" y2="2800" stroke="#202b29" stroke-width="40" /><path d="M 3515 2800 A 815 815 0 0 0 4330 3615" fill="none" stroke="#7d8b86" stroke-width="24" stroke-dasharray="70 50" /></g><g><line x1="6700" y1="1775" x2="7600" y2="1775" stroke="#202b29" stroke-width="40" /><path d="M 7600 1775 A 900 900 0 0 0 6700 2675" fill="none" stroke="#7d8b86" stroke-width="24" stroke-dasharray="70 50" /></g><circle cx="5150" cy="3600" r="762.5" fill="none" stroke="#156c60" stroke-width="30" stroke-dasharray="110 70" /><text x="5150" y="3730" text-anchor="middle" font-size="380" fill="#156c60">1525</text><rect x="6575" y="150" width="2275" height="1525" fill="none" stroke="#8a5a00" stroke-width="20" stroke-dasharray="80 55" /><text x="6645" y="1595" font-size="330" fill="#8a5a00">2275 × 1525</text><rect x="8250" y="570" width="380" height="640" rx="120" fill="#9db5a9" stroke="#35544b" stroke-width="18" /><rect x="7000" y="2750" width="1700" height="750" rx="90" fill="#dfe8e4" stroke="#35544b" stroke-width="22" /><rect x="7095" y="2830" width="1510" height="590" rx="60" fill="#cfe0da" stroke="#35544b" stroke-width="14" /><rect x="6030" y="2810" width="760" height="1220" fill="none" stroke="#8a5a00" stroke-width="22" stroke-dasharray="60 45" /><rect x="6200" y="4030" width="420" height="170" rx="60" fill="#9db5a9" stroke="#35544b" stroke-width="18" /><rect x="210" y="550" width="600" height="2000" fill="#e4e0d6" stroke="#8a8778" stroke-width="18" /><g><line x1="2500" y1="1650" x2="3415" y2="1650" stroke="#9c1c1c" stroke-width="22" marker-start="url(#tick)" marker-end="url(#tick)" /><text x="2957.5" y="1570" text-anchor="middle" font-size="400" fill="#9c1c1c">915</text></g><rect x="1050" y="7200" width="1600" height="1525" fill="#e8e5dc" stroke="#8a8778" stroke-width="18" /><rect x="1250" y="8725" width="1200" height="3600" fill="#dfe4d8" stroke="#8a8778" stroke-width="18" /><rect x="1050" y="12325" width="1600" height="1525" fill="#e8e5dc" stroke="#8a8778" stroke-width="18" /><rect x="1250" y="13850" width="1200" height="350" fill="#e8e5dc" stroke="#8a8778" stroke-width="18" /><g stroke="#202b29" stroke-width="34" stroke-linecap="round"><line x1="1310" y1="8725" x2="1310" y2="12325" /><line x1="2390" y1="8725" x2="2390" y2="12325" /></g><text x="890" y="10525" text-anchor="middle" font-size="400" fill="#9c1c1c" transform="rotate(-90 890 10525)">ramp · 1 in 12 · 3,600 run</text><text x="830" y="7530" text-anchor="end" font-size="380" fill="#9c1c1c">step 300</text><text x="2710" y="7530" font-size="380" fill="#35544b">900 clear</text><text x="2690" y="7900" font-size="380" fill="#35544b">1525</text><text x="2690" y="13790" font-size="380" fill="#35544b">1525</text><text x="2650" y="9425" font-size="380" fill="#202b29">handrails both sides</text><text x="2650" y="9845" font-size="380" fill="#202b29">650 · 800 · 900 mm</text><text x="2650" y="10265" font-size="380" fill="#202b29">above the surface</text><text x="-1380" y="14080" font-size="400" fill="#6b6a5e">plot edge</text><text x="-1380" y="-670" font-size="400" fill="#6b6a5e">9000 × 7200 mm house · plot 12000 × 15200 mm</text></svg><figcaption>The worked example, drawn from the requirements in the list below, with the plot, the ramp and the house at one scale. A single-storey plan of 9000 by 7200 mm on a plot 12000 by 15200 mm: the corridor is drawn at exactly the clear width the requirement asks, the turning circle at its real diameter, and the ramp at the length its own rule asks for: it is a ramp, not a path, so the 1 in 20 path figure does not apply to it and the ramp lines do. It is a plan of the requirements, not a design of a building.</figcaption></figure><figure class="rail-detail"><svg viewBox="0 0 620 560" role="img" aria-label="The ramp seen end on, 1200 millimetres wide with handrails on both sides at 650, 800 and 900 millimetres."><rect x="90" y="520" width="460" height="26" fill="#dfe4d8" stroke="#35544b" stroke-width="2" /><line x1="120" y1="520" x2="120" y2="142" stroke="#35544b" stroke-width="9" /><line x1="520" y1="520" x2="520" y2="142" stroke="#35544b" stroke-width="9" /><circle cx="120" cy="247" r="9" fill="#9c5a00" stroke="#202b29" stroke-width="1.5" /><circle cx="520" cy="247" r="9" fill="#9c5a00" stroke="#202b29" stroke-width="1.5" /><line x1="540" y1="247" x2="590" y2="247" stroke="#9c1c1c" stroke-width="2" stroke-dasharray="4 3" /><text x="596" y="251" font-size="14" fill="#9c1c1c">650</text><line x1="120" y1="520" x2="120" y2="142" stroke="#35544b" stroke-width="9" /><line x1="520" y1="520" x2="520" y2="142" stroke="#35544b" stroke-width="9" /><circle cx="120" cy="184" r="9" fill="#9c5a00" stroke="#202b29" stroke-width="1.5" /><circle cx="520" cy="184" r="9" fill="#9c5a00" stroke="#202b29" stroke-width="1.5" /><line x1="540" y1="184" x2="590" y2="184" stroke="#9c1c1c" stroke-width="2" stroke-dasharray="4 3" /><text x="596" y="188" font-size="14" fill="#9c1c1c">800</text><line x1="120" y1="520" x2="120" y2="142" stroke="#35544b" stroke-width="9" /><line x1="520" y1="520" x2="520" y2="142" stroke="#35544b" stroke-width="9" /><circle cx="120" cy="142" r="9" fill="#156c60" stroke="#202b29" stroke-width="1.5" /><circle cx="520" cy="142" r="9" fill="#156c60" stroke="#202b29" stroke-width="1.5" /><line x1="540" y1="142" x2="590" y2="142" stroke="#9c1c1c" stroke-width="2" stroke-dasharray="4 3" /><text x="596" y="146" font-size="14" fill="#9c1c1c">900</text><line x1="560" y1="121" x2="560" y2="540" stroke="#9c1c1c" stroke-width="2" marker-start="url(#tick)" marker-end="url(#tick)" /></svg><figcaption>The ramp seen end on. The annex asks for two rails, at 650 mm for children and 800 mm for adults; the ADA asks for one between 865 and 965 mm. Both go on, on both sides, so one ramp carries three.</figcaption></figure><figure class="illustration"><img src="../assets/illustration.jpg" alt="An illustration of the same house in cutaway view: living room across the front, kitchen, bedroom with its own WC, and a bathroom with a bath behind them in the plan’s own arrangement, with the same ramp and handrails at the front door." width="1400" height="1050" /><figcaption><b>An illustration, not the drawing.</b> What the same arrangement might look like lived in. It was made from the plan above as its reference, it carries no numbers, and where the picture and the drawing disagree, the drawing is right.</figcaption></figure><table class="plan-table"><thead><tr><th scope="col">The example</th><th scope="col">What it draws</th></tr></thead><tbody><tr><td class="q">Draws</td><td><ul class="plain"><li>A whole house in plan: living across the front, the kitchen behind it, and off the corridor a bedroom with its own WC and a bathroom with a bath in it.</li><li>The front door opens into the living room, and the WC sits inside the bedroom at the back, not facing or beside the front door.</li><li>An entrance with a 300 mm step, climbed by a ramp rather than a path: 3,600 mm of run at 1 in 12, a 1525 mm landing at each end, 1200 mm wide with handrails on both sides, drawn inside the plot edge. The 1 in 20 figure is the rule for a path and does not apply to this route: it is a ramp, built to the ramp lines instead (ADA 405.2 for the slope, 405.7 for the landings, 505.4 for the rail heights), so no part of it is a step.</li><li>Handrails on both sides of the ramp, drawn at 650, 800, 900 mm above the surface.</li><li>A corridor 915 mm clear, with a 815 mm door from the living room into it.</li><li>Every door opening 815 mm clear, measured with the leaf open, and the front door and the WC door at 900 mm.</li><li>A 1525 mm turning circle drawn at full size in the bathroom, with a 760 by 1220 mm clear floor at the basin, and a 1700 by 750 mm bath beside them.</li><li>A WC room 2275 by 1525 mm, the Indonesian rule's own two dimensions, with a 900 mm door, reached from inside the bedroom.</li></ul></td></tr><tr><td class="q">Does not draw</td><td><ul class="plain"><li>Nothing structural, no services, no site: this is a plan of the requirements, not a design of a building.</li></ul></td></tr></tbody></table><p class="muted">A 600 mm step at this door would need 7,200 mm of run at 1 in 12, plus a 1525 mm landing at each end, and the plot has 7,000 mm in front of the house. That is why the example's step is 300 mm: 3,600 mm of run and two landings take 6,650 mm of it. The step is the first number to fix on a plot, because it decides how much of the garden the ramp will take.</p><div class="plan-checks"><p class="check-summary pass">Every check passes at these numbers.</p><table><thead><tr><th scope="col">The number</th><th scope="col">Here</th><th scope="col">The rule</th><th scope="col">State</th></tr></thead><tbody><tr class="pass" data-check="corridor"><td>corridor clear width</td><td>915 mm</td><td>at least 915 mm</td><td>pass</td></tr><tr class="pass" data-check="door"><td>internal door clear width</td><td>815 mm</td><td>at least 815 mm</td><td>pass</td></tr><tr class="pass" data-check="frontDoor"><td>front door clear width</td><td>900 mm</td><td>at least 900 mm</td><td>pass</td></tr><tr class="pass" data-check="turn"><td>turning circle</td><td>1525 mm</td><td>at least 1525 mm</td><td>pass</td></tr><tr class="pass" data-check="circleFits"><td>the circle inside the bathroom</td><td>1525 mm in 1750 mm</td><td>it has to fit</td><td>pass</td></tr><tr class="pass" data-check="wcLong"><td>WC room, one side</td><td>2275 mm</td><td>at least 2275 mm</td><td>pass</td></tr><tr class="pass" data-check="wcShort"><td>WC room, the other side</td><td>1525 mm</td><td>at least 1525 mm</td><td>pass</td></tr><tr class="pass" data-check="ramp"><td>ramp, landings and path inside the plot</td><td>7,000 mm of 7,000 mm</td><td>the plot has to hold it</td><td>pass</td></tr></tbody></table></div></div>
+      </div>
+      <!-- plan-table:end -->
       <!-- spec:begin -->
         <h2 id="approach">Getting to the door</h2>
         <div class="item">
@@ -510,5 +356,12 @@
         Next: <a href="../screen/">measure a house against it</a>.
       </p>
     </main>
+    <script src="../assets/tangle/mootools.js"></script>
+    <script src="../assets/tangle/sprintf.js"></script>
+    <script src="../assets/tangle/BVTouchable.js"></script>
+    <script src="../assets/tangle/Tangle.js"></script>
+    <script src="../assets/tangle/TangleKit.js"></script>
+    <script src="../assets/plan.js"></script>
+    <script src="../assets/plan-live.js"></script>
   </body>
 </html>

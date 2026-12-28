@@ -29,9 +29,11 @@ browser, or read it on GitHub Pages.
   the clause it comes from and a link to it. The source is `assets/spec.js`.
   Above the list is a worked example: a plan generated from the same data, with
   the corridor drawn at exactly the required clear width, the turning circle at
-  its real diameter, and the entrance ramp drawn at the length its rise needs at
-  1 in 12, with a landing at each end, inside a plot drawn to the same scale. It
-  says which requirements the example meets and which it misses.
+  its real diameter, a bathroom off the corridor with a bath and a clear floor at
+  the basin, a WC inside the bedroom, and the entrance ramp drawn at the length
+  its rise needs at 1 in 12, with a landing at each end, inside a plot drawn to
+  the same scale. It says what the example draws; the checks under it say whether
+  each number passes at the numbers on screen.
 - **`screen/`** - four step-by-step drawings for taking the measurements, then
   the same list as a form: enter what you measured, get pass or fail, and give
   each failure a fix class (cheap, expensive, cannot be fixed). Below that is
@@ -51,6 +53,19 @@ carried through to the money.
 
 `node tools/build-figures.mjs` generates the worked example from the data, and
 `--check` fails when the page has gone stale, the same way `build-spec.mjs` does.
+
+**The numbers on the page are controls.** `assets/plan.js` is the only place the
+plan's geometry lives: the build writes the static block from it, and the page
+draws the same block from it again, so the drawing and the generated HTML cannot
+drift apart. `assets/plan-live.js` wires the numbers to it with
+[Tangle](https://github.com/worrydream/Tangle) (Bret Victor, MIT), vendored from
+masak's copy in `assets/tangle/` rather than pulled in as a dependency. Drag the
+step and the ramp run, both landings and the plot-depth check move with it; drag
+a width and every label that carries it, and the pass or fail state of each check
+that depends on it, changes with it, so a number that breaks a rule shows the
+rule broken instead of leaving the page claiming a pass. With JavaScript off the
+page still draws the same plan from the same data at the default numbers, and the
+controls are simply absent: every control carries its default in `<noscript>`.
 
 **Prices.** Every price carries the listing it came from and the day it was read,
 or it stays empty and the page says "not sourced yet". `tools/check.mjs` refuses
@@ -102,7 +117,7 @@ that the list was missing them: opening force on an interior door (ADA 404.2.9,
 5 lbf) and a passing space on a narrow route (ADA 403.5.3, 1525 mm). The
 Indonesian force limit of 5 kg is therefore a **looser** line, and the 1840 mm
 corridor for two wheelchair users is **stricter** than the ADA's passing space.
-The list is 41 scored requirements and 3 to record by hand.
+The list is 42 scored requirements and 3 to record by hand.
 `tools/check.mjs` tests each stricter, looser and same label against the two
 numbers, so a line cannot claim a relation its numbers do not bear out.
 

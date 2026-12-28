@@ -304,3 +304,68 @@ figure.rail-detail {
   margin-top: 8px;
   max-width: 34ch;
 }
+
+/* ---- the worked example's draggable numbers ---- */
+.plan-controls {
+  background: var(--card);
+  border: 1px solid var(--ln);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 24px 0 8px;
+  font-size: 15px;
+}
+.plan-controls p {
+  margin: 0;
+}
+.plan-controls .TKAdjustableNumber {
+  color: var(--ac);
+  font-weight: 600;
+  border-bottom: 1px dashed var(--ac);
+  cursor: col-resize;
+  padding: 0 1px;
+}
+.plan-controls .TKAdjustableNumber:hover,
+.plan-controls .TKAdjustableNumber.TKAdjustableNumberHover {
+  background: color-mix(in srgb, var(--ac) 14%, transparent);
+}
+.plan-controls [data-var="run"] {
+  font-weight: 600;
+}
+/* the checks the numbers decide */
+.plan-checks {
+  margin: 18px 0 8px;
+}
+.plan-checks table {
+  font-size: 14px;
+}
+.plan-checks td:last-child,
+.plan-checks th:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+.plan-checks tr.pass td:last-child {
+  color: var(--ac);
+  font-weight: 600;
+}
+.plan-checks tr.fail td:last-child {
+  color: var(--bad);
+  font-weight: 700;
+}
+.plan-checks tr.fail td {
+  background: color-mix(in srgb, var(--bad) 8%, transparent);
+}
+.check-summary {
+  font-size: 14px;
+  margin: 0 0 6px;
+}
+.check-summary.pass {
+  color: var(--ac);
+}
+.check-summary.fail {
+  color: var(--bad);
+  font-weight: 600;
+}
+td.q.fail {
+  color: var(--bad);
+  font-weight: 700;
+}
