@@ -1,0 +1,44 @@
+#!/usr/bin/env node
+// The gate over the measurement: every range has to be covered.
+//
+//   node tools/coverage-gate.mjs [--report coverage/coverage.json]
+//
+// 100 is the whole rule, with nothing excluded. A range no page or no tool
+// reaches is either a branch that should have a case, code that should be
+// deleted, or something the measurement cannot see - and the third kind is
+// worth writing down rather than leaving the number short. So there is no
+// threshold here to lower: the gate fails below 100 and names what is short.
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const report = process.argv.includes("--report")
+  ? process.argv[process.argv.indexOf("--report") + 1]
+  : join(ROOT, "coverage", "coverage.json");
+
+let summary;
+try {
+  summary = JSON.parse(readFileSync(report, "utf8"));
+} catch (err) {
+  console.error(`coverage gate: no measurement at ${report}: ${err.message}`);
+  process.exit(2);
+}
+
+const short = (summary.files || []).filter((file) => file.pct < 100);
+if (!short.length && summary.statements === 100) {
+  console.log(
+    `coverage gate: every range covered (${summary.ranges.covered}/${summary.ranges.total})`,
+  );
+  process.exit(0);
+}
+
+for (const file of short.sort((a, b) => a.pct - b.pct)) {
+  const open = file.total - file.covered;
+  console.error(`coverage gate: ${file.file} ${file.covered}/${file.total}, ${open} range(s) never ran`);
+}
+console.error(
+  `coverage gate: ${summary.statements}% of ${summary.ranges.total} ranges; every range has to be covered` +
+    (summary.pages_measured ? "" : " (the pages were not measured: no browser here)"),
+);
+process.exit(1);

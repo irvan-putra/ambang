@@ -3,3 +3,6 @@ Thumbs.db
 *.log
 .idea/
 .vscode/
+
+# The measurement writes here; the point that matters is coverage-history.json.
+coverage/

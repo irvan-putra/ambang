@@ -1,0 +1,43 @@
+name: Coverage
+
+# What the tools and the pages actually run, measured in the same job that gates
+# it. ambang had one workflow, the pages deploy, and nothing measured coverage,
+# so there was no point for patuh to plot and no gate to fail.
+#
+# The measurement is tools/coverage.mjs: the tools under NODE_V8_COVERAGE and the
+# pages through Chrome's DevTools protocol (tools/page-coverage.mjs over
+# tools/v8-coverage.cjs, no package installed). The gate is
+# tools/coverage-gate.mjs: every range covered, nothing excluded.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: coverage
+  cancel-in-progress: true
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+      - name: Install node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Measure the tools and the pages
+        run: node tools/coverage.mjs
+      - name: Gate every range
+        run: node tools/coverage-gate.mjs
+      # The point is recorded whatever the gate said: a run that failed the gate
+      # is a run whose figure the history should carry, and patuh reads this file
+      # with no credential at all.
+      - name: Record this run's point
+        if: always()
+        run: sh ci/record-coverage.sh python3 tools/coverage_point.py --istanbul coverage/coverage-summary.json
