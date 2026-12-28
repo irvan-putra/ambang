@@ -52,6 +52,16 @@ if (!spec || !Array.isArray(spec.groups) || !spec.groups.length) {
     if (item.kind === "ratio" && !(item.value > 1)) {
       problems.push(`${where}: a ratio is written 1:N with N greater than 1`);
     }
+    /* a line that asks for two elements cannot be printed as one number to beat:
+     * "650 mm or more" invites one rail at 650, which is the requirement missed */
+    if (item.relation === "two-elements") {
+      if (!item.shows) {
+        problems.push(`${where}: asks for two elements, so it has to say how it is written, not print one number`);
+      } else if (/^\d/.test(item.shows)) {
+        problems.push(`${where}: asks for two elements, and its line still reads as one number (${item.shows})`);
+      }
+    }
+
     if (item.origin === "id") {
       if (!relations.has(item.relation)) {
         problems.push(`${where}: an Indonesian entry must say its relation to the international set`);

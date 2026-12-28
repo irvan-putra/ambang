@@ -108,7 +108,9 @@ project cannot afford.
 ## Which rules, and which country
 
 Two sets, and the order between them is settled: **international as the minimum
-quality, Indonesia wherever it adds a check**.
+quality, Indonesia wherever it tightens a check, asks for one the international
+set does not, or wants a second element**. Where the two want different numbers
+on one thing, both are fitted.
 
 - The international set is the 2010 ADA Standards (a United States standard for
   public accommodation), plus the visitability minimum, England's Approved

@@ -37,6 +37,7 @@
   };
 
   A.requirement = function (item) {
+    if (item.shows) return item.shows;
     if (item.kind === "bool") return "a yes";
     if (item.kind === "note") return "record it";
     if (item.kind === "ratio") return "1 : " + item.value + " or flatter";

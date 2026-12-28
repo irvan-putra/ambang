@@ -426,7 +426,7 @@
         '<text x="' + (right + 76) + '" y="' + (y(mm) + 4) + '" font-size="14" fill="#9c1c1c">' + mm + "</text>";
     });
     return (
-      '<svg viewBox="0 0 660 560" role="img" aria-label="The ramp seen end on, 1200 millimetres wide with handrails on both sides at 650, 800 and 900 millimetres.">' +
+      '<svg viewBox="0 0 660 560" role="img" aria-label="The ramp seen end on, 1200 millimetres wide with two continuous handrails on both sides at 650 and 800 millimetres, and the third rail at 900, the one the ADA asks for.">' +
       '<rect x="' + (left - 30) + '" y="' + base + '" width="' + (right - left + 60) + '" height="26" fill="#dfe4d8" stroke="#35544b" stroke-width="2" />' +
       marks +
       '<line x1="' + (right + 40) + '" y1="' + y(950) + '" x2="' + (right + 40) + '" y2="' + (base + 20) +
@@ -592,7 +592,7 @@
       "<figcaption><b>The same house, seen from the front corner,</b> drawn from the same geometry.</figcaption></figure>" +
       "</div>" +
       '<figure class="rail-detail">' + section() +
-      "<figcaption>Two rails a side, at 650 mm for children and 800 mm for adults (the annex), and one at 865 to 965 mm (the ADA): three on one ramp.</figcaption></figure>"
+      "<figcaption>Two continuous rails a side, at 650 and 800 mm (the annex), and one inside 865 to 965 mm (the ADA): three on one ramp, and no single rail meets both.</figcaption></figure>"
     );
   }
 

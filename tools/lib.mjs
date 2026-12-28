@@ -33,6 +33,9 @@ export const idr = (n) =>
 
 /* one requirement, written the same way on every page that shows it */
 export function requirement(item) {
+  /* some requirements are not a number to beat: two rails at two heights is a
+   * shape, and printing "650 mm or more" would invite one rail at 650 */
+  if (item.shows) return item.shows;
   if (item.kind === "bool") return "a yes";
   if (item.kind === "note") return "record it";
   if (item.kind === "ratio") return "1 : " + item.value + " or flatter";

@@ -341,7 +341,9 @@ window.AMBANG.spec = {
           kind: "min",
           value: 865,
           unit: "mm",
+          shows: "865 to 965 mm",
           ask: "Top of the gripping surface above the stair nosing or ramp surface. The same clause sets the top at 965 mm, so a rail has to land between the two.",
+          note: "This is the rail the ADA asks for, and where the annex also applies it is the third: the two at 650 and 800 mm sit below it, and a single rail cannot meet both rules.",
           source: {
             std: "ADA 2010",
             clause: "505.4",
@@ -430,7 +432,7 @@ window.AMBANG.spec.groups.push({
   id: "indonesia",
   title: "What Indonesia adds",
   intro:
-    "Each line below is a requirement from the annexes of Permen PUPR 14/2017, set beside the international line it touches. Where Indonesia allows more, the international number is the one to build to, and both are then met.",
+    "Each line below is a requirement from the annexes of Permen PUPR 14/2017, set beside the international line it touches. Where Indonesia is stricter the Indonesian number meets both, where it is looser the international one does, and where the two want different elements the run carries both.",
   items: [
     {
       id: "id-door-main",
@@ -568,11 +570,12 @@ window.AMBANG.spec.groups.push({
       kind: "max",
       value: 800,
       unit: "mm",
-      ask: "The adult handrail height. The annex asks for two continuous rails on both sides of a ramp: 650 mm for children and 800 mm for adults.",
+      shows: "two continuous rails, at 650 and 800 mm",
+      ask: "On both sides of a ramp, at 65 and 80 cm. Measure the upper rail; the lower is 650 mm.",
       origin: "id",
       relation: "two-elements",
       beside: "handrail-height",
-      note: "Three rails on the same run, not a choice between two rules. The annex requires two: Lampiran II B.2 butir 7 says a ramp must carry two continuous handrails on both sides, at 65 cm for children and 80 cm for adults, and it makes neither one conditional. The ADA asks for a rail between 865 and 965 mm. Fit 650 mm, 800 mm, and one inside 865 to 965 mm, and both rules are met on one handrail run.",
+      note: "Lampiran II B.2 butir 7 asks for both rails on both sides, at 65 and 80 cm, and neither is conditional, so one rail is not the requirement met. The ADA's rail is a third: fit 650 mm, 800 mm, and one inside 865 to 965 mm, and both rules are met on one handrail run.",
       source: { std: "Permen PUPR 14/2017", clause: "Lampiran II, B.2 butir 7", url: "https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf" },
     },
     {
@@ -594,11 +597,12 @@ window.AMBANG.spec.groups.push({
       kind: "min",
       value: 650,
       unit: "mm",
-      ask: "The lower of the two rails. Butir 11 asks for two continuous rails at 65 to 80 cm on at least one wall side of a stair that runs against a wall.",
+      shows: "two continuous rails, at 650 and 800 mm",
+      ask: "On at least one wall side of a stair that runs against a wall, at 65 and 80 cm. Measure the lower rail; the upper one is 800 mm.",
       origin: "id",
       relation: "two-elements",
       beside: "handrail-height",
-      note: "Three rails again, from a different clause: Lampiran II B.1 butir 11 requires two continuous handrails at 65 to 80 cm on at least one wall side of a stair against a wall, and the ADA asks for one between 865 and 965 mm. Fit the two the annex asks for and one inside 865 to 965 mm.",
+      note: "Lampiran II B.1 butir 11 asks for both rails, at 65 and 80 cm, and neither is conditional, so one rail is not the requirement met. The ADA's rail is a third: fit 650 mm, 800 mm, and one inside 865 to 965 mm, and both rules are met on one run.",
       source: { std: "Permen PUPR 14/2017", clause: "Lampiran II, B.1 butir 11", url: "https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf" },
     },
     {

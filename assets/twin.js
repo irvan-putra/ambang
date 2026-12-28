@@ -339,7 +339,7 @@
   function ruleText(r) {
     var it = rule(r.id);
     if (r.id === "id-stair-riser") return "between " + it.value + " and " + rv("stair-riser") + " mm";
-    if (r.id === "handrail-height") return "between " + it.value + " and 965 mm";
+    if (r.id === "handrail-height") return "865 to 965 mm";
     if (r.id === "id-stair-handrail") return "two continuous rails, at 650 and 800 mm";
     if (r.id === "entry-step") return "a yes";
     if (r.id === "ramp-slope") return "1 in " + it.value + " or flatter, and a ramp to measure";

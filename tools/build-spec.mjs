@@ -28,7 +28,8 @@ function item(item) {
   out.push(`            <p><span class="req">${esc(requirement(item))}</span></p>`);
   out.push(`            <p class="muted">${esc(item.ask)}</p>`);
   if (item.note) {
-    out.push(`            <p class="relation rel-${esc(item.relation)}">${esc(item.note)}</p>`);
+    const cls = item.relation ? `relation rel-${esc(item.relation)}` : "relation";
+    out.push(`            <p class="${cls}">${esc(item.note)}</p>`);
   }
   if (item.source) {
     out.push(
