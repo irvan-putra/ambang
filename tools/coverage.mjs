@@ -61,10 +61,17 @@ function owned(url) {
 }
 
 /**
- * Add one script's ranges to the tally, keyed by the range itself: the same
- * script runs in several processes here (every fixture case runs the check
- * again), and adding the counts would report a file with twenty times its own
- * ranges. A range counts as covered when any run covered it.
+ * Add one script's ranges to the tally, keyed by the range's own offsets.
+ *
+ * The rule, because getting it wrong makes the number wrong in the direction
+ * nobody questions - a lower figure reads as honesty:
+ *   - a range is keyed by its offsets, loaded once or a hundred times; adding
+ *     counts instead reports a file with as many ranges as it had loads, and a
+ *     range that one load covered and another did not lands as both;
+ *   - a range that never ran is UNCOVERED, not absent. Reading "absent" as
+ *     "uncovered" hides every gap and reports 100% because nothing was written
+ *     down about it - which this file did for one run before it was caught.
+ * A range counts as covered when any run covered it.
  */
 function add(tally, file, script) {
   const entry = tally.get(file) || { ranges: new Map() };

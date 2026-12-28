@@ -192,6 +192,73 @@ case_(
   "has a script tag inside a script tag",
 );
 
+// The tool list: every price carries its listing, its day, its model and its seller,
+// and a listing that is not https is not a listing.
+const tools = (d, statement) => {
+  const path = join(d, "assets", "tools.js");
+  writeFileSync(path, `${readFileSync(path, "utf8")}\n${statement}\n`);
+};
+case_(
+  "a tool with no name or purpose",
+  (d) => tools(d, "window.AMBANG.tools[0].name = '';"),
+  "tool without id, name or purpose",
+);
+case_(
+  "a price with no https listing",
+  (d) => tools(d, "window.AMBANG.tools[0].price.source = 'http://acehardware.co.id/x';"),
+  "a price needs the listing it came from, as an https link",
+);
+case_(
+  "a price with no day it was read",
+  (d) => tools(d, "window.AMBANG.tools[0].price.read_on = '';"),
+  "a price needs the day it was read",
+);
+case_(
+  "a price with no model",
+  (d) => tools(d, "window.AMBANG.tools[0].model = '';"),
+  "a price needs the exact model or size",
+);
+case_(
+  "a price with no seller",
+  (d) => tools(d, "window.AMBANG.tools[0].seller = null;"),
+  "a price needs its seller",
+);
+case_(
+  "a marketplace price with no amount",
+  (d) => tools(d, "window.AMBANG.tools[0].market.amount = 0;"),
+  "a marketplace price needs an amount",
+);
+
+// The pages' own halves: an index that stops linking to a child, and the two
+// markers the builders write into the HTML.
+case_(
+  "an index that does not link to one of its children",
+  (d) =>
+    writeFileSync(
+      join(d, "spec", "index.html"),
+      readFileSync(join(d, "spec", "index.html"), "utf8").replace('href="stairs/"', 'href="stairs-typo/"'),
+    ),
+  "does not link to stairs/",
+);
+case_(
+  "the spec index without its basis markers",
+  (d) =>
+    writeFileSync(
+      join(d, "spec", "index.html"),
+      readFileSync(join(d, "spec", "index.html"), "utf8").replace("<!-- basis:begin -->", ""),
+    ),
+  "has lost its basis markers",
+);
+case_(
+  "the tools page without its tools markers",
+  (d) =>
+    writeFileSync(
+      join(d, "screen", "tools", "index.html"),
+      readFileSync(join(d, "screen", "tools", "index.html"), "utf8").replace("<!-- tools:begin -->", ""),
+    ),
+  "has lost its tools markers",
+);
+
 console.log(
   failures ? `check tests: ${failures} case(s) failed` : "check tests: every failure path says what it should",
 );
