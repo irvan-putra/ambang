@@ -10,7 +10,14 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import vm from "node:vm";
 
-export const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+/* The tree the builders read and write: this file's own repository unless --root
+ * names another one, which is what tools/builder-tests.mjs uses to run the real
+ * builder against a copy with one page made stale. */
+const rootAt = process.argv.indexOf("--root");
+export const root =
+  rootAt > 0 && process.argv[rootAt + 1]
+    ? process.argv[rootAt + 1]
+    : join(dirname(fileURLToPath(import.meta.url)), "..");
 
 /* the data files are plain scripts that hang things on window */
 export function load(...files) {

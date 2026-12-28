@@ -35,6 +35,9 @@ const COMMANDS = [
   // The check's failure paths: each case runs the real script against a tree with
   // one thing broken, which is the only way those messages are ever reached.
   ["tools/check-tests.mjs"],
+  // The builders' two arms, each case running a real builder against a copy with
+  // one page made stale.
+  ["tools/builder-tests.mjs"],
   ["tools/test.mjs"],
   ["tools/build-index.mjs", "--check"],
   ["tools/build-spec.mjs", "--check"],
@@ -54,10 +57,14 @@ function owned(url) {
   } catch {
     return null;
   }
-  const rel = relative(ROOT, path);
+  const rel = relative(ROOT, path).split("\\").join("/");
   if (rel.startsWith("..") || rel.startsWith("coverage/")) return null;
   if (!/\.(mjs|cjs|js)$/.test(rel)) return null;
-  return rel.split("\\").join("/");
+  // A test harness is scaffolding, not the code under test: measuring a file
+  // that exists only to drive the others counts its own arms and says nothing
+  // about the site. The same line daya draws for its page drivers.
+  if (/-tests\.mjs$/.test(rel)) return null;
+  return rel;
 }
 
 /**

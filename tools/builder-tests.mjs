@@ -1,0 +1,112 @@
+#!/usr/bin/env node
+// The builders' two arms, driven one at a time.
+//
+// A builder fills a marker pair in a page from the data. In CI it runs with
+// --check, which fails when the page has drifted; the other arm, the write,
+// only runs when someone regenerates. Neither arm is reached by running the
+// build once on a good tree, so each case here copies the repository, makes one
+// page stale, and runs the real builder against the copy with --root.
+//
+//   node tools/builder-tests.mjs
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const COPY = ["assets", "tools", "index.html", "spec", "screen", "journey", "data", "README.md"];
+
+let failures = 0;
+const ok = (name) => console.log(`ok   ${name}`);
+const bad = (name, why) => {
+  failures += 1;
+  console.error(`FAIL ${name}: ${why}`);
+};
+
+function tree() {
+  const dir = mkdtempSync(join(tmpdir(), "ambang-builder-"));
+  for (const path of COPY) cpSync(join(ROOT, path), join(dir, path), { recursive: true });
+  return dir;
+}
+
+function run(dir, builder, ...args) {
+  const result = spawnSync(process.execPath, [join(ROOT, "tools", builder), "--root", dir, ...args], {
+    cwd: dir,
+    encoding: "utf8",
+  });
+  return { status: result.status, out: `${result.stdout}${result.stderr}` };
+}
+
+/** One case: make a page stale with `break_`, then run the builder's check. */
+function case_(name, builder, break_, says) {
+  const dir = tree();
+  try {
+    break_(dir);
+    const { status, out } = run(dir, builder, "--check");
+    if (status === 0) return bad(name, `the check passed; it should have said ${JSON.stringify(says)}`);
+    if (!out.includes(says)) {
+      return bad(name, `it said ${JSON.stringify(out.trim().split("\n").slice(0, 2).join(" | "))}`);
+    }
+    ok(name);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+/** A page made stale by one character, which is all a drift needs to be. */
+const drift = (path) => (dir) => {
+  const file = join(dir, path);
+  writeFileSync(file, readFileSync(file, "utf8").replace("</body>", "<!-- drifted --></body>"));
+};
+
+// Each builder on a tree as it ships: the check passes. This is the arm CI runs
+// on every commit, and it is the one that says a builder still agrees with the
+// pages it wrote.
+for (const builder of [
+  "build-spec.mjs",
+  "build-steps.mjs",
+  "build-figures.mjs",
+  "build-screen.mjs",
+  "build-twin.mjs",
+  "build-basis.mjs",
+  "build-index.mjs",
+]) {
+  const dir = tree();
+  try {
+    const { status, out } = run(dir, builder, "--check");
+    if (status === 0) ok(`${builder} passes on the tree as it ships`);
+    else bad(`${builder} passes on the tree as it ships`, out.trim().split("\n").slice(0, 2).join(" | "));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+/** One label edited in the data: a page built from it is stale from then on. */
+const editLabel = (dir) => {
+  const path = join(dir, "assets", "spec.js");
+  writeFileSync(path, `${readFileSync(path, "utf8")}\nwindow.AMBANG.spec.groups[0].items[0].label += " (edited)";\n`);
+};
+
+case_("a spec page that drifted from its data", "build-spec.mjs", editLabel, "is stale");
+case_("a screening page that drifted from its data", "build-screen.mjs", editLabel, "is stale");
+case_("the twin page that drifted from its data", "build-twin.mjs", editLabel, "is stale");
+
+// The write arm: a stale page is rewritten, and the check that follows passes.
+{
+  const dir = tree();
+  try {
+    editLabel(dir);
+    const wrote = run(dir, "build-spec.mjs");
+    const after = run(dir, "build-spec.mjs", "--check");
+    if (wrote.status === 0 && after.status === 0) ok("a stale spec page is rewritten and the check passes");
+    else bad("a stale spec page is rewritten and the check passes", `${wrote.status}/${after.status}: ${wrote.out.trim().slice(0, 120)}`);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+console.log(
+  failures ? `builder tests: ${failures} case(s) failed` : "builder tests: both arms behave",
+);
+process.exit(failures ? 1 : 0);
