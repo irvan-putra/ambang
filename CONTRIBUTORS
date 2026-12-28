@@ -1,0 +1,11 @@
+# Everyone whose commits are in this repository and who is not the maintainer
+# named in MAINTAINERS, in the shape of the Linux kernel CREDITS file:
+#
+#   N:  the name their commits carry
+#   E:  the address their commits carry
+#   D:  what they contributed, and where the record of it is
+#
+# No contributor is recorded here yet: every commit in this repository carries
+# the maintainer address in MAINTAINERS. ci/record-contributor.py writes an
+# entry here before a merge brings in anyone else, and ci/push.sh reads the E:
+# lines, so an address not written here does not reach the remote.
