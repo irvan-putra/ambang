@@ -66,6 +66,20 @@ is(Math.round(rentYear / rate), 1_538_461_538, "portfolio the rent would need");
 is(Math.round(net / rate), 1_282_051_282, "portfolio the net is worth");
 is(Math.round((cashIn / net) * 10) / 10, 23, "years to break even");
 
+// Its own failure path: an assertion that is wrong has to be reported and the
+// run has to exit non-zero. Without this the only arm ever measured is the one
+// where everything agrees with itself.
+if (process.argv.includes("--self-test")) {
+  const before = failures;
+  is("a pass", "a failure", "a deliberately wrong assertion");
+  if (failures === before + 1) {
+    console.log("ok   a wrong assertion is reported as a failure");
+    process.exit(0);
+  }
+  console.error("FAIL a wrong assertion was not reported");
+  process.exit(1);
+}
+
 if (failures) {
   console.error(`${failures} failing check(s)`);
   process.exit(1);

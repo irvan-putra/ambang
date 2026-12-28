@@ -39,6 +39,7 @@ const COMMANDS = [
   // one page made stale.
   ["tools/builder-tests.mjs"],
   // And each harness's own failure path, which only its --self-test reaches.
+  ["tools/test.mjs", "--self-test"],
   ["tools/check-tests.mjs", "--self-test"],
   ["tools/builder-tests.mjs", "--self-test"],
   ["tools/test.mjs"],

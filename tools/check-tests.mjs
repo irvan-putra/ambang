@@ -259,6 +259,45 @@ case_(
   "has lost its tools markers",
 );
 
+// The pages' openings and their figures, and the two things the spec index has
+// to render into the HTML rather than in JavaScript.
+case_(
+  "a spec page with no way back to its index",
+  (d) =>
+    writeFileSync(
+      join(d, "spec", "stairs", "index.html"),
+      readFileSync(join(d, "spec", "stairs", "index.html"), "utf8").replace('<a class="back" href="../">', "<a>"),
+    ),
+  "has no way back to its index",
+);
+case_(
+  "a spec page with no figure where the index gives it a step",
+  (d) =>
+    writeFileSync(
+      join(d, "spec", "stairs", "index.html"),
+      readFileSync(join(d, "spec", "stairs", "index.html"), "utf8").replace(/class="step"/g, 'class="stepp"'),
+    ),
+  "has no figure",
+);
+case_(
+  "the standards table rendered only in JavaScript",
+  (d) =>
+    writeFileSync(
+      join(d, "spec", "index.html"),
+      readFileSync(join(d, "spec", "index.html"), "utf8").replace('data-basis="ada"', 'data-basis="none"'),
+    ),
+  "renders the standards table only in JavaScript",
+);
+case_(
+  "the form index without its tally",
+  (d) =>
+    writeFileSync(
+      join(d, "screen", "form", "index.html"),
+      readFileSync(join(d, "screen", "form", "index.html"), "utf8").replace(/id="summary"/g, 'id="summary-gone"'),
+    ),
+  "has lost the tally",
+);
+
 // The harness's own failure path, which nothing else can reach: a case whose
 // expected message is wrong has to be reported as a failure, and the run has to
 // exit non-zero because of it. A harness that cannot tell you it is broken is
