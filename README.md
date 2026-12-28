@@ -57,6 +57,10 @@ carried through to the money.
 
 `node tools/build-figures.mjs` generates the worked example from the data, and
 `--check` fails when the page has gone stale, the same way `build-spec.mjs` does.
+`tools/build-basis.mjs` writes the home page's standards table into the HTML from
+the same data, and the screening page's tools and form come from
+`tools/build-screen.mjs`: every table on the site is static HTML with a
+`--check`, so none of them depends on a script to appear.
 
 **The numbers in the plan are the controls.** `assets/plan.js` is the only place
 the plan's geometry lives: the build writes the static block from it, and the
@@ -84,8 +88,12 @@ here, which is the point of showing it.
 
 **Prices.** Every price carries the listing it came from and the day it was read,
 or it stays empty and the page says "not sourced yet". `tools/check.mjs` refuses
-a price with no https source or no date, which is why the tool list currently
-shows no prices at all: none have been sourced yet.
+a price with no https source, no date, no seller or no model, and it holds a
+marketplace price to the same rule: marketplace, seller, listing title and the
+day it was read. Each of the six tools carries a retailer's price and a
+marketplace price. None of the six is repaired at retail, so the page says once
+that a broken one is replaced by buying another and the replacement price is the
+price shown.
 
 `node tools/check.mjs` checks the specification data: every scored requirement
 needs a number, a unit, and a source with a clause and an https link, and the

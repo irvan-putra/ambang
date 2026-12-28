@@ -125,6 +125,13 @@ tools.forEach((t) => {
 
 /* the tool list and the form are content, so they are in the HTML, not only
  * built by the page script: a reader with JavaScript off must see the prices */
+const homeHtml = existsSync(join(root, "index.html")) ? readFileSync(join(root, "index.html"), "utf8") : "";
+if (!homeHtml.includes("<!-- basis:begin -->")) {
+  problems.push("index.html has lost its basis markers, so the standards table cannot be built");
+} else if (!/data-basis="ada"/.test(homeHtml) || !homeHtml.includes("https://www.access-board.gov/ada/")) {
+  problems.push("index.html renders the standards table only in JavaScript: write it into the HTML");
+}
+
 const screenHtml = existsSync(join(root, "screen/index.html"))
   ? readFileSync(join(root, "screen/index.html"), "utf8")
   : "";

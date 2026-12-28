@@ -60,7 +60,15 @@
             <th scope="col">What it asks of a private house</th>
           </tr>
         </thead>
-        <tbody id="basis"></tbody>
+        <tbody id="basis">
+          <!-- basis:begin -->
+          <tr data-basis="ada"><td><a href="https://www.access-board.gov/ada/">2010 ADA Standards for Accessible Design</a></td><td data-label="Where it applies">United States</td><td data-label="What it asks of a private house">Places of public accommodation and commercial facilities. Not private houses.</td></tr>
+          <tr data-basis="visitability"><td><a href="https://ncil.org/visitability/about-visitability/">Visitability, the three-feature minimum</a></td><td data-label="Where it applies">Policy model, no jurisdiction</td><td data-label="What it asks of a private house">New build, as a local ordinance. The floor below which a wheelchair visitor cannot enter.</td></tr>
+          <tr data-basis="adm"><td><a href="https://assets.publishing.service.gov.uk/media/5a7f8a82ed915d74e622b17b/BR_PDF_AD_M1_2015_with_2016_amendments_V3.pdf">Approved Document M, volume 1 (dwellings), M4(1)</a></td><td data-label="Where it applies">England</td><td data-label="What it asks of a private house">New dwellings: a WC on the entrance storey, and doors and halls to reach it.</td></tr>
+          <tr data-basis="iso"><td><a href="https://www.iso.org/standard/71860.html">ISO 21542:2021</a></td><td data-label="Where it applies">International</td><td data-label="What it asks of a private house">The reference standard. Its dimensional clauses are not reproduced here, because this version did not read them.</td></tr>
+          <tr data-basis="permen14"><td><a href="https://peraturan.bpk.go.id/Details/104477/permen-pupr-no-14prtm2017-tahun-2017">Permen PUPR 14/2017, Persyaratan Kemudahan Bangunan Gedung, Lampiran I to III</a></td><td data-label="Where it applies">Indonesia</td><td data-label="What it asks of a private house">Buildings and their environment. Required in the permitting of a building; not required of a single detached house, which UU 8/2016 exempts.</td></tr>
+          <!-- basis:end -->
+        </tbody>
       </table>
       <p class="muted">
         <a href="https://peraturan.bpk.go.id/Details/104477/permen-pupr-no-14prtm2017-tahun-2017">Permen PUPR 14/2017</a>
@@ -105,26 +113,5 @@
     </main>
     <script src="assets/spec.js"></script>
     <script src="assets/ui.js"></script>
-    <script>
-      (function () {
-        var tbody = document.getElementById("basis");
-        window.AMBANG.spec.basis.forEach(function (b) {
-          var tr = document.createElement("tr");
-          var a = document.createElement("a");
-          a.href = b.url;
-          a.textContent = b.name;
-          var td1 = document.createElement("td");
-          td1.appendChild(a);
-          var td2 = document.createElement("td");
-          td2.dataset.label = "Where it applies";
-          td2.textContent = b.country;
-          var td3 = document.createElement("td");
-          td3.dataset.label = "What it asks of a private house";
-          td3.textContent = b.applies;
-          tr.append(td1, td2, td3);
-          tbody.appendChild(tr);
-        });
-      })();
-    </script>
   </body>
 </html>

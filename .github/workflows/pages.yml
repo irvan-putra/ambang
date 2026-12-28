@@ -28,6 +28,12 @@ jobs:
         run: node tools/build-spec.mjs --check
       - name: Check the worked example is not stale
         run: node tools/build-figures.mjs --check
+      - name: Check the screening page is not stale
+        run: node tools/build-screen.mjs --check
+      - name: Check the twin house section is not stale
+        run: node tools/build-twin.mjs --check
+      - name: Check the standards table is not stale
+        run: node tools/build-basis.mjs --check
       - name: Check the verdicts and the arithmetic
         run: node tools/test.mjs
 
