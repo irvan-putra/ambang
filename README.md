@@ -77,13 +77,25 @@ quality, Indonesia wherever it adds a check**.
   the accessibility requirements, Lampiran III for the facilities. It is added
   beside the international set, never in place of it.
 
-Every Indonesian line says which of five things it is: it **adds** a check the
-international set does not make, it **tightens** an international number, it
-**repeats** one, it is **weaker** than one, or it **contradicts** one. Two
-contradict: an indoor ramp may be 1:10 in Indonesia where the ADA stops at 1:12,
-and an Indonesian handrail sits at 800 mm where the ADA asks 865 to 965 mm. One
-is weaker: an ordinary door may be 800 mm in Indonesia against the ADA's 815 mm.
-Those three are the lines to read before building to either.
+Every Indonesian line says what to build next to the international requirement
+it touches, and none of them is a clash:
+
+- **stricter**: the Indonesian number is the one to build to, and meeting it
+  meets both. A main door at 900 mm, a selasar at 1400 mm, a tread at 300 mm.
+- **looser**: the international number is the one to build to, and meeting it
+  meets both. Indonesia permits a 1:10 indoor ramp and an 800 mm ordinary door,
+  the ADA wants 1:12 and 815 mm; build the ADA's numbers and the Indonesian rule
+  is satisfied too.
+- **two elements**: the two rules want different heights on the same thing, so
+  you fit both. The handrail is the only one: a rail at 800 mm and a second
+  inside 865 to 965 mm on the same run.
+- **adds**: a check the international set does not make at all, such as door
+  force, corridor width for two wheelchair users passing, or circulation at 30
+  per cent of the space need.
+
+One line repeats an international number exactly, the outdoor ramp at 1:12.
+`tools/check.mjs` tests each stricter, looser and same label against the two
+numbers, so a line cannot claim a relation its numbers do not bear out.
 
 ## What this is not yet
 

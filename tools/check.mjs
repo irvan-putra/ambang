@@ -21,7 +21,7 @@ const spec = sandbox.window.AMBANG.spec;
 const problems = [];
 const seen = new Set();
 const kinds = new Set(["min", "max", "ratio", "bool", "note"]);
-const relations = new Set(["adds", "tighter", "weaker", "same", "conflict"]);
+const relations = new Set(["adds", "stricter", "looser", "two-elements", "same"]);
 let scored = 0;
 
 if (!spec || !Array.isArray(spec.groups) || !spec.groups.length) {
@@ -53,7 +53,7 @@ if (!spec || !Array.isArray(spec.groups) || !spec.groups.length) {
       if (!relations.has(item.relation)) {
         problems.push(`${where}: an Indonesian entry must say its relation to the international set`);
       }
-      if (!item.note) problems.push(`${where}: an Indonesian entry must say what it adds, tightens or contradicts`);
+      if (!item.note) problems.push(`${where}: an Indonesian entry must say whether it adds a check, is stricter, is looser, wants two elements, or is the same number`);
       if (item.relation !== "adds" && !item.beside) {
         problems.push(`${where}: name the international item it sits beside`);
       }
@@ -137,6 +137,39 @@ tools.forEach((t) => {
 if (!screenHtml.includes('data-item="door-clear"')) {
   problems.push("screen/index.html has no static requirement rows: the form is JavaScript-only");
 }
+
+/* a relation is a claim about two numbers, so the numbers have to bear it out:
+ * a line called stricter must be stricter than the international one it names */
+const intl = new Map();
+spec.groups
+  .filter((g) => g.id !== "indonesia")
+  .forEach((g) => g.items.forEach((i) => intl.set(i.id, i)));
+spec.groups
+  .filter((g) => g.id === "indonesia")
+  .forEach((g) =>
+    g.items.forEach((item) => {
+      if (item.relation === "adds" || item.relation === "two-elements") return;
+      const other = intl.get(item.beside);
+      if (!other) {
+        problems.push(`${item.id}: set beside ${JSON.stringify(item.beside)}, which is not an international requirement`);
+        return;
+      }
+      if (other.kind !== item.kind || other.unit !== item.unit) return;
+      const a = item.value;
+      const b = other.value;
+      const stricter = item.kind === "max" ? a < b : a > b;
+      const looser = item.kind === "max" ? a > b : a < b;
+      if (item.relation === "stricter" && !stricter) {
+        problems.push(`${item.id}: called stricter, but ${a} is not stricter than ${other.id}'s ${b}`);
+      }
+      if (item.relation === "looser" && !looser) {
+        problems.push(`${item.id}: called looser, but ${a} is not looser than ${other.id}'s ${b}`);
+      }
+      if (item.relation === "same" && a !== b) {
+        problems.push(`${item.id}: called the same, but ${a} is not ${other.id}'s ${b}`);
+      }
+    }),
+  );
 
 ["index.html", "spec/index.html", "screen/index.html", "journey/index.html"].forEach((page) => {
   if (!existsSync(join(root, page))) problems.push(`missing page: ${page}`);
