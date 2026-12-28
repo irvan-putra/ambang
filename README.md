@@ -23,8 +23,9 @@ are old. The three parts of it, in the order they came up:
 ## What this is not yet
 
 Nothing is built. There is no code in this repository, no specification, no stack
-and no feature list. The research is being written as a Kaji page, and this README
-will link it once it exists rather than describe it in advance.
+and no feature list. The research is at
+[vanipy.com/kaji/house-you-can-age-in](https://vanipy.com/kaji/house-you-can-age-in/),
+and this README links it rather than describing it in advance.
 
 The open questions live in the issues, not in prose here. If you are looking for
 what this project has decided, the honest answer today is: the three parts above,
