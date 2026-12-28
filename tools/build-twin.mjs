@@ -12,7 +12,7 @@
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { build, load, root } from "./lib.mjs";
+import { build, esc, load, root } from "./lib.mjs";
 
 const { AMBANG, AMBANG_TWIN: T } = load("assets/spec.js", "assets/twin.js");
 if (!T) throw new Error("assets/twin.js did not define AMBANG_TWIN");
@@ -30,7 +30,17 @@ const inner = `      <script type="application/json" id="twin-data">${json}</scr
         <div id="twin-out">${block}</div>
       </div>`;
 
-build("spec/twin/index.html", [["twin", inner]], {
+/* the commit the numbers were read at, on the page: the file's own `about` says
+ * "read at the commit below", and until this there was nothing below */
+const read = data.read;
+const readLine = `      <p class="muted">
+        Read at
+        <a href="${esc(read.repo)}/commit/${esc(read.commit)}">${esc(read.commit)}</a>,
+        "${esc(read.commitSubject)}", on ${esc(read.date)}. The house and its recipe:
+        <a href="${esc(read.repo)}/tree/${esc(read.commit)}/examples/twin-house">examples/twin-house</a>.
+      </p>`;
+
+build("spec/twin/index.html", [["twin", inner], ["read", readLine]], {
   ok: "ok: the twin house page matches the data",
   stale: "spec/twin/index.html is stale",
 });

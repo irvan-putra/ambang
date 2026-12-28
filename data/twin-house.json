@@ -1,148 +1,148 @@
 {
-  "about": "The twin house in recipe-for-buildings, read at the commit below. Every number here is copied from that repository, and the source says which file and line it came from. Nothing here is measured from its solids: the geometry in that repository is Python that needs shapely and trimesh, so this page draws from the numbers that are written down.",
-  "read": {
-    "repo": "https://github.com/cyharyanto/recipe-for-buildings",
-    "commit": "c37a6ab",
-    "commitSubject": "docs: test a home in use, with things of the size that is sold there (#2)",
-    "date": "2026-12-28"
+ "about": "The twin house in recipe-for-buildings, read at the commit below. Every number here is copied from that repository, and the source says which file and line it came from. Nothing here is measured from its solids: the geometry in that repository is Python that needs shapely and trimesh, so this page draws from the numbers that are written down.",
+ "read": {
+  "repo": "https://github.com/cyharyanto/recipe-for-buildings",
+  "commit": "c58bd6a",
+  "commitSubject": "feat: survey the plot first, and stay on the safe side until then (#8)",
+  "date": "2026-12-28"
+ },
+ "facts": {
+  "plotWidth": {
+   "value": 12000,
+   "unit": "mm",
+   "what": "two plots of 6 by 15 m side by side",
+   "source": "examples/twin-house/README.md#L3"
   },
-  "facts": {
-    "plotWidth": {
-      "value": 12000,
-      "unit": "mm",
-      "what": "two plots of 6 by 15 m side by side",
-      "source": "examples/twin-house/README.md#L3"
-    },
-    "plotDepth": {
-      "value": 15000,
-      "unit": "mm",
-      "what": "each plot is 15 m deep",
-      "source": "examples/twin-house/README.md#L3"
-    },
-    "setback": {
-      "value": 2500,
-      "unit": "mm",
-      "what": "front setback, told by the owner",
-      "source": "examples/twin-house/project.json#L8"
-    },
-    "coverage": {
-      "value": 554,
-      "unit": "per mille of the plot",
-      "what": "what the house uses, against a limit of 60 %",
-      "source": "examples/twin-house/result/reports/checks-of-the-saved-SketchUp-file.txt#L44"
-    },
-    "coverageLimit": {
-      "value": 600,
-      "unit": "per mille of the plot",
-      "what": "the limit the owner was told",
-      "source": "examples/twin-house/project.json#L7"
-    },
-    "floorOverRoad": {
-      "value": 400,
-      "unit": "mm",
-      "what": "finished floor above the road",
-      "source": "examples/twin-house/result/reports/checks-of-the-saved-SketchUp-file.txt#L18"
-    },
-    "floorOverCarport": {
-      "value": 201,
-      "unit": "mm",
-      "what": "finished floor above the carport at the front door: the step a wheelchair meets",
-      "source": "examples/twin-house/result/reports/checks-of-the-saved-SketchUp-file.txt#L18"
-    },
-    "storey": {
-      "value": 3100,
-      "unit": "mm",
-      "what": "floor to floor, finished floors at 0.20 and 3.30 m",
-      "source": "examples/twin-house/services.py#L11"
-    },
-    "risers": {
-      "value": 17,
-      "unit": "risers",
-      "what": "seven up, four winders round the turn, seven more to the hall",
-      "source": "examples/twin-house/house.py#L416"
-    },
-    "riser": {
-      "value": 182,
-      "unit": "mm",
-      "what": "3,100 mm over 17 risers, as house.py computes it",
-      "source": "examples/twin-house/house.py#L419"
-    },
-    "tread": {
-      "value": 250,
-      "unit": "mm",
-      "what": "the going on both flights; the winders are 350 mm deep where people walk",
-      "source": "examples/twin-house/house.py#L422"
-    },
-    "winderDepth": {
-      "value": 350,
-      "unit": "mm",
-      "what": "the four winders round the turn, where people walk",
-      "source": "examples/twin-house/house.py#L442"
-    },
-    "frontDoorOpening": {
-      "value": 1000,
-      "unit": "mm",
-      "what": "the hole in the wall for the front door",
-      "source": "examples/twin-house/doors.py#L49"
-    },
-    "frontDoorLeaf": {
-      "value": 900,
-      "unit": "mm",
-      "what": "the leaf shops sell for that opening",
-      "source": "examples/twin-house/doors.py#L49"
-    },
-    "frontDoorClear": {
-      "value": 860,
-      "unit": "mm",
-      "what": "the clear opening once the leaf and its stops are in the frame, as the repository reports it",
-      "source": "examples/twin-house/README.md#L52"
-    },
-    "innerDoorOpening": {
-      "value": 900,
-      "unit": "mm",
-      "what": "the hole in the wall for an inner door",
-      "source": "examples/twin-house/doors.py#L50"
-    },
-    "innerDoorLeaf": {
-      "value": 800,
-      "unit": "mm",
-      "what": "the leaf that opening takes: 900 less two 45 mm frames and 10 mm of play",
-      "source": "examples/twin-house/doors.py#L50"
-    },
-    "innerDoorClear": {
-      "value": 764,
-      "unit": "mm",
-      "what": "the clear opening of the narrowest inner door, as the repository reports it",
-      "source": "examples/twin-house/README.md#L52"
-    },
-    "routeWidth": {
-      "value": 800,
-      "unit": "mm",
-      "what": "the route its own gate measures from the front door to every room",
-      "source": "examples/twin-house/result/reports/checks-of-the-saved-SketchUp-file.txt#L38"
-    },
-    "handrailHeight": {
-      "value": 900,
-      "unit": "mm",
-      "what": "one unbroken rail, 0.90 m above the front edges of the steps",
-      "source": "examples/twin-house/house.py#L452"
-    },
-    "handrails": {
-      "value": 1,
-      "unit": "rails",
-      "what": "one unbroken handrail of 7 parts from the first step to the hall",
-      "source": "examples/twin-house/result/reports/checks-of-the-saved-SketchUp-file.txt#L37"
-    },
-    "wcOnEntranceStorey": {
-      "value": true,
-      "what": "a bedroom and a bathroom are on the ground floor",
-      "source": "examples/twin-house/README.md#L52"
-    },
-    "gateChecks": {
-      "value": 47,
-      "unit": "checks",
-      "what": "every check in the gate that passed on the saved file",
-      "source": "examples/twin-house/result/reports/checks-of-the-saved-SketchUp-file.txt#L47"
-    }
+  "plotDepth": {
+   "value": 15000,
+   "unit": "mm",
+   "what": "each plot is 15 m deep",
+   "source": "examples/twin-house/README.md#L3"
+  },
+  "setback": {
+   "value": 2500,
+   "unit": "mm",
+   "what": "front setback, told by the owner",
+   "source": "examples/twin-house/project.json#L9"
+  },
+  "coverage": {
+   "value": 554,
+   "unit": "per mille of the plot",
+   "what": "what the house uses, against a limit of 60 %",
+   "source": "examples/twin-house/result/reports/checks-of-the-saved-SketchUp-file.txt#L28"
+  },
+  "coverageLimit": {
+   "value": 600,
+   "unit": "per mille of the plot",
+   "what": "the limit the owner was told",
+   "source": "examples/twin-house/project.json#L8"
+  },
+  "floorOverRoad": {
+   "value": 400,
+   "unit": "mm",
+   "what": "finished floor above the road",
+   "source": "examples/twin-house/result/reports/checks-of-the-saved-SketchUp-file.txt#L51"
+  },
+  "floorOverCarport": {
+   "value": 201,
+   "unit": "mm",
+   "what": "finished floor above the carport at the front door: the step a wheelchair meets",
+   "source": "examples/twin-house/result/reports/checks-of-the-saved-SketchUp-file.txt#L51"
+  },
+  "storey": {
+   "value": 3100,
+   "unit": "mm",
+   "what": "floor to floor, finished floors at 0.20 and 3.30 m",
+   "source": "examples/twin-house/levels.py#L8"
+  },
+  "risers": {
+   "value": 17,
+   "unit": "risers",
+   "what": "seven up, four winders round the turn, seven more to the hall",
+   "source": "examples/twin-house/house.py#L379"
+  },
+  "riser": {
+   "value": 182,
+   "unit": "mm",
+   "what": "3,100 mm over 17 risers, as house.py computes it",
+   "source": "examples/twin-house/house.py#L382"
+  },
+  "tread": {
+   "value": 250,
+   "unit": "mm",
+   "what": "the going on both flights; the winders are 350 mm deep where people walk",
+   "source": "examples/twin-house/house.py#L385"
+  },
+  "winderDepth": {
+   "value": 350,
+   "unit": "mm",
+   "what": "the four winders round the turn, where people walk",
+   "source": "examples/twin-house/house.py#L405"
+  },
+  "frontDoorOpening": {
+   "value": 1000,
+   "unit": "mm",
+   "what": "the hole in the wall for the front door",
+   "source": "examples/twin-house/doors.py#L63"
+  },
+  "frontDoorLeaf": {
+   "value": 900,
+   "unit": "mm",
+   "what": "the leaf shops sell for that opening",
+   "source": "examples/twin-house/doors.py#L69"
+  },
+  "frontDoorClear": {
+   "value": 860,
+   "unit": "mm",
+   "what": "the clear opening once the leaf and its stops are in the frame, as the repository reports it",
+   "source": "examples/twin-house/README.md#L60"
+  },
+  "innerDoorOpening": {
+   "value": 900,
+   "unit": "mm",
+   "what": "the hole in the wall for an inner door",
+   "source": "examples/twin-house/doors.py#L71"
+  },
+  "innerDoorLeaf": {
+   "value": 800,
+   "unit": "mm",
+   "what": "the leaf that opening takes: 900 less two 45 mm frames and 10 mm of play",
+   "source": "examples/twin-house/doors.py#L71"
+  },
+  "innerDoorClear": {
+   "value": 764,
+   "unit": "mm",
+   "what": "the clear opening of the narrowest inner door, as the repository reports it",
+   "source": "examples/twin-house/README.md#L60"
+  },
+  "routeWidth": {
+   "value": 800,
+   "unit": "mm",
+   "what": "the route its own gate measures from the front door to every room",
+   "source": "examples/twin-house/result/reports/checks-of-the-saved-SketchUp-file.txt#L31"
+  },
+  "handrailHeight": {
+   "value": 900,
+   "unit": "mm",
+   "what": "one unbroken rail, 0.90 m above the front edges of the steps",
+   "source": "examples/twin-house/house.py#L415"
+  },
+  "handrails": {
+   "value": 1,
+   "unit": "rails",
+   "what": "one unbroken handrail of 7 parts from the first step to the hall",
+   "source": "examples/twin-house/result/reports/checks-of-the-saved-SketchUp-file.txt#L35"
+  },
+  "wcOnEntranceStorey": {
+   "value": true,
+   "what": "a bedroom and a bathroom are on the ground floor",
+   "source": "examples/twin-house/README.md#L60"
+  },
+  "gateChecks": {
+   "value": 53,
+   "unit": "checks",
+   "what": "every check in the gate that passed on the saved file",
+   "source": "examples/twin-house/result/reports/checks-of-the-saved-SketchUp-file.txt#L57"
   }
+ }
 }
