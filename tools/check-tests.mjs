@@ -1028,32 +1028,113 @@ if (process.argv.includes("--self-test")) {
   process.exit(1);
 }
 
+// The gaps list reads the report coverage.mjs writes, so its own two arms are a report it
+// can list and the absence of one.
+{
+  const dir = mkdtempSync(join(tmpdir(), "ambang-gaps-"));
+  try {
+    const report = join(dir, "gaps.json");
+    writeFileSync(
+      report,
+      JSON.stringify({
+        files: [
+          {
+            file: "tools/a.mjs",
+            covered: 1,
+            total: 2,
+            pct: 50,
+            open: [{ start: 10, end: 20, line: 3 }],
+          },
+        ],
+      }),
+    );
+    const listed = spawnSync(
+      process.execPath,
+      [join(ROOT, "tools", "coverage-gaps.mjs"), "--report", report],
+      { encoding: "utf8" },
+    );
+    const text = `${listed.stdout}${listed.stderr}`;
+    const name = "the gaps list names each short file and where its ranges are";
+    if (
+      listed.status === 0 &&
+      text.includes("tools/a.mjs 1/2") &&
+      text.includes("line 3") &&
+      text.includes("1 range(s) in 1 file(s)")
+    )
+      ok(name);
+    else bad(name, `${listed.status} ${text.trim().slice(0, 140)}`);
+
+    const missing = spawnSync(
+      process.execPath,
+      [
+        join(ROOT, "tools", "coverage-gaps.mjs"),
+        "--report",
+        join(dir, "none.json"),
+      ],
+      { encoding: "utf8" },
+    );
+    const absent = "the gaps list says when there is no measurement to read";
+    if (missing.status === 2 && missing.stderr.includes("no measurement at"))
+      ok(absent);
+    else
+      bad(absent, `${missing.status} ${missing.stderr.trim().slice(0, 140)}`);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 // The sentence a failing case prints is only ever written by a run that is already
-// failing, so nothing on a green tree would notice it being wrong. Break the gate in a
-// copy, run the copy's own harness, and assert that the case which should notice says so
-// by name. The inner run is told to skip this case, or it would recurse.
-if (!process.env.AMBANG_SELFTEST_OFF) {
+// failing, so nothing on a green tree would notice it being wrong. Each entry breaks one
+// thing in a copy, runs the copy's own harness, and asserts that the case which should
+// notice says so by name. The inner run is told to skip this, or it would recurse.
+const SELF_TEST = process.argv.includes("--self-test");
+const BREAKS = [
+  [
+    "tools/coverage-gate.mjs",
+    "process.exit(2);",
+    "process.exit(0);",
+    "a missing report is its own answer, not a coverage verdict",
+  ],
+  [
+    "tools/coverage-gate.mjs",
+    ': " (the pages were not measured: no browser here)";',
+    ': "";',
+    "a pass with no browser says the pages were not measured",
+  ],
+  [
+    "tools/coverage-gate.mjs",
+    "a.pct - b.pct",
+    "b.pct - a.pct",
+    "a short file fails the gate, worst first, and says the rule",
+  ],
+  [
+    "tools/coverage-gate.mjs",
+    "if (stale.length) process.exit(1);",
+    "if (stale.length) process.exit(0);",
+    "an exclusion that outlived its reason fails the gate",
+  ],
+];
+for (const [file, from, to, wanted] of SELF_TEST ? BREAKS : []) {
+  const name = `a case that fails says which case it was: ${wanted}`;
   const dir = tree();
   try {
-    const gatePath = join(dir, "tools", "coverage-gate.mjs");
-    const before = readFileSync(gatePath, "utf8");
-    const after = before.replace("process.exit(2);", "process.exit(0);");
-    if (after === before) throw new Error("the gate has no exit 2 to break");
-    writeFileSync(gatePath, after);
+    const path = join(dir, file);
+    const before = readFileSync(path, "utf8");
+    const after = before.replace(from, to);
+    if (after === before) throw new Error(`${file} has no ${from} to break`);
+    writeFileSync(path, after);
     const inner = spawnSync(
       process.execPath,
       [join(dir, "tools", "check-tests.mjs")],
       {
         cwd: dir,
         encoding: "utf8",
-        env: { ...process.env, AMBANG_SELFTEST_OFF: "1" },
+        env: { ...process.env },
       },
     );
     const out = `${inner.stdout}${inner.stderr}`;
-    const wanted =
-      "FAIL a missing report is its own answer, not a coverage verdict:";
-    const name = "a case that fails says which case it was and why";
-    if (inner.status === 1 && out.includes(wanted)) ok(name);
+    const sentence = `FAIL ${wanted}`;
+    if (inner.status === 1 && out.includes(sentence)) ok(name);
     else
       bad(
         name,
