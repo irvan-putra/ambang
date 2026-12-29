@@ -65,6 +65,12 @@ const spec = (dir, statement) => {
   writeFileSync(path, `${readFileSync(path, "utf8")}\n${statement}\n`);
 };
 
+/** The same, for the tools list: a price rule is broken in the file the prices live in. */
+const toolFile = (dir, statement) => {
+  const path = join(dir, "assets", "tools.js");
+  writeFileSync(path, `${readFileSync(path, "utf8")}\n${statement}\n`);
+};
+
 // The tree as it ships: the check passes, which is what makes the rest mean something.
 {
   const dir = tree();
@@ -78,6 +84,77 @@ const spec = (dir, statement) => {
 }
 
 case_("a spec with no groups", (d) => spec(d, "window.AMBANG.spec.groups = [];"), "spec has no groups");
+
+// The Indonesian entries: each one has to say how it relates to the international set.
+const firstId = "window.AMBANG.spec.groups.flatMap((g) => g.items).find((i) => i.origin === 'id')";
+
+case_(
+  "an Indonesian entry with no relation to the international set",
+  (d) => spec(d, `${firstId}.relation = 'unknown';`),
+  "must say its relation to the international set",
+);
+case_(
+  "an Indonesian entry with no note",
+  (d) => spec(d, `${firstId}.note = '';`),
+  "must say whether it adds a check",
+);
+case_(
+  "an Indonesian entry that names no neighbour",
+  (d) => spec(d, `Object.assign(${firstId}, {relation: 'stricter', beside: ''});`),
+  "name the international item it sits beside",
+);
+case_(
+  "an Indonesian entry that sits beside an item the spec does not have",
+  (d) => spec(d, `${firstId}.beside = 'no-such-item';`),
+  "which is not in the spec",
+);
+
+// The tools list: a price is four things at once, and a marketplace price is five more.
+case_("no tools listed", (d) => toolFile(d, "window.AMBANG.tools = [];"), "no tools listed");
+case_(
+  "a tool with no purpose",
+  (d) => toolFile(d, "window.AMBANG.tools[0].for = '';"),
+  "tool without id, name or purpose",
+);
+case_(
+  "a price that is neither a number nor null",
+  (d) => toolFile(d, "window.AMBANG.tools[0].price.amount = 'lots';"),
+  "a price is either a number with a source and a date, or null",
+);
+case_(
+  "a marketplace price with no listing",
+  (d) => toolFile(d, "window.AMBANG.tools[0].market.source = '';"),
+  "a marketplace price needs the listing it came from",
+);
+case_(
+  "a marketplace price with no day it was read",
+  (d) => toolFile(d, "window.AMBANG.tools[0].market.read_on = '';"),
+  "a marketplace price needs the day it was read",
+);
+case_(
+  "a marketplace price with no marketplace",
+  (d) => toolFile(d, "window.AMBANG.tools[0].market.marketplace = '';"),
+  "a marketplace price needs the marketplace's name",
+);
+case_(
+  "a marketplace price with no seller",
+  (d) => toolFile(d, "window.AMBANG.tools[0].market.seller = '';"),
+  "a marketplace price needs the seller's name",
+);
+case_(
+  "a marketplace price with no listing title",
+  (d) => toolFile(d, "window.AMBANG.tools[0].market.model = '';"),
+  "a marketplace price needs the listing's own title",
+);
+case_(
+  "a repair price with no day it was read",
+  (d) =>
+    toolFile(
+      d,
+      "window.AMBANG.tools[0].repair = {amount: 1000, source: 'https://x.test/a', read_on: ''};",
+    ),
+  "a repair price needs an amount, an https source and the day it was read",
+);
 case_(
   "a group with no title",
   (d) => spec(d, "window.AMBANG.spec.groups[0].title = '';"),
@@ -200,32 +277,32 @@ const tools = (d, statement) => {
 };
 case_(
   "a tool with no name or purpose",
-  (d) => tools(d, "window.AMBANG.tools[0].name = '';"),
+  (d) => toolFile(d, "window.AMBANG.tools[0].name = '';"),
   "tool without id, name or purpose",
 );
 case_(
   "a price with no https listing",
-  (d) => tools(d, "window.AMBANG.tools[0].price.source = 'http://acehardware.co.id/x';"),
+  (d) => toolFile(d, "window.AMBANG.tools[0].price.source = 'http://acehardware.co.id/x';"),
   "a price needs the listing it came from, as an https link",
 );
 case_(
   "a price with no day it was read",
-  (d) => tools(d, "window.AMBANG.tools[0].price.read_on = '';"),
+  (d) => toolFile(d, "window.AMBANG.tools[0].price.read_on = '';"),
   "a price needs the day it was read",
 );
 case_(
   "a price with no model",
-  (d) => tools(d, "window.AMBANG.tools[0].model = '';"),
+  (d) => toolFile(d, "window.AMBANG.tools[0].model = '';"),
   "a price needs the exact model or size",
 );
 case_(
   "a price with no seller",
-  (d) => tools(d, "window.AMBANG.tools[0].seller = null;"),
+  (d) => toolFile(d, "window.AMBANG.tools[0].seller = null;"),
   "a price needs its seller",
 );
 case_(
   "a marketplace price with no amount",
-  (d) => tools(d, "window.AMBANG.tools[0].market.amount = 0;"),
+  (d) => toolFile(d, "window.AMBANG.tools[0].market.amount = 0;"),
   "a marketplace price needs an amount",
 );
 
@@ -338,17 +415,17 @@ case_(
 // have to be in the HTML and not only in the script.
 case_(
   "a tools page that does not carry a price",
-  (d) => tools(d, "window.AMBANG.tools[0].price.amount = 999999;"),
+  (d) => toolFile(d, "window.AMBANG.tools[0].price.amount = 999999;"),
   "does not carry the price for",
 );
 case_(
   "a tools page that does not carry the listing link",
-  (d) => tools(d, "window.AMBANG.tools[0].price.source = 'https://acehardware.co.id/other';"),
+  (d) => toolFile(d, "window.AMBANG.tools[0].price.source = 'https://acehardware.co.id/other';"),
   "does not carry the listing link for",
 );
 case_(
   "a tools page that does not carry the model",
-  (d) => tools(d, "window.AMBANG.tools[0].model = 'A different model entirely';"),
+  (d) => toolFile(d, "window.AMBANG.tools[0].model = 'A different model entirely';"),
   "does not carry the model for",
 );
 
