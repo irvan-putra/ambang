@@ -43,6 +43,9 @@ const COMMANDS = [
   ["tools/check-tests.mjs", "--self-test"],
   ["tools/builder-tests.mjs", "--self-test"],
   ["tools/test.mjs"],
+  // The list of ranges that never ran, read from the report this measurement writes: it
+  // runs here so the path it takes when nobody names a report is measured too.
+  ["tools/coverage-gaps.mjs"],
   ["tools/build-index.mjs", "--check"],
   ["tools/build-spec.mjs", "--check"],
   ["tools/build-steps.mjs", "--check"],
@@ -247,10 +250,25 @@ async function main() {
     const map = counts(entry);
     const ex = entry.excluded || new Set();
     let covered = 0;
-    for (const [key, count] of map) if (count > 0 || ex.has(key)) covered += 1;
-    return { file, covered, total: map.size };
+    const open = [];
+    for (const [key, count] of map) {
+      if (count > 0 || ex.has(key)) covered += 1;
+      else open.push(key);
+    }
+    return { file, covered, total: map.size, open };
   });
+  // Every range that never ran, with the line it starts on, written into the report so a
+  // diagnostic can list them without a second copy of the rule above: the ranges a file is
+  // short by are decided here and nowhere else.
   const rows = counted.map((row) => ({ ...row, pct: pct(row) }));
+  for (const row of rows) {
+    if (!row.open.length) continue;
+    const text = readFileSync(join(ROOT, row.file), "utf8");
+    row.open = row.open.map((key) => {
+      const [start, end] = key.split("-").map(Number);
+      return { start, end, line: text.slice(0, start).split("\n").length };
+    });
+  }
   const covered = rows.reduce((n, r) => n + r.covered, 0);
   const total = rows.reduce((n, r) => n + r.total, 0);
   const summary = {
