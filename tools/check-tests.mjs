@@ -577,6 +577,101 @@ case_(
 // expected message is wrong has to be reported as a failure, and the run has to
 // exit non-zero because of it. A harness that cannot tell you it is broken is
 // the one thing here that cannot be measured by running the site.
+// The spec's own shape: no groups at all, and an item that never got an id. Both are
+// things a half-written data file does, and the check has to say which one it found.
+case_(
+  "a spec with no groups at all",
+  (d) => spec(d, "window.AMBANG.spec.groups = [];"),
+  "spec has no groups",
+);
+case_(
+  "an item with no id",
+  (d) =>
+    spec(
+      d,
+      'window.AMBANG.spec.groups[0].items.push({ label: "x", ask: "y", kind: "note" });',
+    ),
+  "item without id in",
+);
+
+// The tool list is what the screening reads its prices from: an empty one is a defect, not
+// a page with nothing to say.
+case_(
+  "a tool list with nothing in it",
+  (d) => {
+    const file = join(d, "assets", "tools.js");
+    writeFileSync(file, `${readFileSync(file, "utf8")}\nwindow.AMBANG.tools = [];\n`);
+  },
+  "no tools listed",
+);
+
+// A section with no children in the page data: the index has nothing to list, and the
+// check says so rather than passing an empty page.
+case_(
+  "a section with no children in the page data",
+  (d) => {
+    const file = join(d, "assets", "pages.js");
+    writeFileSync(
+      file,
+      `${readFileSync(file, "utf8")}\nwindow.AMBANG_PAGES.spec.children = [];\n`,
+    );
+  },
+  "has no children in assets/pages.js",
+);
+
+// A child whose line the index does not carry: the index and the page must say the same
+// thing, so a line that changed in the data leaves both of them wrong and both are named.
+case_(
+  "a child whose line the index does not carry",
+  (d) => {
+    const file = join(d, "assets", "pages.js");
+    writeFileSync(
+      file,
+      `${readFileSync(file, "utf8")}\nwindow.AMBANG_PAGES.spec.children[0].line = "a line the index does not carry";\n`,
+    );
+  },
+  "does not say what doors holds",
+);
+
+// The page itself, not the index: the same disagreement read from the other side.
+case_(
+  "a child page that does not open with the line the index gives it",
+  (d) => {
+    const file = join(d, "assets", "pages.js");
+    writeFileSync(
+      file,
+      `${readFileSync(file, "utf8")}\nwindow.AMBANG_PAGES.spec.children[0].line = "another line the page does not open with";\n`,
+    );
+  },
+  "does not open with the line the index gives it",
+);
+
+// The site's own front page, gone.
+case_(
+  "a site with no front page",
+  (d) => rmSync(join(d, "index.html")),
+  "missing page: index.html",
+);
+
+// The README quotes the number of scored requirements, so a stale quote is a defect and a
+// README that stopped quoting it is a different one.
+case_(
+  "a README that quotes a count the spec does not have",
+  (d) => {
+    const file = join(d, "README.md");
+    writeFileSync(file, readFileSync(file, "utf8").replace(/(\d+) scored requirements/, "9999 scored requirements"));
+  },
+  "scored requirements, the spec has",
+);
+case_(
+  "a README that stopped saying how many requirements are scored",
+  (d) => {
+    const file = join(d, "README.md");
+    writeFileSync(file, readFileSync(file, "utf8").replace(/\d+ scored requirements/, "requirements scored"));
+  },
+  "no longer says how many requirements are scored",
+);
+
 if (process.argv.includes("--self-test")) {
   const before = failures;
   case_("a case whose expectation is wrong", () => {}, "a message the check never prints");
