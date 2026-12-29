@@ -707,6 +707,40 @@ case_(
   "and that page has no #",
 );
 
+// The form is the spec split into pages, so the check reads both sides: every requirement
+// has a row, no row is counted twice, and no row names something the spec does not have.
+case_(
+  "a form page that lost its markers",
+  (d) => edit(d, "screen/form/entrance/index.html", (t) => t.replace("<!-- form:begin -->", "")),
+  "has lost its form markers",
+);
+case_(
+  "a form page that renders its rows only in JavaScript",
+  (d) => edit(d, "screen/form/entrance/index.html", (t) => t.replace("</body>", '<div id="form"></div></body>')),
+  "renders its rows only in JavaScript",
+);
+case_(
+  "a form with no rows for a requirement",
+  (d) => edit(d, "screen/form/entrance/index.html", (t) => t.replace(/data-item="[^"]+"/, 'data-requirement="gone"')),
+  "the form has no row for",
+);
+case_(
+  "a form carrying a row the spec does not have",
+  (d) => edit(d, "screen/form/entrance/index.html", (t) => t.replace("</body>", '<p data-item="not-a-requirement"></p></body>')),
+  "which is not in the spec",
+);
+case_(
+  "a form with no pages under it",
+  (d) => {
+    const file = join(d, "assets", "pages.js");
+    writeFileSync(
+      file,
+      `${readFileSync(file, "utf8")}\nwindow.AMBANG_PAGES.screen.children[2].children = [];\n`,
+    );
+  },
+  "has no form pages under screen",
+);
+
 if (process.argv.includes("--self-test")) {
   const before = failures;
   case_("a case whose expectation is wrong", () => {}, "a message the check never prints");
