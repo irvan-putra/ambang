@@ -1028,6 +1028,42 @@ if (process.argv.includes("--self-test")) {
   process.exit(1);
 }
 
+// Data a page no longer carries, and pages that are gone: the check has a fallback for each,
+// and a fallback only runs when the thing it falls back from is missing.
+case_(
+  "a spec with no groups at all",
+  (d) =>
+    writeFileSync(
+      join(d, "assets", "spec.js"),
+      `${readFileSync(join(d, "assets", "spec.js"), "utf8")}\ndelete window.AMBANG.spec.groups;\n`,
+    ),
+  "spec has no groups",
+);
+case_(
+  "a tool list with no tools in it",
+  (d) =>
+    writeFileSync(
+      join(d, "assets", "tools.js"),
+      `${readFileSync(join(d, "assets", "tools.js"), "utf8")}\ndelete window.AMBANG.tools;\n`,
+    ),
+  "no tools listed",
+);
+case_(
+  "a screen tools page that is gone",
+  (d) => rmSync(join(d, "screen", "tools", "index.html")),
+  "screen/tools/index.html has lost its tools markers",
+);
+case_(
+  "a worked example page that is gone",
+  (d) => rmSync(join(d, "journey", "example", "index.html")),
+  "does not carry the worked example",
+);
+case_(
+  "a numbers page that is gone",
+  (d) => rmSync(join(d, "journey", "numbers", "index.html")),
+  "journey/numbers/index.html has lost the result box",
+);
+
 // The gaps list reads the report coverage.mjs writes, so its own two arms are a report it
 // can list and the absence of one.
 {
