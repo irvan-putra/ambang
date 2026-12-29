@@ -1,0 +1,21 @@
+{
+  "why_this_file": "Ranges V8 cannot credit, with the report that proves it. Not ranges a test cannot reach: a test does reach these, and the instrument records 0 anyway. An entry names the file and the exact range, says why the instrument cannot see it, and quotes the report. coverage.mjs credits them so the figure can reach 100, coverage-gate.mjs prints every one on every run, and an entry whose range starts being credited fails the gate, so an exclusion cannot outlive its reason.",
+  "ranges": [
+    {
+      "file": "tools/build-index.mjs",
+      "start": 710,
+      "end": 773,
+      "line": 16,
+      "why": "A top-level throw ends the process before the module finishes loading, and V8 records the whole remainder of an aborted module as count 0. The statement runs, the message prints, and the instrument still cannot credit it. Moving it into a function does not help: the call is credited and the throw's own body stays 0.",
+      "proof": "node tools/build-index.mjs --root <copy with `delete window.AMBANG_PAGES;` appended to assets/pages.js>, NODE_V8_COVERAGE set. The report for tools/build-index.mjs reads: (0,2284) count 1, (773,2283) count 0, (901,2183) count 0, (2222,2281) count 0. The throw is at offset 710-773 and the aborted remainder starts at 773."
+    },
+    {
+      "file": "tools/build-spec.mjs",
+      "start": 2566,
+      "end": 2653,
+      "line": 61,
+      "why": "The same shape: a top-level throw while the module's own loop runs ends the process, so V8 records the throw's range as 0 even though the line ran and the builder printed its refusal.",
+      "proof": "Run tools/builder-tests.mjs, whose case names a drawing the steps file does not have, with NODE_V8_COVERAGE set: the merged report for tools/build-spec.mjs has (2566,2653) count 0, the throw at line 61, while the run printed 'names the drawing not-a-drawing, which is not in assets/steps.js' and exited 1."
+    }
+  ]
+}

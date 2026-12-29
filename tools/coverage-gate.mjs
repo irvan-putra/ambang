@@ -30,19 +30,44 @@ try {
 // whole site when it is only the tools. The failure line already carried this note; a
 // gate that can pass with a whole half unmeasured and say nothing is a green that lies
 // (main, 2026-12-29 15:54).
-const pagesNote = summary.pages_measured ? "" : " (the pages were not measured: no browser here)";
+const pagesNote = summary.pages_measured
+  ? ""
+  : " (the pages were not measured: no browser here)";
+
+// The ranges V8 cannot credit, printed on every run so they are never invisible: an
+// exclusion that only lives in a file nobody reads is a silent threshold by another name.
+// An entry whose range is credited now, or whose range is gone, fails the gate: an
+// exclusion must not outlive its reason.
+const excluded = summary.excluded || [];
+const stale = summary.stale_exclusions || [];
+for (const entry of excluded) {
+  console.log(
+    `coverage gate: excluded as unmeasurable ${entry.file} line ${entry.line} (${entry.start}-${entry.end}): ${entry.why}`,
+  );
+}
+for (const entry of stale) {
+  console.error(
+    `coverage gate: stale exclusion ${entry.file} line ${entry.line}: ${entry.why}`,
+  );
+}
 
 const short = (summary.files || []).filter((file) => file.pct < 100);
-if (!short.length && summary.statements === 100) {
+if (!short.length && summary.statements === 100 && !stale.length) {
   console.log(
-    `coverage gate: every range covered (${summary.ranges.covered}/${summary.ranges.total})${pagesNote}`,
+    `coverage gate: every range covered (${summary.ranges.covered}/${summary.ranges.total})${pagesNote}` +
+      (excluded.length
+        ? `, ${excluded.length} range(s) excluded as unmeasurable`
+        : ""),
   );
   process.exit(0);
 }
+if (stale.length) process.exit(1);
 
 for (const file of short.sort((a, b) => a.pct - b.pct)) {
   const open = file.total - file.covered;
-  console.error(`coverage gate: ${file.file} ${file.covered}/${file.total}, ${open} range(s) never ran`);
+  console.error(
+    `coverage gate: ${file.file} ${file.covered}/${file.total}, ${open} range(s) never ran`,
+  );
 }
 console.error(
   `coverage gate: ${summary.statements}% of ${summary.ranges.total} ranges; every range has to be covered` +

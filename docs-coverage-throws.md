@@ -1,0 +1,31 @@
+# A top-level throw cannot be credited by V8
+
+This applies to any repository in the family with a guard at module level, not only this one.
+
+A guard written as
+
+    const { AMBANG_PAGES } = load("assets/pages.js");
+    if (!AMBANG_PAGES) throw new Error("assets/pages.js did not define AMBANG_PAGES");
+
+runs, prints its message and exits 1 when the data is missing. The test that proves it can be
+written and will pass. The coverage figure will still say the line never ran, because V8 records the
+whole remainder of a module that aborted as count 0. Measured here on 29 December 2026, running
+`tools/build-index.mjs` against a tree whose `assets/pages.js` defines no pages:
+
+    fn ''      ranges [(0, 2284, 1), (773, 2283, 0)]
+    fn 'walk'  ranges [(901, 2183, 0)]
+    fn ''      ranges [(2222, 2281, 0)]
+
+The throw sits at offset 710-773 and the aborted remainder starts at 773, so the range that covers
+the throw is the one recorded as 0.
+
+Moving the guard into a function does not help. The call is credited and the throw's own body is
+still 0:
+
+    fn ''       ranges [(0, 117, 1)]
+    fn 'guard'  ranges [(0, 72, 1), (58, 71, 0)]
+
+So the arm is not unreachable by a test; it is unmeasurable by the instrument. Writing it as a named
+exclusion in `tools/coverage-unmeasurable.json` is the honest answer, and it records the reason and
+the report for good. The gate prints every entry on every run and fails one whose range starts being
+credited, so an exclusion cannot outlive its reason.

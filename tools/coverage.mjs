@@ -147,6 +147,19 @@ function pct(entry) {
   return value === 100 ? 100 : Math.floor(value * 10) / 10;
 }
 
+/**
+ * Ranges V8 cannot credit, from tools/coverage-unmeasurable.json: a top-level throw ends
+ * the process before the module finishes loading, so the range covering it is recorded as
+ * count 0 even though the line ran. Each entry carries its why and the report that proves
+ * it, the gate prints every one on every run, and an entry whose range starts being
+ * credited is reported as stale, so an exclusion cannot outlive its reason.
+ */
+function exclusions() {
+  const file = join(ROOT, "tools", "coverage-unmeasurable.json");
+  if (!existsSync(file)) return [];
+  return JSON.parse(readFileSync(file, "utf8")).ranges || [];
+}
+
 async function main() {
   const tally = new Map();
   const toolsDir = runTools();
@@ -157,7 +170,9 @@ async function main() {
   // measures the tools and says so, rather than reporting the pages at 0.
   let pagesMeasured = false;
   if (existsSync(join(ROOT, "tools", "page-coverage.mjs"))) {
-    const page = await import(pathToFileURL(join(ROOT, "tools", "page-coverage.mjs")).href);
+    const page = await import(
+      pathToFileURL(join(ROOT, "tools", "page-coverage.mjs")).href
+    );
     const pages = await page.measure({ pages: PAGES, root: ROOT });
     if (pages) {
       pagesMeasured = true;
@@ -170,6 +185,33 @@ async function main() {
         tally.set(file, into);
       }
     }
+  }
+
+  // Applied before the count, so the figure the gate reads already has them credited, and
+  // reported either way: credited ones as exclusions, ones that ran as stale entries.
+  const excluded = [];
+  const stale = [];
+  for (const entry of exclusions()) {
+    const key = `${entry.start}-${entry.end}`;
+    const into = tally.get(entry.file) || { ranges: new Map() };
+    const count = into.ranges.get(key);
+    if (count === undefined) {
+      stale.push({
+        ...entry,
+        why: `no range ${key} in the measurement: the exclusion names a range this file no longer has`,
+      });
+      continue;
+    }
+    if (count > 0) {
+      stale.push({
+        ...entry,
+        why: "the range is credited now, so this exclusion has outlived its reason",
+      });
+      continue;
+    }
+    into.ranges.set(key, 1);
+    tally.set(entry.file, into);
+    excluded.push(entry);
   }
 
   const files = [...tally.keys()].sort();
@@ -189,10 +231,15 @@ async function main() {
     pages_measured: pagesMeasured,
     ranges: { covered, total },
     files: rows,
+    excluded,
+    stale_exclusions: stale,
   };
 
   mkdirSync(OUT, { recursive: true });
-  writeFileSync(join(OUT, "coverage.json"), JSON.stringify(summary, null, 1) + "\n");
+  writeFileSync(
+    join(OUT, "coverage.json"),
+    JSON.stringify(summary, null, 1) + "\n",
+  );
   // The shape ci/coverage_point.py reads, so the point is recorded from this
   // same measurement rather than from a second, differently-counted one.
   // The four names istanbul reports under, each carrying the same ranges: what
