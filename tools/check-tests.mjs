@@ -523,6 +523,56 @@ case_(
   (d) => rmSync(join(d, "spec", "index.html")),
   "missing page: spec/index.html",
 );
+// The gate's own pass line. A run with no browser measures the tools and leaves the pages
+// out of the measurement altogether, so "every range covered" would read as the whole site
+// when it is only the tools. Both arms are driven here against a synthetic report, because
+// the CI runner always has a browser and would only ever show the other one.
+{
+  const dir = tree();
+  const report = join(dir, "coverage.json");
+  const write = (pages_measured) =>
+    writeFileSync(
+      report,
+      JSON.stringify({
+        statements: 100,
+        pages_measured,
+        ranges: { covered: 3, total: 3 },
+        files: [{ file: "/tools/a.mjs", covered: 3, total: 3, pct: 100 }],
+      }),
+    );
+  const gate = () =>
+    spawnSync(process.execPath, [join(ROOT, "tools", "coverage-gate.mjs"), "--report", report], {
+      cwd: dir,
+      encoding: "utf8",
+    });
+  try {
+    write(false);
+    const noBrowser = gate();
+    if (
+      noBrowser.status === 0 &&
+      noBrowser.stdout.includes("every range covered (3/3)") &&
+      noBrowser.stdout.includes("the pages were not measured: no browser here")
+    ) {
+      ok("a pass with no browser says the pages were not measured");
+    } else {
+      bad("a pass with no browser says the pages were not measured", `${noBrowser.status} ${noBrowser.stdout.trim()}`);
+    }
+    write(true);
+    const withBrowser = gate();
+    if (
+      withBrowser.status === 0 &&
+      withBrowser.stdout.includes("every range covered (3/3)") &&
+      !withBrowser.stdout.includes("not measured")
+    ) {
+      ok("a pass with a browser carries no note");
+    } else {
+      bad("a pass with a browser carries no note", `${withBrowser.status} ${withBrowser.stdout.trim()}`);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 // The harness's own failure path, which nothing else can reach: a case whose
 // expected message is wrong has to be reported as a failure, and the run has to
 // exit non-zero because of it. A harness that cannot tell you it is broken is

@@ -25,10 +25,17 @@ try {
   process.exit(2);
 }
 
+// Said on the pass line too: a run with no browser measures the tools and leaves the
+// pages out of the measurement altogether, so "every range covered" would read as the
+// whole site when it is only the tools. The failure line already carried this note; a
+// gate that can pass with a whole half unmeasured and say nothing is a green that lies
+// (main, 2026-12-29 15:54).
+const pagesNote = summary.pages_measured ? "" : " (the pages were not measured: no browser here)";
+
 const short = (summary.files || []).filter((file) => file.pct < 100);
 if (!short.length && summary.statements === 100) {
   console.log(
-    `coverage gate: every range covered (${summary.ranges.covered}/${summary.ranges.total})`,
+    `coverage gate: every range covered (${summary.ranges.covered}/${summary.ranges.total})${pagesNote}`,
   );
   process.exit(0);
 }
@@ -39,6 +46,6 @@ for (const file of short.sort((a, b) => a.pct - b.pct)) {
 }
 console.error(
   `coverage gate: ${summary.statements}% of ${summary.ranges.total} ranges; every range has to be covered` +
-    (summary.pages_measured ? "" : " (the pages were not measured: no browser here)"),
+    pagesNote,
 );
 process.exit(1);
