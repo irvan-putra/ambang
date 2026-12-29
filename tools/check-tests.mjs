@@ -1028,6 +1028,46 @@ if (process.argv.includes("--self-test")) {
   process.exit(1);
 }
 
+// The sentence a failing case prints is only ever written by a run that is already
+// failing, so nothing on a green tree would notice it being wrong. Break the gate in a
+// copy, run the copy's own harness, and assert that the case which should notice says so
+// by name. The inner run is told to skip this case, or it would recurse.
+if (!process.env.AMBANG_SELFTEST_OFF) {
+  const dir = tree();
+  try {
+    const gatePath = join(dir, "tools", "coverage-gate.mjs");
+    const before = readFileSync(gatePath, "utf8");
+    const after = before.replace("process.exit(2);", "process.exit(0);");
+    if (after === before) throw new Error("the gate has no exit 2 to break");
+    writeFileSync(gatePath, after);
+    const inner = spawnSync(
+      process.execPath,
+      [join(dir, "tools", "check-tests.mjs")],
+      {
+        cwd: dir,
+        encoding: "utf8",
+        env: { ...process.env, AMBANG_SELFTEST_OFF: "1" },
+      },
+    );
+    const out = `${inner.stdout}${inner.stderr}`;
+    const wanted =
+      "FAIL a missing report is its own answer, not a coverage verdict:";
+    const name = "a case that fails says which case it was and why";
+    if (inner.status === 1 && out.includes(wanted)) ok(name);
+    else
+      bad(
+        name,
+        `${inner.status} ${out
+          .split("\n")
+          .filter((line) => line.startsWith("FAIL"))
+          .slice(0, 2)
+          .join(" | ")}`,
+      );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 console.log(
   failures
     ? `check tests: ${failures} case(s) failed`
