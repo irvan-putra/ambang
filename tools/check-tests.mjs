@@ -65,6 +65,12 @@ const spec = (dir, statement) => {
   writeFileSync(path, `${readFileSync(path, "utf8")}\n${statement}\n`);
 };
 
+/** Edit a file in the copy: the page rules read the HTML, so they are broken in the HTML. */
+const edit = (dir, path, change) => {
+  const file = join(dir, path);
+  writeFileSync(file, change(readFileSync(file, "utf8")));
+};
+
 /** The same, for the tools list: a price rule is broken in the file the prices live in. */
 const toolFile = (dir, statement) => {
   const path = join(dir, "assets", "tools.js");
@@ -110,6 +116,64 @@ case_(
 );
 
 // The tools list: a price is four things at once, and a marketplace price is five more.
+case_("no tools listed", (d) => toolFile(d, "window.AMBANG.tools = [];"), "no tools listed");
+
+// The pages: each rule below is a way a page can stop saying what the data says.
+case_(
+  "a spec index that lost its basis markers",
+  (d) => edit(d, "spec/index.html", (h) => h.replace("<!-- basis:begin -->", "")),
+  "has lost its basis markers",
+);
+case_(
+  "a standards table that only JavaScript would draw",
+  (d) => edit(d, "spec/index.html", (h) => h.replace('data-basis="ada"', 'data-basis="other"')),
+  "renders the standards table only in JavaScript",
+);
+case_(
+  "a tools page that lost its markers",
+  (d) => edit(d, "screen/tools/index.html", (h) => h.replace("<!-- tools:begin -->", "")),
+  "has lost its tools markers",
+);
+case_(
+  "a tools page that does not carry a price",
+  (d) => edit(d, "screen/tools/index.html", (h) => h.replace("51.900", "0")),
+  "does not carry the price for tape",
+);
+case_(
+  "a tools page that does not carry the day a price was read",
+  (d) =>
+    edit(d, "screen/tools/index.html", (h) =>
+      h.split("2026-12-28").join("2026-12-01"),
+    ),
+  "does not carry the read date for tape",
+);
+case_(
+  "a form page with no form pages under screen",
+  (d) =>
+    edit(d, "assets/pages.js", (s) =>
+      s.replace('"form"', '"form-renamed"'),
+    ),
+  "has no form pages under screen",
+);
+case_(
+  "a form page that is missing",
+  (d) => rmSync(join(d, "screen", "form", "entrance", "index.html")),
+  "missing page: screen/form/entrance/index.html",
+);
+case_(
+  "a form page that lost its markers",
+  (d) => edit(d, "screen/form/entrance/index.html", (h) => h.replace("<!-- form:begin -->", "")),
+  "has lost its form markers",
+);
+case_(
+  "a form page that would draw its rows in JavaScript",
+  (d) =>
+    edit(d, "screen/form/entrance/index.html", (h) =>
+      h.replace("</main>", '<div id="form"></div></main>'),
+    ),
+  "renders its rows only in JavaScript",
+);
+
 case_("no tools listed", (d) => toolFile(d, "window.AMBANG.tools = [];"), "no tools listed");
 case_(
   "a tool with no purpose",
