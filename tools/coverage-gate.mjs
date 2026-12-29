@@ -51,6 +51,14 @@ for (const entry of stale) {
   );
 }
 
+// A vendored file is out of scope rather than short: it is measured, and it is not ours to
+// judge. Printed on every run for the same reason the exclusions are.
+for (const entry of summary.vendored || []) {
+  console.log(
+    `coverage gate: vendored, not judged ${entry.file} (${entry.ranges} ranges), from ${entry.from}`,
+  );
+}
+
 const short = (summary.files || []).filter((file) => file.pct < 100);
 if (!short.length && summary.statements === 100 && !stale.length) {
   console.log(

@@ -183,6 +183,13 @@ function pct(entry) {
  * it, the gate prints every one on every run, and an entry whose range starts being
  * credited is reported as stale, so an exclusion cannot outlive its reason.
  */
+/** Files that are not this repository's code, with where each came from. */
+function vendored() {
+  const file = join(ROOT, "tools", "coverage-unmeasurable.json");
+  if (!existsSync(file)) return [];
+  return JSON.parse(readFileSync(file, "utf8")).vendored || [];
+}
+
 function exclusions() {
   const file = join(ROOT, "tools", "coverage-unmeasurable.json");
   if (!existsSync(file)) return [];
@@ -266,7 +273,14 @@ async function main() {
   // Every range that never ran, with the line it starts on, written into the report so a
   // diagnostic can list them without a second copy of the rule above: the ranges a file is
   // short by are decided here and nowhere else.
-  const rows = counted.map((row) => ({ ...row, pct: pct(row) }));
+  // A vendored framework is measured and named, but not judged: its ranges are not ours to
+  // cover, so they leave the denominator rather than being excluded one by one inside it.
+  const ours = new Set(counted.map((row) => row.file));
+  const vendoredFiles = vendored().filter((entry) => ours.has(entry.file));
+  const judged = counted.filter(
+    (row) => !vendoredFiles.some((entry) => entry.file === row.file),
+  );
+  const rows = judged.map((row) => ({ ...row, pct: pct(row) }));
   for (const row of rows) {
     if (!row.open.length) continue;
     const text = readFileSync(join(ROOT, row.file), "utf8");
@@ -285,6 +299,10 @@ async function main() {
     pages_measured: pagesMeasured,
     ranges: { covered, total },
     files: rows,
+    vendored: vendoredFiles.map((entry) => ({
+      ...entry,
+      ranges: counted.find((row) => row.file === entry.file).total,
+    })),
     excluded,
     stale_exclusions: stale,
   };

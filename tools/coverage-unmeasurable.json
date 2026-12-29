@@ -78,5 +78,12 @@
    "end": 33338,
    "why": "top of the ladder: the exit code this harness takes when one of its own cases failed. The self-test that drives a failing case runs a copy outside the repo root, and the measurement only credits files under the root, so this rung cannot be reached from inside."
   }
+ ],
+ "vendored": [
+  {
+   "file": "assets/tangle/mootools.js",
+   "from": "MooTools web build, http://mootools.net/core/5b88354153bcb3b6ae280d7f56d4147a, packed from Core/Core, Array, Event, Class, Element, Element.Event, Element.Dimensions, Fx, Fx.CSS, Fx.Tween, Fx.Morph, Fx.Transitions and DOMReady, as its own header records",
+   "why": "a vendored framework, not this repository's code: the gate judges the code we write, and a range inside a packed third-party build is not ours to cover or to delete."
+  }
  ]
 }
