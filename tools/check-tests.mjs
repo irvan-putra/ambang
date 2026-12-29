@@ -8,14 +8,29 @@
 // same command a person runs, against the same code.
 //
 //   node tools/check-tests.mjs
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const COPY = ["assets", "tools", "index.html", "spec", "screen", "journey", "data", "README.md"];
+const COPY = [
+  "assets",
+  "tools",
+  "index.html",
+  "spec",
+  "screen",
+  "journey",
+  "data",
+  "README.md",
+];
 
 let failures = 0;
 const ok = (name) => console.log(`ok   ${name}`);
@@ -51,8 +66,16 @@ function case_(name, break_, says) {
   try {
     break_(dir);
     const { status, out } = run(dir);
-    if (status === 0) return bad(name, `the check passed; it should have said ${JSON.stringify(says)}`);
-    if (!out.includes(says)) return bad(name, `it said ${JSON.stringify(out.trim().split("\n").slice(0, 2).join(" | "))}`);
+    if (status === 0)
+      return bad(
+        name,
+        `the check passed; it should have said ${JSON.stringify(says)}`,
+      );
+    if (!out.includes(says))
+      return bad(
+        name,
+        `it said ${JSON.stringify(out.trim().split("\n").slice(0, 2).join(" | "))}`,
+      );
     ok(name);
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -82,17 +105,27 @@ const toolFile = (dir, statement) => {
   const dir = tree();
   try {
     const { status, out } = run(dir);
-    if (status === 0 && out.includes("ok:")) ok("the tree this repository ships passes");
-    else bad("the tree this repository ships passes", out.trim().split("\n").slice(0, 3).join(" | "));
+    if (status === 0 && out.includes("ok:"))
+      ok("the tree this repository ships passes");
+    else
+      bad(
+        "the tree this repository ships passes",
+        out.trim().split("\n").slice(0, 3).join(" | "),
+      );
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
 }
 
-case_("a spec with no groups", (d) => spec(d, "window.AMBANG.spec.groups = [];"), "spec has no groups");
+case_(
+  "a spec with no groups",
+  (d) => spec(d, "window.AMBANG.spec.groups = [];"),
+  "spec has no groups",
+);
 
 // The Indonesian entries: each one has to say how it relates to the international set.
-const firstId = "window.AMBANG.spec.groups.flatMap((g) => g.items).find((i) => i.origin === 'id')";
+const firstId =
+  "window.AMBANG.spec.groups.flatMap((g) => g.items).find((i) => i.origin === 'id')";
 
 case_(
   "an Indonesian entry with no relation to the international set",
@@ -106,7 +139,8 @@ case_(
 );
 case_(
   "an Indonesian entry that names no neighbour",
-  (d) => spec(d, `Object.assign(${firstId}, {relation: 'stricter', beside: ''});`),
+  (d) =>
+    spec(d, `Object.assign(${firstId}, {relation: 'stricter', beside: ''});`),
   "name the international item it sits beside",
 );
 case_(
@@ -116,22 +150,33 @@ case_(
 );
 
 // The tools list: a price is four things at once, and a marketplace price is five more.
-case_("no tools listed", (d) => toolFile(d, "window.AMBANG.tools = [];"), "no tools listed");
+case_(
+  "no tools listed",
+  (d) => toolFile(d, "window.AMBANG.tools = [];"),
+  "no tools listed",
+);
 
 // The pages: each rule below is a way a page can stop saying what the data says.
 case_(
   "a spec index that lost its basis markers",
-  (d) => edit(d, "spec/index.html", (h) => h.replace("<!-- basis:begin -->", "")),
+  (d) =>
+    edit(d, "spec/index.html", (h) => h.replace("<!-- basis:begin -->", "")),
   "has lost its basis markers",
 );
 case_(
   "a standards table that only JavaScript would draw",
-  (d) => edit(d, "spec/index.html", (h) => h.replace('data-basis="ada"', 'data-basis="other"')),
+  (d) =>
+    edit(d, "spec/index.html", (h) =>
+      h.replace('data-basis="ada"', 'data-basis="other"'),
+    ),
   "renders the standards table only in JavaScript",
 );
 case_(
   "a tools page that lost its markers",
-  (d) => edit(d, "screen/tools/index.html", (h) => h.replace("<!-- tools:begin -->", "")),
+  (d) =>
+    edit(d, "screen/tools/index.html", (h) =>
+      h.replace("<!-- tools:begin -->", ""),
+    ),
   "has lost its tools markers",
 );
 case_(
@@ -150,9 +195,7 @@ case_(
 case_(
   "a form page with no form pages under screen",
   (d) =>
-    edit(d, "assets/pages.js", (s) =>
-      s.replace('"form"', '"form-renamed"'),
-    ),
+    edit(d, "assets/pages.js", (s) => s.replace('"form"', '"form-renamed"')),
   "has no form pages under screen",
 );
 case_(
@@ -162,7 +205,10 @@ case_(
 );
 case_(
   "a form page that lost its markers",
-  (d) => edit(d, "screen/form/entrance/index.html", (h) => h.replace("<!-- form:begin -->", "")),
+  (d) =>
+    edit(d, "screen/form/entrance/index.html", (h) =>
+      h.replace("<!-- form:begin -->", ""),
+    ),
   "has lost its form markers",
 );
 case_(
@@ -174,7 +220,11 @@ case_(
   "renders its rows only in JavaScript",
 );
 
-case_("no tools listed", (d) => toolFile(d, "window.AMBANG.tools = [];"), "no tools listed");
+case_(
+  "no tools listed",
+  (d) => toolFile(d, "window.AMBANG.tools = [];"),
+  "no tools listed",
+);
 case_(
   "a tool with no purpose",
   (d) => toolFile(d, "window.AMBANG.tools[0].for = '';"),
@@ -283,12 +333,20 @@ case_(
 );
 case_(
   "a source that is not an https link",
-  (d) => spec(d, "window.AMBANG.spec.groups[0].items[0].source.url = 'http://example.org/x';"),
+  (d) =>
+    spec(
+      d,
+      "window.AMBANG.spec.groups[0].items[0].source.url = 'http://example.org/x';",
+    ),
   "source needs an https link",
 );
 case_(
   "no tools listed",
-  (d) => writeFileSync(join(d, "assets", "tools.js"), "window.AMBANG = window.AMBANG || {};\nwindow.AMBANG.tools = [];\n"),
+  (d) =>
+    writeFileSync(
+      join(d, "assets", "tools.js"),
+      "window.AMBANG = window.AMBANG || {};\nwindow.AMBANG.tools = [];\n",
+    ),
   "no tools listed",
 );
 case_(
@@ -301,7 +359,10 @@ case_(
   (d) =>
     writeFileSync(
       join(d, "index.html"),
-      readFileSync(join(d, "index.html"), "utf8").replace("</body>", '<a href="gone.html">gone</a></body>'),
+      readFileSync(join(d, "index.html"), "utf8").replace(
+        "</body>",
+        '<a href="gone.html">gone</a></body>',
+      ),
     ),
   "links to gone.html, which is not there",
 );
@@ -310,7 +371,10 @@ case_(
   (d) =>
     writeFileSync(
       join(d, "index.html"),
-      readFileSync(join(d, "index.html"), "utf8").replace("</body>", '<a href="spec/index.html#nowhere">x</a></body>'),
+      readFileSync(join(d, "index.html"), "utf8").replace(
+        "</body>",
+        '<a href="spec/index.html#nowhere">x</a></body>',
+      ),
     ),
   "that page has no #nowhere",
 );
@@ -319,7 +383,10 @@ case_(
   (d) =>
     writeFileSync(
       join(d, "index.html"),
-      readFileSync(join(d, "index.html"), "utf8").replace("</body>", "<script>if (</script></body>"),
+      readFileSync(join(d, "index.html"), "utf8").replace(
+        "</body>",
+        "<script>if (</script></body>",
+      ),
     ),
   "has an inline script that does not parse",
 );
@@ -328,7 +395,10 @@ case_(
   (d) =>
     writeFileSync(
       join(d, "index.html"),
-      readFileSync(join(d, "index.html"), "utf8").replace("</body>", "<script><script></script></script></body>"),
+      readFileSync(join(d, "index.html"), "utf8").replace(
+        "</body>",
+        "<script><script></script></script></body>",
+      ),
     ),
   "has a script tag inside a script tag",
 );
@@ -346,7 +416,11 @@ case_(
 );
 case_(
   "a price with no https listing",
-  (d) => toolFile(d, "window.AMBANG.tools[0].price.source = 'http://acehardware.co.id/x';"),
+  (d) =>
+    toolFile(
+      d,
+      "window.AMBANG.tools[0].price.source = 'http://acehardware.co.id/x';",
+    ),
   "a price needs the listing it came from, as an https link",
 );
 case_(
@@ -377,7 +451,10 @@ case_(
   (d) =>
     writeFileSync(
       join(d, "spec", "index.html"),
-      readFileSync(join(d, "spec", "index.html"), "utf8").replace('href="stairs/"', 'href="stairs-typo/"'),
+      readFileSync(join(d, "spec", "index.html"), "utf8").replace(
+        'href="stairs/"',
+        'href="stairs-typo/"',
+      ),
     ),
   "does not link to stairs/",
 );
@@ -386,7 +463,10 @@ case_(
   (d) =>
     writeFileSync(
       join(d, "spec", "index.html"),
-      readFileSync(join(d, "spec", "index.html"), "utf8").replace("<!-- basis:begin -->", ""),
+      readFileSync(join(d, "spec", "index.html"), "utf8").replace(
+        "<!-- basis:begin -->",
+        "",
+      ),
     ),
   "has lost its basis markers",
 );
@@ -395,7 +475,10 @@ case_(
   (d) =>
     writeFileSync(
       join(d, "screen", "tools", "index.html"),
-      readFileSync(join(d, "screen", "tools", "index.html"), "utf8").replace("<!-- tools:begin -->", ""),
+      readFileSync(join(d, "screen", "tools", "index.html"), "utf8").replace(
+        "<!-- tools:begin -->",
+        "",
+      ),
     ),
   "has lost its tools markers",
 );
@@ -407,7 +490,10 @@ case_(
   (d) =>
     writeFileSync(
       join(d, "spec", "stairs", "index.html"),
-      readFileSync(join(d, "spec", "stairs", "index.html"), "utf8").replace('<a class="back" href="../">', "<a>"),
+      readFileSync(join(d, "spec", "stairs", "index.html"), "utf8").replace(
+        '<a class="back" href="../">',
+        "<a>",
+      ),
     ),
   "has no way back to its index",
 );
@@ -416,7 +502,10 @@ case_(
   (d) =>
     writeFileSync(
       join(d, "spec", "stairs", "index.html"),
-      readFileSync(join(d, "spec", "stairs", "index.html"), "utf8").replace(/class="step"/g, 'class="stepp"'),
+      readFileSync(join(d, "spec", "stairs", "index.html"), "utf8").replace(
+        /class="step"/g,
+        'class="stepp"',
+      ),
     ),
   "has no figure",
 );
@@ -425,7 +514,10 @@ case_(
   (d) =>
     writeFileSync(
       join(d, "spec", "index.html"),
-      readFileSync(join(d, "spec", "index.html"), "utf8").replace('data-basis="ada"', 'data-basis="none"'),
+      readFileSync(join(d, "spec", "index.html"), "utf8").replace(
+        'data-basis="ada"',
+        'data-basis="none"',
+      ),
     ),
   "renders the standards table only in JavaScript",
 );
@@ -434,7 +526,10 @@ case_(
   (d) =>
     writeFileSync(
       join(d, "screen", "form", "index.html"),
-      readFileSync(join(d, "screen", "form", "index.html"), "utf8").replace(/id="summary"/g, 'id="summary-gone"'),
+      readFileSync(join(d, "screen", "form", "index.html"), "utf8").replace(
+        /id="summary"/g,
+        'id="summary-gone"',
+      ),
     ),
   "has lost the tally",
 );
@@ -470,7 +565,10 @@ case_(
   (d) =>
     writeFileSync(
       join(d, "spec", "stairs", "index.html"),
-      readFileSync(join(d, "spec", "stairs", "index.html"), "utf8").replace(/data-item="handrail-height"/g, 'data-item="handrail-height-gone"'),
+      readFileSync(join(d, "spec", "stairs", "index.html"), "utf8").replace(
+        /data-item="handrail-height"/g,
+        'data-item="handrail-height-gone"',
+      ),
     ),
   "is on no spec page",
 );
@@ -484,12 +582,17 @@ case_(
 );
 case_(
   "a tools page that does not carry the listing link",
-  (d) => toolFile(d, "window.AMBANG.tools[0].price.source = 'https://acehardware.co.id/other';"),
+  (d) =>
+    toolFile(
+      d,
+      "window.AMBANG.tools[0].price.source = 'https://acehardware.co.id/other';",
+    ),
   "does not carry the listing link for",
 );
 case_(
   "a tools page that does not carry the model",
-  (d) => toolFile(d, "window.AMBANG.tools[0].model = 'A different model entirely';"),
+  (d) =>
+    toolFile(d, "window.AMBANG.tools[0].model = 'A different model entirely';"),
   "does not carry the model for",
 );
 
@@ -541,10 +644,14 @@ case_(
       }),
     );
   const gate = () =>
-    spawnSync(process.execPath, [join(ROOT, "tools", "coverage-gate.mjs"), "--report", report], {
-      cwd: dir,
-      encoding: "utf8",
-    });
+    spawnSync(
+      process.execPath,
+      [join(ROOT, "tools", "coverage-gate.mjs"), "--report", report],
+      {
+        cwd: dir,
+        encoding: "utf8",
+      },
+    );
   try {
     write(false);
     const noBrowser = gate();
@@ -555,7 +662,10 @@ case_(
     ) {
       ok("a pass with no browser says the pages were not measured");
     } else {
-      bad("a pass with no browser says the pages were not measured", `${noBrowser.status} ${noBrowser.stdout.trim()}`);
+      bad(
+        "a pass with no browser says the pages were not measured",
+        `${noBrowser.status} ${noBrowser.stdout.trim()}`,
+      );
     }
     write(true);
     const withBrowser = gate();
@@ -566,7 +676,129 @@ case_(
     ) {
       ok("a pass with a browser carries no note");
     } else {
-      bad("a pass with a browser carries no note", `${withBrowser.status} ${withBrowser.stdout.trim()}`);
+      bad(
+        "a pass with a browser carries no note",
+        `${withBrowser.status} ${withBrowser.stdout.trim()}`,
+      );
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+// The gate's other answers, on synthetic reports: a short file, a missing report, an exclusion
+// printed, and an exclusion that has outlived its reason. Each is a report the gate reads, so each
+// is driven here rather than waited for in CI.
+{
+  const dir = tree();
+  const report = join(dir, "coverage.json");
+  const gate = (...args) =>
+    spawnSync(
+      process.execPath,
+      [join(ROOT, "tools", "coverage-gate.mjs"), ...args],
+      {
+        cwd: dir,
+        encoding: "utf8",
+      },
+    );
+  const write = (body) => writeFileSync(report, JSON.stringify(body));
+  try {
+    // two short files with different percentages, which also sorts them
+    write({
+      statements: 50,
+      pages_measured: true,
+      ranges: { covered: 3, total: 6 },
+      files: [
+        { file: "/tools/a.mjs", covered: 2, total: 3, pct: 66.6 },
+        { file: "/tools/b.mjs", covered: 1, total: 3, pct: 33.3 },
+      ],
+    });
+    const short = gate("--report", report);
+    const named = short.stderr.trim().split("\n");
+    if (
+      short.status === 1 &&
+      named[0].includes("b.mjs 1/3") &&
+      named[1].includes("a.mjs 2/3") &&
+      short.stderr.includes("every range has to be covered")
+    ) {
+      ok("a short file fails the gate, worst first, and says the rule");
+    } else {
+      bad(
+        "a short file fails the gate, worst first, and says the rule",
+        `${short.status} ${short.stderr.trim()}`,
+      );
+    }
+
+    // an exclusion is printed on every run, pass or fail
+    write({
+      statements: 100,
+      pages_measured: true,
+      ranges: { covered: 3, total: 3 },
+      files: [{ file: "/tools/a.mjs", covered: 3, total: 3, pct: 100 }],
+      excluded: [
+        {
+          file: "/tools/a.mjs",
+          start: 1,
+          end: 2,
+          line: 4,
+          why: "the instrument cannot see it",
+        },
+      ],
+    });
+    const withExclusion = gate("--report", report);
+    if (
+      withExclusion.status === 0 &&
+      withExclusion.stdout.includes(
+        "excluded as unmeasurable /tools/a.mjs line 4",
+      ) &&
+      withExclusion.stdout.includes("1 range(s) excluded as unmeasurable")
+    ) {
+      ok("an exclusion is printed on the pass line and by name");
+    } else {
+      bad(
+        "an exclusion is printed on the pass line and by name",
+        `${withExclusion.status} ${withExclusion.stdout.trim()}`,
+      );
+    }
+
+    // an exclusion whose range is credited now fails the gate
+    write({
+      statements: 100,
+      pages_measured: true,
+      ranges: { covered: 3, total: 3 },
+      files: [{ file: "/tools/a.mjs", covered: 3, total: 3, pct: 100 }],
+      stale_exclusions: [
+        {
+          file: "/tools/a.mjs",
+          start: 1,
+          end: 2,
+          line: 4,
+          why: "credited now",
+        },
+      ],
+    });
+    const stale = gate("--report", report);
+    if (
+      stale.status === 1 &&
+      stale.stderr.includes("stale exclusion /tools/a.mjs line 4")
+    ) {
+      ok("an exclusion that outlived its reason fails the gate");
+    } else {
+      bad(
+        "an exclusion that outlived its reason fails the gate",
+        `${stale.status} ${stale.stderr.trim()}`,
+      );
+    }
+
+    // no report at all, and the default path when nobody names one
+    const missing = gate("--report", join(dir, "not-there.json"));
+    if (missing.status === 2 && missing.stderr.includes("no measurement at")) {
+      ok("a missing report is its own answer, not a coverage verdict");
+    } else {
+      bad(
+        "a missing report is its own answer, not a coverage verdict",
+        `${missing.status} ${missing.stderr.trim()}`,
+      );
     }
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -600,7 +832,10 @@ case_(
   "a tool list with nothing in it",
   (d) => {
     const file = join(d, "assets", "tools.js");
-    writeFileSync(file, `${readFileSync(file, "utf8")}\nwindow.AMBANG.tools = [];\n`);
+    writeFileSync(
+      file,
+      `${readFileSync(file, "utf8")}\nwindow.AMBANG.tools = [];\n`,
+    );
   },
   "no tools listed",
 );
@@ -659,7 +894,13 @@ case_(
   "a README that quotes a count the spec does not have",
   (d) => {
     const file = join(d, "README.md");
-    writeFileSync(file, readFileSync(file, "utf8").replace(/(\d+) scored requirements/, "9999 scored requirements"));
+    writeFileSync(
+      file,
+      readFileSync(file, "utf8").replace(
+        /(\d+) scored requirements/,
+        "9999 scored requirements",
+      ),
+    );
   },
   "scored requirements, the spec has",
 );
@@ -667,7 +908,13 @@ case_(
   "a README that stopped saying how many requirements are scored",
   (d) => {
     const file = join(d, "README.md");
-    writeFileSync(file, readFileSync(file, "utf8").replace(/\d+ scored requirements/, "requirements scored"));
+    writeFileSync(
+      file,
+      readFileSync(file, "utf8").replace(
+        /\d+ scored requirements/,
+        "requirements scored",
+      ),
+    );
   },
   "no longer says how many requirements are scored",
 );
@@ -676,19 +923,26 @@ case_(
 // reader with JavaScript off has to see it, so the markers and the rendered row both matter.
 case_(
   "a spec index that lost its basis markers",
-  (d) => edit(d, "spec/index.html", (t) => t.replace("<!-- basis:begin -->", "")),
+  (d) =>
+    edit(d, "spec/index.html", (t) => t.replace("<!-- basis:begin -->", "")),
   "has lost its basis markers",
 );
 case_(
   "a spec index that renders the standards table only in JavaScript",
-  (d) => edit(d, "spec/index.html", (t) => t.replace(/data-basis="ada"/, 'data-basis="none"')),
+  (d) =>
+    edit(d, "spec/index.html", (t) =>
+      t.replace(/data-basis="ada"/, 'data-basis="none"'),
+    ),
   "renders the standards table only in JavaScript",
 );
 
 // The same rule for the tool list on the screening page.
 case_(
   "a screening tools page that lost its markers",
-  (d) => edit(d, "screen/tools/index.html", (t) => t.replace("<!-- tools:begin -->", "")),
+  (d) =>
+    edit(d, "screen/tools/index.html", (t) =>
+      t.replace("<!-- tools:begin -->", ""),
+    ),
   "has lost its tools markers",
 );
 
@@ -696,14 +950,20 @@ case_(
 // does not have: both are read off the page as HTML.
 case_(
   "a form page that lost the tally",
-  (d) => edit(d, "screen/form/index.html", (t) => t.replace('id="summary"', 'id="total"')),
+  (d) =>
+    edit(d, "screen/form/index.html", (t) =>
+      t.replace('id="summary"', 'id="total"'),
+    ),
   "has lost the tally that counts the whole list",
 );
 
 // A link to a page that has no such anchor: the check reads every link in every page.
 case_(
   "a page that links to an anchor the other page does not have",
-  (d) => edit(d, "spec/index.html", (t) => t.replace("</body>", '<a href="doors/#nowhere">a dead anchor</a></body>')),
+  (d) =>
+    edit(d, "spec/index.html", (t) =>
+      t.replace("</body>", '<a href="doors/#nowhere">a dead anchor</a></body>'),
+    ),
   "and that page has no #",
 );
 
@@ -711,22 +971,34 @@ case_(
 // has a row, no row is counted twice, and no row names something the spec does not have.
 case_(
   "a form page that lost its markers",
-  (d) => edit(d, "screen/form/entrance/index.html", (t) => t.replace("<!-- form:begin -->", "")),
+  (d) =>
+    edit(d, "screen/form/entrance/index.html", (t) =>
+      t.replace("<!-- form:begin -->", ""),
+    ),
   "has lost its form markers",
 );
 case_(
   "a form page that renders its rows only in JavaScript",
-  (d) => edit(d, "screen/form/entrance/index.html", (t) => t.replace("</body>", '<div id="form"></div></body>')),
+  (d) =>
+    edit(d, "screen/form/entrance/index.html", (t) =>
+      t.replace("</body>", '<div id="form"></div></body>'),
+    ),
   "renders its rows only in JavaScript",
 );
 case_(
   "a form with no rows for a requirement",
-  (d) => edit(d, "screen/form/entrance/index.html", (t) => t.replace(/data-item="[^"]+"/, 'data-requirement="gone"')),
+  (d) =>
+    edit(d, "screen/form/entrance/index.html", (t) =>
+      t.replace(/data-item="[^"]+"/, 'data-requirement="gone"'),
+    ),
   "the form has no row for",
 );
 case_(
   "a form carrying a row the spec does not have",
-  (d) => edit(d, "screen/form/entrance/index.html", (t) => t.replace("</body>", '<p data-item="not-a-requirement"></p></body>')),
+  (d) =>
+    edit(d, "screen/form/entrance/index.html", (t) =>
+      t.replace("</body>", '<p data-item="not-a-requirement"></p></body>'),
+    ),
   "which is not in the spec",
 );
 case_(
@@ -743,7 +1015,11 @@ case_(
 
 if (process.argv.includes("--self-test")) {
   const before = failures;
-  case_("a case whose expectation is wrong", () => {}, "a message the check never prints");
+  case_(
+    "a case whose expectation is wrong",
+    () => {},
+    "a message the check never prints",
+  );
   if (failures === before + 1) {
     console.log("ok   a wrong expectation is reported as a failure");
     process.exit(0);
@@ -753,6 +1029,8 @@ if (process.argv.includes("--self-test")) {
 }
 
 console.log(
-  failures ? `check tests: ${failures} case(s) failed` : "check tests: every failure path says what it should",
+  failures
+    ? `check tests: ${failures} case(s) failed`
+    : "check tests: every failure path says what it should",
 );
 process.exit(failures ? 1 : 0);
