@@ -51,15 +51,19 @@ export async function measure({ pages, root }) {
     for (const script of scripts) {
       const file = owned(root, script.url);
       if (!file) continue;
-      const entry = tally[file] || (tally[file] = { ranges: new Map() });
+      // One page's answer, handed back as its own run rather than merged here: two pages load
+      // the same script, and merging them by taking the highest count per key let one page's 0
+      // win over another page that ran the block - the same fault tools/coverage.mjs had
+      // (29 December 2026). tools/coverage.mjs credits each run with the per-function rule, so
+      // this file's job is only to say what each page saw.
+      const entry = tally[file] || (tally[file] = { runs: [] });
+      const fns = [];
       for (const fn of script.functions || []) {
-        for (const range of fn.ranges || []) {
-          // Keyed by the range, not counted again: two pages load the same script.
-          const key = `${range.startOffset}-${range.endOffset}`;
-          const before = entry.ranges.has(key) ? entry.ranges.get(key) : -1;
-          if (range.count > before) entry.ranges.set(key, range.count);
-        }
+        const ranges = fn.ranges || [];
+        if (!ranges.length) continue;
+        fns.push({ range: ranges[0], blocks: ranges.slice(1) });
       }
+      entry.runs.push(fns);
     }
   }
   return tally;

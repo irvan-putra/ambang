@@ -74,7 +74,11 @@ function add(tally, file, script) {
     const ranges = fn.ranges || [];
     if (!ranges.length) continue;
     fns.push({ range: ranges[0], blocks: ranges.slice(1) });
-    for (const range of ranges) entry.keys.set(`${range.startOffset}-${range.endOffset}`, range.startOffset);
+    for (const range of ranges)
+      entry.keys.set(
+        `${range.startOffset}-${range.endOffset}`,
+        range.startOffset,
+      );
   }
   entry.runs.push(fns);
   tally.set(file, entry);
@@ -91,7 +95,8 @@ function credit(run, key, offset) {
     const r = fn.range;
     if (!(r.startOffset <= offset && offset < r.endOffset)) continue;
     if (r.count === 0) return null;
-    for (const b of fn.blocks) if (`${b.startOffset}-${b.endOffset}` === key) return b.count;
+    for (const b of fn.blocks)
+      if (`${b.startOffset}-${b.endOffset}` === key) return b.count;
     return r.count;
   }
   return null;
@@ -193,13 +198,17 @@ async function main() {
       pagesMeasured = true;
       for (const [file, entry] of Object.entries(pages)) {
         const into = tally.get(file) || { runs: [], keys: new Map() };
-        const fns = [];
-        for (const [key, count] of entry.ranges) {
-          const [start, end] = key.split("-").map(Number);
-          fns.push({ range: { startOffset: start, endOffset: end, count }, blocks: [] });
-          into.keys.set(key, start);
+        for (const run of entry.runs || []) {
+          for (const fn of run) {
+            into.keys.set(
+              `${fn.range.startOffset}-${fn.range.endOffset}`,
+              fn.range.startOffset,
+            );
+            for (const b of fn.blocks)
+              into.keys.set(`${b.startOffset}-${b.endOffset}`, b.startOffset);
+          }
+          into.runs.push(run);
         }
-        into.runs.push(fns);
         tally.set(file, into);
       }
     }
