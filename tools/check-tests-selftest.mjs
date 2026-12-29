@@ -74,6 +74,18 @@ const BREAKS = [
     "if (stale.length) process.exit(0);",
     "an exclusion that outlived its reason fails the gate",
   ],
+  [
+    "tools/coverage-gate.mjs",
+    'const pagesNote = summary.pages_measured\n  ? ""',
+    'const pagesNote = summary.pages_measured\n  ? " (the pages were not measured: no browser here)"',
+    "a pass with a browser carries no note",
+  ],
+  [
+    "tools/coverage-gate.mjs",
+    "? `, ${excluded.length} range(s) excluded as unmeasurable`",
+    '? ""',
+    "an exclusion is printed on the pass line and by name",
+  ],
 ];
 for (const [file, from, to, wanted] of BREAKS) {
   const name = `a case that fails says which case it was: ${wanted}`;

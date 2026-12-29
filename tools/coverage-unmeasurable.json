@@ -3,31 +3,38 @@
  "ranges": [
   {
    "file": "tools/check-tests-selftest.mjs",
-   "line": 85,
-   "start": 2452,
-   "end": 2503,
+   "line": 97,
+   "start": 2874,
+   "end": 2925,
    "why": "top of the ladder: the guard that fires when a break's source text is no longer in the gate. Reaching it needs a case that edits the gate so this very replace finds nothing, which is a case for the case that breaks the gate."
   },
   {
    "file": "tools/check-tests-selftest.mjs",
-   "line": 98,
-   "start": 2889,
-   "end": 3088,
+   "line": 110,
+   "start": 3311,
+   "end": 3510,
    "why": "top of the ladder: the arm that reports a break which did not produce the sentence it should. It runs only when this file fails, and this is the file that reports failures."
   },
   {
    "file": "tools/check-tests-selftest.mjs",
-   "line": 115,
-   "start": 3189,
-   "end": 3242,
+   "line": 127,
+   "start": 3611,
+   "end": 3664,
    "why": "top of the ladder: the summary line this file prints when a case of its own failed. On a green run it cannot execute, and a case for it would need a third file."
   },
   {
    "file": "tools/check-tests-selftest.mjs",
-   "line": 118,
-   "start": 3343,
-   "end": 3346,
+   "line": 130,
+   "start": 3765,
+   "end": 3768,
    "why": "top of the ladder: the exit code this file takes when a case of its own failed, the same rung as the summary line above it."
+  },
+  {
+   "file": "tools/check-tests.mjs",
+   "line": 1096,
+   "start": 32217,
+   "end": 32220,
+   "why": "top of the ladder: the exit code this harness takes when one of its own cases failed. The self-test that drives a failing case runs a copy outside the repo root, and the measurement only credits files under the root, so this rung cannot be reached from inside."
   }
  ]
 }
