@@ -1,4 +1,33 @@
 {
- "why_this_file": "Ranges V8 cannot credit, with the report that proves it. Not ranges a test cannot reach: a test does reach these, and the instrument records nothing anyway. An entry names the file and the exact range, says why the instrument cannot see it, and quotes the report. coverage.mjs credits them, coverage-gate.mjs prints every one on every run, and an entry whose range starts being credited fails the gate, so an exclusion cannot outlive its reason.\n\nEmpty on 29 December 2026, and that is the point: all ten entries written that afternoon turned out to be a fault in this measurement rather than in the code. tools/coverage.mjs merged runs by taking the highest count for a range's own key, so a block that ran in one run kept the 0 written by a run that skipped it. The merge now credits a range from the innermost range of the function that contains it, and only when that run entered the function at all, and the ten entries all became credited. See docs-coverage-throws.md.",
- "ranges": []
+ "why_this_file": "Ranges a green run cannot credit, each with the reason it cannot. Two kinds, and the kind is in the why:\n\nOne, the instrument cannot see it: a test does reach the range and V8 records nothing anyway. An entry names the file and the exact range, says why in the instrument's terms, and quotes the report.\n\nTwo, the top of the ladder: a range that only runs when the file it belongs to fails. A case for it would have to break the harness that measures it, and a case for that would need a third file, and so on. The ladder stops here, at tools/check-tests-selftest.mjs, and these four entries are its top rung.\n\ncoverage.mjs credits every entry, coverage-gate.mjs prints every one on every run with its count, and an entry whose range starts being credited fails the gate, so an exclusion cannot outlive its reason.\n\nEmpty from 29 December 2026 until the same evening, and that was the point: all ten entries written that afternoon turned out to be a fault in this measurement rather than in the code. tools/coverage.mjs merged runs by taking the highest count for a range's own key, so a block that ran in one run kept the 0 written by a run that skipped it. The merge now credits a range from the innermost range of the function that contains it, and only when that run entered the function at all, and the ten entries all became credited. See docs-coverage-throws.md.",
+ "ranges": [
+  {
+   "file": "tools/check-tests-selftest.mjs",
+   "line": 85,
+   "start": 2452,
+   "end": 2503,
+   "why": "top of the ladder: the guard that fires when a break's source text is no longer in the gate. Reaching it needs a case that edits the gate so this very replace finds nothing, which is a case for the case that breaks the gate."
+  },
+  {
+   "file": "tools/check-tests-selftest.mjs",
+   "line": 98,
+   "start": 2889,
+   "end": 3088,
+   "why": "top of the ladder: the arm that reports a break which did not produce the sentence it should. It runs only when this file fails, and this is the file that reports failures."
+  },
+  {
+   "file": "tools/check-tests-selftest.mjs",
+   "line": 115,
+   "start": 3189,
+   "end": 3242,
+   "why": "top of the ladder: the summary line this file prints when a case of its own failed. On a green run it cannot execute, and a case for it would need a third file."
+  },
+  {
+   "file": "tools/check-tests-selftest.mjs",
+   "line": 118,
+   "start": 3343,
+   "end": 3346,
+   "why": "top of the ladder: the exit code this file takes when a case of its own failed, the same rung as the summary line above it."
+  }
+ ]
 }
