@@ -72,6 +72,14 @@
    "line": 18,
    "why": "This range exists only because the refusal case aborts the module before it finishes loading: V8 writes one range covering everything after the throw, and no run that does not refuse can produce it, so nothing can ever cover it. It names the artifact, not the rest of the file, which is covered normally.",
    "proof": "The case \"a twin builder with no twin data\" reports (0,2117) count 1 and (868,2116) count 0."
+  },
+  {
+   "file": "tools/build-index.mjs",
+   "start": 2163,
+   "end": 2173,
+   "line": 48,
+   "why": "The instrument emits this sub-range only in the runs where `c.back` is set and the fallback is therefore not taken. The run where the fallback IS taken emits the enclosing range (2129,2175) with count 1 instead, so no run ever writes this key with a count above 0. It is a shape of the instrument, not an arm nothing reaches: the case that deletes the form's back runs the fallback and the page it writes says the parent's title.",
+   "proof": "tools/builder-tests.mjs under NODE_V8_COVERAGE, one report per child. The child that walks the tree as it ships writes (2129,2175) count 1 and (2163,2173) count 0; the child from the case that deleted the form's back writes (2129,2175) count 1 and no (2163,2173) key at all."
   }
  ]
 }
