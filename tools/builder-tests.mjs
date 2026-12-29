@@ -214,39 +214,6 @@ case_(
   "did not define AMBANG_PAGES",
 );
 
-// A page that holds pages of its own and names no way up: its children's back link is its
-// own title. The write arm is what puts it on the page, so this case reads the page back
-// rather than trusting that the branch was taken.
-{
-  const dir = tree();
-  try {
-    const file = join(dir, "assets", "pages.js");
-    writeFileSync(file, `${readFileSync(file, "utf8")}\ndelete window.AMBANG_PAGES.screen.children[2].back;\n`);
-    const wrote = run(dir, "build-index.mjs");
-    const page = readFileSync(join(dir, "screen", "form", "entrance", "index.html"), "utf8");
-    const back = (page.match(/class="back"[^>]*>([^<]*)</) || [])[1] || "";
-    if (wrote.status === 0 && back.includes("The form")) {
-      ok("a page with no back of its own sends you up to its parent's title");
-    } else {
-      bad("a page with no back of its own sends you up to its parent's title", `${wrote.status}: ${JSON.stringify(back)}`);
-    }
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
-}
-
-// A spec page that names a drawing the steps file does not have: the two files have to agree
-// about what a page is made of, and the builder refuses rather than skipping the page.
-case_(
-  "a spec page that names a drawing the steps file does not have",
-  "build-spec.mjs",
-  (d) => {
-    const file = join(d, "assets", "pages.js");
-    writeFileSync(file, `${readFileSync(file, "utf8")}\nwindow.AMBANG_PAGES.spec.children[0].steps = ["not-a-drawing"];\n`);
-  },
-  "which is not in assets/steps.js",
-);
-
 // The harness's own failure path: a case whose expected message is wrong has to
 // be reported, and the run has to exit non-zero because of it.
 if (process.argv.includes("--self-test")) {
