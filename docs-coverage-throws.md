@@ -37,3 +37,33 @@ was re-applied to a file that already carried it, after a formatter pass. Every 
 suite still said "both arms behave", and nothing anywhere said a case had been duplicated. It
 inflates a suite quietly and it is worth knowing the shape: re-applying a patch to a file whose
 formatting has just changed is how a block gets added twice without a conflict to warn you.
+
+# A measurement that reports a pass it did not earn
+
+Three separate faults found on 29 December 2026, in three places, all with the same shape: a number
+that read as a pass because of how it was collected, not because the code was covered. Each has a
+tell that would have caught it, and the tells are the useful part.
+
+## A merge that kept the zero
+
+The tell: a file at exactly 100% while its neighbours are short, and a test that provably reaches an
+arm which still reads never ran. `tools/coverage.mjs` merged runs by taking the highest count for a
+range's own key. V8 writes a block range only when execution diverged, so a block that ran in one run
+kept the 0 written by a run that skipped it. The pages half also dropped every range the browser
+wrote at 0, so the pages could never show a gap: 564 ranges were being discarded by one `if`.
+
+## A scratch copy read as a fresh measurement
+
+The tell: two different implementations of the same rule producing identical totals, which is too
+neat to be true. The scratch copy crashed before writing its output, and the previous run's file was
+read as the new one. Deleting the output before a run and failing when it is not there afterwards
+turns that into a loud stop for one line.
+
+## An echoed command read as its output
+
+The tell: a quoted line that turns out to be inside the workflow's own `run:` block, printed before
+the script ran. A line is output only after the echoed block, and for a record step the proof is the
+point in the history file, not a line in a log.
+
+The common sentence: when a measurement says a thing passed, ask what would have been different if it
+had failed. If the answer is nothing, the measurement is the defect.
