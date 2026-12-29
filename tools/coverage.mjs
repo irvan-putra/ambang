@@ -67,32 +67,47 @@ function owned(url) {
   return rel;
 }
 
-/**
- * Add one script's ranges to the tally, keyed by the range's own offsets.
- *
- * The rule, because getting it wrong makes the number wrong in the direction
- * nobody questions - a lower figure reads as honesty:
- *   - a range is keyed by its offsets, loaded once or a hundred times; adding
- *     counts instead reports a file with as many ranges as it had loads, and a
- *     range that one load covered and another did not lands as both;
- *   - a range that never ran is UNCOVERED, not absent. Reading "absent" as
- *     "uncovered" hides every gap and reports 100% because nothing was written
- *     down about it - which this file did for one run before it was caught.
- * A range counts as covered when any run covered it.
- */
 function add(tally, file, script) {
-  const entry = tally.get(file) || { ranges: new Map() };
+  const entry = tally.get(file) || { runs: [], keys: new Map() };
+  const fns = [];
   for (const fn of script.functions || []) {
-    for (const range of fn.ranges || []) {
-      const key = `${range.startOffset}-${range.endOffset}`;
-      // -1, not 0: a range that never ran has to be recorded as uncovered, not
-      // left out. Reading "absent" as "uncovered" would hide every gap and
-      // report a file at 100% because nothing was written down about it.
-      const before = entry.ranges.has(key) ? entry.ranges.get(key) : -1;
-      if (range.count > before) entry.ranges.set(key, range.count);
-    }
+    const ranges = fn.ranges || [];
+    if (!ranges.length) continue;
+    fns.push({ range: ranges[0], blocks: ranges.slice(1) });
+    for (const range of ranges) entry.keys.set(`${range.startOffset}-${range.endOffset}`, range.startOffset);
   }
+  entry.runs.push(fns);
   tally.set(file, entry);
+}
+
+/**
+ * What one run says about one key. A function the run never entered says nothing: V8 writes no
+ * block ranges for it, so absence there is not evidence that a block ran. Inside a function the
+ * run did enter, a skipped block is written at 0 and a block that ran is left out, so absence
+ * means it ran and carries the count of the function's own range.
+ */
+function credit(run, key, offset) {
+  for (const fn of run) {
+    const r = fn.range;
+    if (!(r.startOffset <= offset && offset < r.endOffset)) continue;
+    if (r.count === 0) return null;
+    for (const b of fn.blocks) if (`${b.startOffset}-${b.endOffset}` === key) return b.count;
+    return r.count;
+  }
+  return null;
+}
+
+function counts(entry) {
+  const out = new Map();
+  for (const [key, offset] of entry.keys) {
+    let best = -1;
+    for (const run of entry.runs) {
+      const c = credit(run, key, offset);
+      if (c !== null && c > best) best = c;
+    }
+    out.set(key, best);
+  }
+  return out;
 }
 
 /** Read every V8 report in a directory into one tally. */
@@ -177,11 +192,14 @@ async function main() {
     if (pages) {
       pagesMeasured = true;
       for (const [file, entry] of Object.entries(pages)) {
-        const into = tally.get(file) || { ranges: new Map() };
+        const into = tally.get(file) || { runs: [], keys: new Map() };
+        const fns = [];
         for (const [key, count] of entry.ranges) {
-          const before = into.ranges.get(key) || 0;
-          if (count > before) into.ranges.set(key, count);
+          const [start, end] = key.split("-").map(Number);
+          fns.push({ range: { startOffset: start, endOffset: end, count }, blocks: [] });
+          into.keys.set(key, start);
         }
+        into.runs.push(fns);
         tally.set(file, into);
       }
     }
@@ -193,8 +211,8 @@ async function main() {
   const stale = [];
   for (const entry of exclusions()) {
     const key = `${entry.start}-${entry.end}`;
-    const into = tally.get(entry.file) || { ranges: new Map() };
-    const count = into.ranges.get(key);
+    const into = tally.get(entry.file) || { runs: [], keys: new Map() };
+    const count = counts(into).get(key);
     if (count === undefined) {
       stale.push({
         ...entry,
@@ -209,16 +227,19 @@ async function main() {
       });
       continue;
     }
-    into.ranges.set(key, 1);
+    into.excluded = (into.excluded || new Set()).add(key);
     tally.set(entry.file, into);
     excluded.push(entry);
   }
 
   const files = [...tally.keys()].sort();
   const counted = files.map((file) => {
-    const ranges = [...tally.get(file).ranges.values()];
-    const covered = ranges.filter((count) => count > 0).length;
-    return { file, covered, total: ranges.length };
+    const entry = tally.get(file);
+    const map = counts(entry);
+    const ex = entry.excluded || new Set();
+    let covered = 0;
+    for (const [key, count] of map) if (count > 0 || ex.has(key)) covered += 1;
+    return { file, covered, total: map.size };
   });
   const rows = counted.map((row) => ({ ...row, pct: pct(row) }));
   const covered = rows.reduce((n, r) => n + r.covered, 0);
