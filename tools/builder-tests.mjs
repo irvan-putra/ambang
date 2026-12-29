@@ -8,14 +8,29 @@
 // page stale, and runs the real builder against the copy with --root.
 //
 //   node tools/builder-tests.mjs
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const COPY = ["assets", "tools", "index.html", "spec", "screen", "journey", "data", "README.md"];
+const COPY = [
+  "assets",
+  "tools",
+  "index.html",
+  "spec",
+  "screen",
+  "journey",
+  "data",
+  "README.md",
+];
 
 let failures = 0;
 const ok = (name) => console.log(`ok   ${name}`);
@@ -26,15 +41,20 @@ const bad = (name, why) => {
 
 function tree() {
   const dir = mkdtempSync(join(tmpdir(), "ambang-builder-"));
-  for (const path of COPY) cpSync(join(ROOT, path), join(dir, path), { recursive: true });
+  for (const path of COPY)
+    cpSync(join(ROOT, path), join(dir, path), { recursive: true });
   return dir;
 }
 
 function run(dir, builder, ...args) {
-  const result = spawnSync(process.execPath, [join(ROOT, "tools", builder), "--root", dir, ...args], {
-    cwd: dir,
-    encoding: "utf8",
-  });
+  const result = spawnSync(
+    process.execPath,
+    [join(ROOT, "tools", builder), "--root", dir, ...args],
+    {
+      cwd: dir,
+      encoding: "utf8",
+    },
+  );
   return { status: result.status, out: `${result.stdout}${result.stderr}` };
 }
 
@@ -44,9 +64,16 @@ function case_(name, builder, break_, says) {
   try {
     break_(dir);
     const { status, out } = run(dir, builder, "--check");
-    if (status === 0) return bad(name, `the check passed; it should have said ${JSON.stringify(says)}`);
+    if (status === 0)
+      return bad(
+        name,
+        `the check passed; it should have said ${JSON.stringify(says)}`,
+      );
     if (!out.includes(says)) {
-      return bad(name, `it said ${JSON.stringify(out.trim().split("\n").slice(0, 2).join(" | "))}`);
+      return bad(
+        name,
+        `it said ${JSON.stringify(out.trim().split("\n").slice(0, 2).join(" | "))}`,
+      );
     }
     ok(name);
   } finally {
@@ -57,7 +84,10 @@ function case_(name, builder, break_, says) {
 /** A page made stale by one character, which is all a drift needs to be. */
 const drift = (path) => (dir) => {
   const file = join(dir, path);
-  writeFileSync(file, readFileSync(file, "utf8").replace("</body>", "<!-- drifted --></body>"));
+  writeFileSync(
+    file,
+    readFileSync(file, "utf8").replace("</body>", "<!-- drifted --></body>"),
+  );
 };
 
 // Each builder on a tree as it ships: the check passes. This is the arm CI runs
@@ -76,7 +106,11 @@ for (const builder of [
   try {
     const { status, out } = run(dir, builder, "--check");
     if (status === 0) ok(`${builder} passes on the tree as it ships`);
-    else bad(`${builder} passes on the tree as it ships`, out.trim().split("\n").slice(0, 2).join(" | "));
+    else
+      bad(
+        `${builder} passes on the tree as it ships`,
+        out.trim().split("\n").slice(0, 2).join(" | "),
+      );
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -85,12 +119,30 @@ for (const builder of [
 /** One label edited in the data: a page built from it is stale from then on. */
 const editLabel = (dir) => {
   const path = join(dir, "assets", "spec.js");
-  writeFileSync(path, `${readFileSync(path, "utf8")}\nwindow.AMBANG.spec.groups[0].items[0].label += " (edited)";\n`);
+  writeFileSync(
+    path,
+    `${readFileSync(path, "utf8")}\nwindow.AMBANG.spec.groups[0].items[0].label += " (edited)";\n`,
+  );
 };
 
-case_("a spec page that drifted from its data", "build-spec.mjs", editLabel, "is stale");
-case_("a screening page that drifted from its data", "build-screen.mjs", editLabel, "is stale");
-case_("the twin page that drifted from its data", "build-twin.mjs", editLabel, "is stale");
+case_(
+  "a spec page that drifted from its data",
+  "build-spec.mjs",
+  editLabel,
+  "is stale",
+);
+case_(
+  "a screening page that drifted from its data",
+  "build-screen.mjs",
+  editLabel,
+  "is stale",
+);
+case_(
+  "the twin page that drifted from its data",
+  "build-twin.mjs",
+  editLabel,
+  "is stale",
+);
 
 // The write arm: a stale page is rewritten, and the check that follows passes.
 {
@@ -99,8 +151,13 @@ case_("the twin page that drifted from its data", "build-twin.mjs", editLabel, "
     editLabel(dir);
     const wrote = run(dir, "build-spec.mjs");
     const after = run(dir, "build-spec.mjs", "--check");
-    if (wrote.status === 0 && after.status === 0) ok("a stale spec page is rewritten and the check passes");
-    else bad("a stale spec page is rewritten and the check passes", `${wrote.status}/${after.status}: ${wrote.out.trim().slice(0, 120)}`);
+    if (wrote.status === 0 && after.status === 0)
+      ok("a stale spec page is rewritten and the check passes");
+    else
+      bad(
+        "a stale spec page is rewritten and the check passes",
+        `${wrote.status}/${after.status}: ${wrote.out.trim().slice(0, 120)}`,
+      );
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -115,7 +172,9 @@ case_(
     const file = join(d, "spec", "stairs", "index.html");
     writeFileSync(
       file,
-      readFileSync(file, "utf8").replace(/<!--\s*[a-z-]+:begin\s*-->/g, "").replace(/<!--\s*[a-z-]+:end\s*-->/g, ""),
+      readFileSync(file, "utf8")
+        .replace(/<!--\s*[a-z-]+:begin\s*-->/g, "")
+        .replace(/<!--\s*[a-z-]+:end\s*-->/g, ""),
     );
   },
   "has no",
@@ -129,7 +188,10 @@ case_(
     const file = join(d, "assets", "pages.js");
     writeFileSync(
       file,
-      readFileSync(file, "utf8").replace('take: ["stairs"', 'take: ["not-a-group", "stairs"'),
+      readFileSync(file, "utf8").replace(
+        'take: ["stairs"',
+        'take: ["not-a-group", "stairs"',
+      ),
     );
   },
   "which is not a group or a requirement",
@@ -144,7 +206,10 @@ case_(
     const file = join(d, "assets", "pages.js");
     // The form page and its children are the whole list; without them there is
     // nothing to build and the builder has to say so rather than write nothing.
-    writeFileSync(file, readFileSync(file, "utf8").replace('id: "form",', 'id: "form-gone",'));
+    writeFileSync(
+      file,
+      readFileSync(file, "utf8").replace('id: "form",', 'id: "form-gone",'),
+    );
   },
   "has no form pages under screen",
 );
@@ -155,7 +220,10 @@ case_(
   "build-index.mjs",
   (d) => {
     const file = join(d, "assets", "pages.js");
-    writeFileSync(file, `${readFileSync(file, "utf8")}\ndelete window.AMBANG_PAGES;\n`);
+    writeFileSync(
+      file,
+      `${readFileSync(file, "utf8")}\ndelete window.AMBANG_PAGES;\n`,
+    );
   },
   "did not define AMBANG_PAGES",
 );
@@ -169,7 +237,10 @@ case_(
   "build-figures.mjs",
   (d) => {
     const file = join(d, "assets", "plan.js");
-    writeFileSync(file, `${readFileSync(file, "utf8")}\ndelete window.AMBANG_PLAN;\n`);
+    writeFileSync(
+      file,
+      `${readFileSync(file, "utf8")}\ndelete window.AMBANG_PLAN;\n`,
+    );
   },
   "did not define AMBANG_PLAN",
 );
@@ -179,7 +250,10 @@ case_(
   "build-twin.mjs",
   (d) => {
     const file = join(d, "assets", "twin.js");
-    writeFileSync(file, `${readFileSync(file, "utf8")}\ndelete window.AMBANG_TWIN;\n`);
+    writeFileSync(
+      file,
+      `${readFileSync(file, "utf8")}\ndelete window.AMBANG_TWIN;\n`,
+    );
   },
   "did not define AMBANG_TWIN",
 );
@@ -196,7 +270,10 @@ case_(
       `${readFileSync(file, "utf8")}\ndelete window.AMBANG_PAGES.screen.children[2].back;\n`,
     );
     const wrote = run(dir, "build-index.mjs");
-    const page = readFileSync(join(dir, "screen", "form", "entrance", "index.html"), "utf8");
+    const page = readFileSync(
+      join(dir, "screen", "form", "entrance", "index.html"),
+      "utf8",
+    );
     const back = (page.match(/class="back"[^>]*>([^<]*)</) || [])[1] || "";
     if (wrote.status === 0 && back.includes("The form")) {
       ok("a page with no back of its own sends you up to its parent's title");
@@ -233,7 +310,10 @@ case_(
   "build-index.mjs",
   (d) => {
     const file = join(d, "assets", "pages.js");
-    writeFileSync(file, `${readFileSync(file, "utf8")}\ndelete window.AMBANG_PAGES;\n`);
+    writeFileSync(
+      file,
+      `${readFileSync(file, "utf8")}\ndelete window.AMBANG_PAGES;\n`,
+    );
   },
   "did not define AMBANG_PAGES",
 );
@@ -242,7 +322,12 @@ case_(
 // be reported, and the run has to exit non-zero because of it.
 if (process.argv.includes("--self-test")) {
   const before = failures;
-  case_("a case whose expectation is wrong", "build-spec.mjs", () => {}, "a message the builder never prints");
+  case_(
+    "a case whose expectation is wrong",
+    "build-spec.mjs",
+    () => {},
+    "a message the builder never prints",
+  );
   if (failures === before + 1) {
     console.log("ok   a wrong expectation is reported as a failure");
     process.exit(0);
@@ -251,7 +336,51 @@ if (process.argv.includes("--self-test")) {
   process.exit(1);
 }
 
+// A builder reading data a page does not carry: the standards table and the tool list
+// both fall back to an empty list rather than throwing. The shipped tree always has the
+// data, so the only way to reach those arms is to take the key away from a copy.
+for (const [builder, file, line, empty] of [
+  [
+    "build-basis.mjs",
+    "assets/spec.js",
+    "delete window.AMBANG.spec.basis;",
+    'data-basis="',
+  ],
+  [
+    "build-screen.mjs",
+    "assets/tools.js",
+    "delete window.AMBANG.tools;",
+    'data-tool="',
+  ],
+]) {
+  const dir = tree();
+  try {
+    const path = join(dir, file);
+    writeFileSync(path, `${readFileSync(path, "utf8")}\n${line}\n`);
+    const wrote = run(dir, builder);
+    const page = readFileSync(
+      join(
+        dir,
+        builder === "build-basis.mjs" ? "spec" : "screen",
+        "index.html",
+      ),
+      "utf8",
+    );
+    const name = `${builder} writes an empty list when the data has none`;
+    if (wrote.status === 0 && !page.includes(empty)) ok(name);
+    else
+      bad(
+        name,
+        `${wrote.status}: ${JSON.stringify(page.includes(empty))} ${wrote.out.trim().slice(0, 120)}`,
+      );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 console.log(
-  failures ? `builder tests: ${failures} case(s) failed` : "builder tests: both arms behave",
+  failures
+    ? `builder tests: ${failures} case(s) failed`
+    : "builder tests: both arms behave",
 );
 process.exit(failures ? 1 : 0);
