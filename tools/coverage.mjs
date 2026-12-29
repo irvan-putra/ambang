@@ -41,6 +41,12 @@ const COMMANDS = [
   // And each harness's own failure path, which only its --self-test reaches.
   ["tools/test.mjs", "--self-test"],
   ["tools/check-tests.mjs", "--self-test"],
+  // The sentences a failing case prints, driven by breaking the gate in a copy. Its own
+  // file, so the meta-cases do not inflate the denominator of the harness they measure.
+  ["tools/check-tests-selftest.mjs"],
+  // The twin library loaded where there is no window: the arm of its guard that a page
+  // never reaches, and the one a reader with JavaScript off depends on not throwing.
+  ["assets/twin.js"],
   ["tools/builder-tests.mjs", "--self-test"],
   ["tools/test.mjs"],
   // The list of ranges that never ran, read from the report this measurement writes: it

@@ -1087,67 +1087,6 @@ if (process.argv.includes("--self-test")) {
 // failing, so nothing on a green tree would notice it being wrong. Each entry breaks one
 // thing in a copy, runs the copy's own harness, and asserts that the case which should
 // notice says so by name. The inner run is told to skip this, or it would recurse.
-const SELF_TEST = process.argv.includes("--self-test");
-const BREAKS = [
-  [
-    "tools/coverage-gate.mjs",
-    "process.exit(2);",
-    "process.exit(0);",
-    "a missing report is its own answer, not a coverage verdict",
-  ],
-  [
-    "tools/coverage-gate.mjs",
-    ': " (the pages were not measured: no browser here)";',
-    ': "";',
-    "a pass with no browser says the pages were not measured",
-  ],
-  [
-    "tools/coverage-gate.mjs",
-    "a.pct - b.pct",
-    "b.pct - a.pct",
-    "a short file fails the gate, worst first, and says the rule",
-  ],
-  [
-    "tools/coverage-gate.mjs",
-    "if (stale.length) process.exit(1);",
-    "if (stale.length) process.exit(0);",
-    "an exclusion that outlived its reason fails the gate",
-  ],
-];
-for (const [file, from, to, wanted] of SELF_TEST ? BREAKS : []) {
-  const name = `a case that fails says which case it was: ${wanted}`;
-  const dir = tree();
-  try {
-    const path = join(dir, file);
-    const before = readFileSync(path, "utf8");
-    const after = before.replace(from, to);
-    if (after === before) throw new Error(`${file} has no ${from} to break`);
-    writeFileSync(path, after);
-    const inner = spawnSync(
-      process.execPath,
-      [join(dir, "tools", "check-tests.mjs")],
-      {
-        cwd: dir,
-        encoding: "utf8",
-        env: { ...process.env },
-      },
-    );
-    const out = `${inner.stdout}${inner.stderr}`;
-    const sentence = `FAIL ${wanted}`;
-    if (inner.status === 1 && out.includes(sentence)) ok(name);
-    else
-      bad(
-        name,
-        `${inner.status} ${out
-          .split("\n")
-          .filter((line) => line.startsWith("FAIL"))
-          .slice(0, 2)
-          .join(" | ")}`,
-      );
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
-}
 
 console.log(
   failures
