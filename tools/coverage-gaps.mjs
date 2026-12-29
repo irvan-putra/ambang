@@ -20,6 +20,12 @@ let summary;
 try {
   summary = JSON.parse(readFileSync(report, "utf8"));
 } catch (err) {
+  // The measurement runs this tool before it has written its report, so a fresh checkout
+  // has nothing to list yet: that is not a failure, it is the order of the run.
+  if (process.argv.includes("--allow-missing")) {
+    console.log("coverage gaps: no measurement yet, this run writes it");
+    process.exit(0);
+  }
   console.error(`coverage gaps: no measurement at ${report}: ${err.message}`);
   process.exit(2);
 }

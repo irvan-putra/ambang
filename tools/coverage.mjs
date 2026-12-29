@@ -51,7 +51,7 @@ const COMMANDS = [
   ["tools/test.mjs"],
   // The list of ranges that never ran, read from the report this measurement writes: it
   // runs here so the path it takes when nobody names a report is measured too.
-  ["tools/coverage-gaps.mjs"],
+  ["tools/coverage-gaps.mjs", "--allow-missing"],
   ["tools/build-index.mjs", "--check"],
   ["tools/build-spec.mjs", "--check"],
   ["tools/build-steps.mjs", "--check"],
