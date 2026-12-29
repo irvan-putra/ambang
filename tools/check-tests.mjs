@@ -672,6 +672,41 @@ case_(
   "no longer says how many requirements are scored",
 );
 
+// The standards table lives in the spec's index as HTML, not only in the page script: a
+// reader with JavaScript off has to see it, so the markers and the rendered row both matter.
+case_(
+  "a spec index that lost its basis markers",
+  (d) => edit(d, "spec/index.html", (t) => t.replace("<!-- basis:begin -->", "")),
+  "has lost its basis markers",
+);
+case_(
+  "a spec index that renders the standards table only in JavaScript",
+  (d) => edit(d, "spec/index.html", (t) => t.replace(/data-basis="ada"/, 'data-basis="none"')),
+  "renders the standards table only in JavaScript",
+);
+
+// The same rule for the tool list on the screening page.
+case_(
+  "a screening tools page that lost its markers",
+  (d) => edit(d, "screen/tools/index.html", (t) => t.replace("<!-- tools:begin -->", "")),
+  "has lost its tools markers",
+);
+
+// The form's tally counts the whole list, and the form carries no requirement the spec
+// does not have: both are read off the page as HTML.
+case_(
+  "a form page that lost the tally",
+  (d) => edit(d, "screen/form/index.html", (t) => t.replace('id="summary"', 'id="total"')),
+  "has lost the tally that counts the whole list",
+);
+
+// A link to a page that has no such anchor: the check reads every link in every page.
+case_(
+  "a page that links to an anchor the other page does not have",
+  (d) => edit(d, "spec/index.html", (t) => t.replace("</body>", '<a href="doors/#nowhere">a dead anchor</a></body>')),
+  "and that page has no #",
+);
+
 if (process.argv.includes("--self-test")) {
   const before = failures;
   case_("a case whose expectation is wrong", () => {}, "a message the check never prints");
