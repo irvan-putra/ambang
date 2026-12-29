@@ -38,6 +38,17 @@ jobs:
       # The point is recorded whatever the gate said: a run that failed the gate
       # is a run whose figure the history should carry, and patuh reads this file
       # with no credential at all.
+      # The report itself, so a figure that differs from a workstation can be compared
+      # range by range instead of argued about: the runner and a local run disagreed by
+      # one range in tools/coverage-gaps.mjs on bd63111 (915 against 916) and there was
+      # nothing to diff.
+      - name: Keep the measurement
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage/coverage.json
+          if-no-files-found: warn
       - name: Record this run's point
         if: always()
         run: sh ci/record-coverage.sh python3 tools/coverage_point.py --istanbul coverage/coverage-summary.json
