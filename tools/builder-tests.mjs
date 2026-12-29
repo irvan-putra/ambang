@@ -160,6 +160,30 @@ case_(
   "did not define AMBANG_PAGES",
 );
 
+// The other two guards of the same shape: a tree whose data file defines nothing, so the
+// builder refuses rather than writing an empty page and calling it a pass. Each of these also
+// writes a range covering the module's remainder, which is named in coverage-unmeasurable.json
+// because it exists only while the module aborts.
+case_(
+  "a figures builder with no plan data",
+  "build-figures.mjs",
+  (d) => {
+    const file = join(d, "assets", "plan.js");
+    writeFileSync(file, `${readFileSync(file, "utf8")}\ndelete window.AMBANG_PLAN;\n`);
+  },
+  "did not define AMBANG_PLAN",
+);
+
+case_(
+  "a twin builder with no twin data",
+  "build-twin.mjs",
+  (d) => {
+    const file = join(d, "assets", "twin.js");
+    writeFileSync(file, `${readFileSync(file, "utf8")}\ndelete window.AMBANG_TWIN;\n`);
+  },
+  "did not define AMBANG_TWIN",
+);
+
 // A page that holds pages of its own and names no way up: its children's back link is
 // its own title. The write arm is what puts it on the page, so this case reads the page
 // back rather than trusting that the branch was taken.

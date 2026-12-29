@@ -29,3 +29,11 @@ So the arm is not unreachable by a test; it is unmeasurable by the instrument. W
 exclusion in `tools/coverage-unmeasurable.json` is the honest answer, and it records the reason and
 the report for good. The gate prints every entry on every run and fails one whose range starts being
 credited, so an exclusion cannot outlive its reason.
+
+## A note on a case that ran twice
+
+On 29 December 2026 the builder cases in `tools/builder-tests.mjs` were in the tree twice: a block
+was re-applied to a file that already carried it, after a formatter pass. Every case ran twice, the
+suite still said "both arms behave", and nothing anywhere said a case had been duplicated. It
+inflates a suite quietly and it is worth knowing the shape: re-applying a patch to a file whose
+formatting has just changed is how a block gets added twice without a conflict to warn you.

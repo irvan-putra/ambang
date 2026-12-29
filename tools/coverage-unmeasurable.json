@@ -32,6 +32,46 @@
    "line": 18,
    "why": "The same shape: a top-level throw while the module loads ends the process, so V8 records the range covering it as 0 even though the line ran and the builder printed its refusal.",
    "proof": "node tools/build-twin.mjs --root <copy with `delete window.AMBANG_TWIN;` appended to assets/twin.js>, NODE_V8_COVERAGE set: the report for tools/build-twin.mjs reads (0,2117) count 1 and (868,2116) count 0, and the throw's own range (807,868) is the one recorded at 0 when the file loads normally."
+  },
+  {
+   "file": "tools/build-index.mjs",
+   "start": 773,
+   "end": 2283,
+   "line": 16,
+   "why": "This range exists only because the refusal case aborts the module before it finishes loading: V8 writes one range covering everything after the throw, and no run that does not refuse can produce it, so nothing can ever cover it. It names the artifact, not the rest of the file, which is covered normally.",
+   "proof": "The case \"an index builder with no page data\" reports (0,2284) count 1 and (773,2283) count 0 in the same file that reads normally at 12/14."
+  },
+  {
+   "file": "tools/build-spec.mjs",
+   "start": 2653,
+   "end": 2670,
+   "line": 61,
+   "why": "This range exists only because the refusal case aborts the module before it finishes loading: V8 writes one range covering everything after the throw, and no run that does not refuse can produce it, so nothing can ever cover it. It names the artifact, not the rest of the file, which is covered normally.",
+   "proof": "The case \"a spec page that names a drawing the steps file does not have\" leaves (2653,2670) at 0, the remainder of the iteration the throw ended."
+  },
+  {
+   "file": "tools/build-spec.mjs",
+   "start": 2848,
+   "end": 3024,
+   "line": 61,
+   "why": "This range exists only because the refusal case aborts the module before it finishes loading: V8 writes one range covering everything after the throw, and no run that does not refuse can produce it, so nothing can ever cover it. It names the artifact, not the rest of the file, which is covered normally.",
+   "proof": "The same refusal leaves (2848,3024) at 0: the loop never reached the blocks after the throwing page."
+  },
+  {
+   "file": "tools/build-figures.mjs",
+   "start": 786,
+   "end": 1075,
+   "line": 16,
+   "why": "This range exists only because the refusal case aborts the module before it finishes loading: V8 writes one range covering everything after the throw, and no run that does not refuse can produce it, so nothing can ever cover it. It names the artifact, not the rest of the file, which is covered normally.",
+   "proof": "The case \"a figures builder with no plan data\" reports (0,1076) count 1 and (786,1075) count 0."
+  },
+  {
+   "file": "tools/build-twin.mjs",
+   "start": 868,
+   "end": 2116,
+   "line": 18,
+   "why": "This range exists only because the refusal case aborts the module before it finishes loading: V8 writes one range covering everything after the throw, and no run that does not refuse can produce it, so nothing can ever cover it. It names the artifact, not the rest of the file, which is covered normally.",
+   "proof": "The case \"a twin builder with no twin data\" reports (0,2117) count 1 and (868,2116) count 0."
   }
  ]
 }
