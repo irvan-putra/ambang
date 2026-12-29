@@ -32,7 +32,13 @@ jobs:
         with:
           node-version: 22
       - name: Measure the tools and the pages
-        run: node tools/coverage.mjs
+        # The node build beside the number, not in a step of its own: the range set V8
+        # writes for the same code differs between builds (two fully credited ranges,
+        # 915 against 917, on 29 December), so a figure that carries its build is a
+        # figure someone can compare.
+        run: |
+          node --version
+          node tools/coverage.mjs
       - name: Gate every range
         run: node tools/coverage-gate.mjs
       # The point is recorded whatever the gate said: a run that failed the gate
