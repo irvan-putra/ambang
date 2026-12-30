@@ -60,7 +60,13 @@ for (const entry of summary.vendored || []) {
 }
 
 const short = (summary.files || []).filter((file) => file.pct < 100);
-if (!short.length && summary.statements === 100 && !stale.length) {
+// the percentage is computed here from the counts, so a report cannot carry a percentage
+// that disagrees with its own totals
+const pct = summary.ranges.total
+  ? Math.floor((10000 * summary.ranges.covered) / summary.ranges.total) / 100
+  : 100;
+
+if (!short.length && pct === 100 && !stale.length) {
   console.log(
     `coverage gate: every range covered (${summary.ranges.covered}/${summary.ranges.total})${pagesNote}` +
       (excluded.length
@@ -78,7 +84,7 @@ for (const file of short.sort((a, b) => a.pct - b.pct)) {
   );
 }
 console.error(
-  `coverage gate: ${summary.statements}% of ${summary.ranges.total} ranges; every range has to be covered` +
+  `coverage gate: ${pct}% of ${summary.ranges.total} ranges; every range has to be covered` +
     pagesNote,
 );
 process.exit(1);

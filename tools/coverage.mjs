@@ -291,13 +291,12 @@ async function main() {
   }
   const covered = rows.reduce((n, r) => n + r.covered, 0);
   const total = rows.reduce((n, r) => n + r.total, 0);
+  // One measure, named for what it is. This tool counts ranges of code that ran, which is the
+  // gate's unit; it does not count statements, branches, functions and lines separately, and a
+  // report that printed this number under those four names was claiming a measurement nobody made.
   const summary = {
-    statements: pct({ covered, total }),
-    branches: pct({ covered, total }),
-    functions: pct({ covered, total }),
-    lines: pct({ covered, total }),
+    ranges: { covered, total, pct: pct({ covered, total }) },
     pages_measured: pagesMeasured,
-    ranges: { covered, total },
     files: rows,
     vendored: vendoredFiles.map((entry) => ({
       ...entry,
@@ -312,26 +311,11 @@ async function main() {
     join(OUT, "coverage.json"),
     JSON.stringify(summary, null, 1) + "\n",
   );
-  // The shape ci/coverage_point.py reads, so the point is recorded from this
-  // same measurement rather than from a second, differently-counted one.
-  // The four names istanbul reports under, each carrying the same ranges: what
-  // this measures is whether a range of code ran, which is all four of them at
-  // once here. The counts are what ci/coverage_point.py reads.
-  const measure = (name) => ({ pct: summary[name], covered, total });
+  // The shape ci/coverage_point.py reads, so the point is recorded from this same measurement
+  // rather than from a second, differently-counted one. One measure, under the name it has.
   writeFileSync(
     join(OUT, "coverage-summary.json"),
-    JSON.stringify(
-      {
-        total: {
-          statements: measure("statements"),
-          branches: measure("branches"),
-          functions: measure("functions"),
-          lines: measure("lines"),
-        },
-      },
-      null,
-      1,
-    ) + "\n",
+    JSON.stringify({ total: { ranges: { ...summary.ranges } } }, null, 1) + "\n",
   );
 
   const width = Math.max(...rows.map((r) => r.file.length), 4);
@@ -341,7 +325,7 @@ async function main() {
     );
   }
   console.log(
-    `coverage: ${covered}/${total} ranges, ${summary.statements}% (pages ${pagesMeasured ? "measured" : "not measured: no browser here"})`,
+    `coverage: ${covered}/${total} ranges, ${summary.ranges.pct}% (pages ${pagesMeasured ? "measured" : "not measured: no browser here"})`,
   );
 }
 

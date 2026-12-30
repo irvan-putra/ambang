@@ -72,6 +72,12 @@ def parse_lcov(text):
 def parse_istanbul(doc):
     total = (doc or {}).get("total") or {}
     out = {}
+    # A tool that measures ranges says so, under that name, and the point carries that one
+    # measure rather than the same number under four names it never counted.
+    ranges = total.get("ranges") or {}
+    if isinstance(ranges.get("covered"), int) and isinstance(ranges.get("total"), int):
+        out["ranges"], out["ranges_total"] = ranges["covered"], ranges["total"]
+        return _with_percentages(out)
     for name in ("statements", "branches", "functions", "lines"):
         block = total.get(name) or {}
         if isinstance(block.get("covered"), int) and isinstance(block.get("total"), int):
@@ -82,7 +88,10 @@ def parse_istanbul(doc):
 def _with_percentages(counts):
     """Both the percentages the page shows and the counts the aggregate needs."""
     out = {}
-    for name in ("statements", "branches", "functions", "lines"):
+    names = ("statements", "branches", "functions", "lines")
+    if counts.get("ranges") is not None:
+        names = ("ranges",)
+    for name in names:
         covered, total = counts.get(name), counts.get(name + "_total")
         out[name] = (100.0 if covered >= total else math.floor(10000.0 * covered / total) / 100.0) if covered is not None and total else None
         if covered is not None and total:
