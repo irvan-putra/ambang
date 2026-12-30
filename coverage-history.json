@@ -471,6 +471,13 @@
    "ranges": 99.01,
    "ranges_covered": 908,
    "ranges_total": 917
+  },
+  {
+   "run_id": "52759055155",
+   "run_at": "2026-12-30T13:25:03Z",
+   "ranges": 99.02,
+   "ranges_covered": 910,
+   "ranges_total": 919
   }
  ]
 }
