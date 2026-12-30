@@ -77,6 +77,13 @@
    "start": 33948,
    "end": 33951,
    "why": "top of the ladder: the exit code this harness takes when one of its own cases failed. The self-test that drives a failing case runs a copy outside the repo root, and the measurement only credits files under the root, so this rung cannot be reached from inside."
+  },
+  {
+   "file": "tools/coverage-gate.mjs",
+   "line": 18,
+   "start": 837,
+   "end": 878,
+   "why": "the default report path, taken only when the gate is run with no arguments. It is resolved from the script's own location - const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..') and then join(ROOT, 'coverage', 'coverage.json') - so it always points at this repository's report and a case cannot craft one elsewhere. Every invocation inside the measurement comes from tools/check-tests.mjs, which always passes --report because it must point the gate at a report it wrote in a temporary tree; the bare invocation is the workflow's own step, which runs after the measurement and outside it. A case for it was tried and cannot be made deterministic: it would read the repository's real report, so it would pass or fail depending on whether that machine had run a measurement, and writing into the repository's report from a test is worse than the gap."
   }
  ],
  "vendored": [
