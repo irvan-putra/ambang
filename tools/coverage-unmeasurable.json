@@ -1,32 +1,32 @@
 {
- "why_this_file": "Ranges a green run cannot credit, each with the reason it cannot. Three kinds, and the kind is in the why:\n\nOne, the instrument cannot see it: a test does reach the range and V8 records nothing anyway. An entry names the file and the exact range, says why in the instrument's terms, and quotes the report.\n\nTwo, the top of the ladder: a range that only runs when the file it belongs to fails. A case for it would have to break the harness that measures it, and a case for that would need a third file, and so on. The ladder stops here, at tools/check-tests-selftest.mjs, and these four entries are its top rung.\n\ncoverage.mjs credits every entry, coverage-gate.mjs prints every one on every run with its count, and an entry whose range starts being credited fails the gate, so an exclusion cannot outlive its reason.\n\nEmpty from 29 December 2026 until the same evening, and that was the point: all ten entries written that afternoon turned out to be a fault in this measurement rather than in the code. tools/coverage.mjs merged runs by taking the highest count for a range's own key, so a block that ran in one run kept the 0 written by a run that skipped it. The merge now credits a range from the innermost range of the function that contains it, and only when that run entered the function at all, and the ten entries all became credited. See docs-coverage-throws.md.\n\nThree, the harness's own failure arm: the sentence is asserted by name in tools/check-tests-selftest.mjs, which breaks the gate in a copy and checks the exact FAIL line, and the range still cannot be credited because the run that prints it happens in a copy outside the repo root. Every such entry names the case that asserts it, so the entry records a behaviour that is tested rather than a test nobody wrote.",
+ "why_this_file": "Ranges a green run cannot credit, each with the reason it cannot. Three kinds, and the kind is in the why:\n\nOne, the instrument cannot see it: a test does reach the range and V8 records nothing anyway. An entry names the file and the exact range, says why in the instrument's terms, and quotes the report.\n\nTwo, the top of the ladder: a range that only runs when the file it belongs to fails. A case for it would have to break the harness that measures it, and a case for that would need a third file, and so on. The ladder stops at the self-test beside each harness, tools/check-tests-selftest.mjs and tools/builder-tests-selftest.mjs, and the entries on those two files are its top rung.\n\ncoverage.mjs credits every entry, coverage-gate.mjs prints every one on every run with its count, and an entry whose range starts being credited fails the gate, so an exclusion cannot outlive its reason.\n\nEmpty from 29 December 2026 until the same evening, and that was the point: all ten entries written that afternoon turned out to be a fault in this measurement rather than in the code. tools/coverage.mjs merged runs by taking the highest count for a range's own key, so a block that ran in one run kept the 0 written by a run that skipped it. The merge now credits a range from the innermost range of the function that contains it, and only when that run entered the function at all, and the ten entries all became credited. See docs-coverage-throws.md.\n\nThree, the harness's own failure arm: the sentence is asserted by name in the self-test beside the harness, tools/check-tests-selftest.mjs or tools/builder-tests-selftest.mjs, which breaks one thing in a copy and checks the exact FAIL line, and the range still cannot be credited because the run that prints it happens in a copy outside the repo root. Every such entry names the case that asserts it, so the entry records a behaviour that is tested rather than a test nobody wrote. The builder cases are driven by tools/builder-tests-selftest.mjs from 31 December 2026; before that the harness's own --self-test reached only the arm inside case_, and the arms in the standalone cases and the summary line had no test at all.",
  "ranges": [
   {
    "file": "tools/check-tests-selftest.mjs",
-   "line": 97,
-   "start": 2874,
-   "end": 2925,
+   "line": 114,
+   "start": 3688,
+   "end": 3739,
    "why": "top of the ladder: the guard that fires when a break's source text is no longer in the gate. Reaching it needs a case that edits the gate so this very replace finds nothing, which is a case for the case that breaks the gate."
   },
   {
    "file": "tools/check-tests-selftest.mjs",
-   "line": 110,
-   "start": 3311,
-   "end": 3510,
+   "line": 127,
+   "start": 4125,
+   "end": 4324,
    "why": "top of the ladder: the arm that reports a break which did not produce the sentence it should. It runs only when this file fails, and this is the file that reports failures."
   },
   {
    "file": "tools/check-tests-selftest.mjs",
-   "line": 127,
-   "start": 3611,
-   "end": 3664,
+   "line": 144,
+   "start": 4425,
+   "end": 4478,
    "why": "top of the ladder: the summary line this file prints when a case of its own failed. On a green run it cannot execute, and a case for it would need a third file."
   },
   {
    "file": "tools/check-tests-selftest.mjs",
-   "line": 130,
-   "start": 3765,
-   "end": 3768,
+   "line": 147,
+   "start": 4579,
+   "end": 4582,
    "why": "top of the ladder: the exit code this file takes when a case of its own failed, the same rung as the summary line above it."
   },
   {
@@ -84,6 +84,90 @@
    "start": 837,
    "end": 878,
    "why": "the default report path, taken only when the gate is run with no arguments. It is resolved from the script's own location - const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..') and then join(ROOT, 'coverage', 'coverage.json') - so it always points at this repository's report and a case cannot craft one elsewhere. Every invocation inside the measurement comes from tools/check-tests.mjs, which always passes --report because it must point the gate at a report it wrote in a temporary tree; the bare invocation is the workflow's own step, which runs after the measurement and outside it. A case for it was tried and cannot be made deterministic: it would read the repository's real report, so it would pass or fail depending on whether that machine had run a measurement, and writing into the repository's report from a test is worse than the gap."
+  },
+  {
+   "file": "tools/builder-tests.mjs",
+   "line": 108,
+   "start": 2965,
+   "end": 3103,
+   "why": "the harness's own failure arm: it runs only when the case fails, and the run that makes it fail is a copy outside the repo root, which the measurement does not credit. The sentence it prints is asserted by name in tools/builder-tests-selftest.mjs, case \"a case that fails says which case it was: build-spec.mjs passes on the tree as it ships\"."
+  },
+  {
+   "file": "tools/builder-tests.mjs",
+   "line": 155,
+   "start": 4131,
+   "end": 4301,
+   "why": "the harness's own failure arm: it runs only when the case fails, and the run that makes it fail is a copy outside the repo root, which the measurement does not credit. The sentence it prints is asserted by name in tools/builder-tests-selftest.mjs, case \"a case that fails says which case it was: a stale spec page is rewritten and the check passes\"."
+  },
+  {
+   "file": "tools/builder-tests.mjs",
+   "line": 277,
+   "start": 7933,
+   "end": 7938,
+   "why": "the harness's own failure arm: it runs only when the case fails, and the run that makes it fail is a copy outside the repo root, which the measurement does not credit. The sentence it prints is asserted by name in tools/builder-tests-selftest.mjs, case \"a case that fails says which case it was: a page with no back of its own sends you up to its parent's title\"."
+  },
+  {
+   "file": "tools/builder-tests.mjs",
+   "line": 277,
+   "start": 7943,
+   "end": 7948,
+   "why": "the harness's own failure arm: it runs only when the case fails, and the run that makes it fail is a copy outside the repo root, which the measurement does not credit. The sentence it prints is asserted by name in tools/builder-tests-selftest.mjs, case \"a case that fails says which case it was: a page with no back of its own sends you up to its parent's title\"."
+  },
+  {
+   "file": "tools/builder-tests.mjs",
+   "line": 280,
+   "start": 8093,
+   "end": 8289,
+   "why": "the harness's own failure arm: it runs only when the case fails, and the run that makes it fail is a copy outside the repo root, which the measurement does not credit. The sentence it prints is asserted by name in tools/builder-tests-selftest.mjs, case \"a case that fails says which case it was: a page with no back of its own sends you up to its parent's title\"."
+  },
+  {
+   "file": "tools/builder-tests.mjs",
+   "line": 386,
+   "start": 11239,
+   "end": 11242,
+   "why": "the harness's own failure arm: the summary line and exit code it takes when one of its cases failed. On a green run it cannot execute; the three copies tools/builder-tests-selftest.mjs breaks all fail at least one case, so all three runs reach it, and none of them is the run being measured."
+  },
+  {
+   "file": "tools/check-tests.mjs",
+   "line": 109,
+   "start": 3313,
+   "end": 3447,
+   "why": "the harness's own failure arm: it runs only when the case fails, and the run that makes it fail is a copy outside the repo root, which the measurement does not credit. The sentence it prints is asserted by name in tools/check-tests-selftest.mjs, case \"a case that fails says which case it was: the tree this repository ships passes\", which takes the source away from one scored entry in a copy."
+  },
+  {
+   "file": "tools/check-tests.mjs",
+   "line": 807,
+   "start": 23293,
+   "end": 23451,
+   "why": "the harness's own failure arm: it runs only when the case fails, and the run that makes it fail is a copy outside the repo root, which the measurement does not credit. The sentence it prints is asserted by name in tools/check-tests-selftest.mjs, case \"a case that fails says which case it was: a report that measured nothing fails instead of reading as 100%\", which makes the gate read an empty report as a pass in a copy."
+  },
+  {
+   "file": "tools/builder-tests-selftest.mjs",
+   "line": 101,
+   "start": 3417,
+   "end": 3616,
+   "why": "top of the ladder: this file's own failure arm, which runs only when a break stops producing the sentence it should. A case for it would need a third file, which is the same rung tools/check-tests-selftest.mjs stops at."
+  },
+  {
+   "file": "tools/builder-tests-selftest.mjs",
+   "line": 111,
+   "start": 3621,
+   "end": 3700,
+   "why": "top of the ladder: this file's own failure arm, which runs only when a break stops producing the sentence it should. A case for it would need a third file, which is the same rung tools/check-tests-selftest.mjs stops at."
+  },
+  {
+   "file": "tools/builder-tests-selftest.mjs",
+   "line": 120,
+   "start": 3797,
+   "end": 3852,
+   "why": "top of the ladder: this file's own failure arm, which runs only when a break stops producing the sentence it should. A case for it would need a third file, which is the same rung tools/check-tests-selftest.mjs stops at."
+  },
+  {
+   "file": "tools/builder-tests-selftest.mjs",
+   "line": 123,
+   "start": 3955,
+   "end": 3958,
+   "why": "top of the ladder: this file's own failure arm, which runs only when a break stops producing the sentence it should. A case for it would need a third file, which is the same rung tools/check-tests-selftest.mjs stops at."
   }
  ],
  "vendored": [

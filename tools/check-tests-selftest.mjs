@@ -86,6 +86,23 @@ const BREAKS = [
     '? ""',
     "an exclusion is printed on the pass line and by name",
   ],
+  [
+    "assets/spec.js",
+    `source: { std: "Permen PUPR 14/2017", clause: "Lampiran I, B.3", url: "https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp1-PermenPUPR14-2017.pdf" },`,
+    `source: { std: "Permen PUPR 14/2017", clause: "Lampiran I, B.3", url: "https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp1-PermenPUPR14-2017.pdf" },
+window.AMBANG.spec.groups[0].items[0].source = null;`,
+    "the tree this repository ships passes",
+  ],
+  [
+    "tools/coverage-gate.mjs",
+    `    "coverage gate: the report has no ranges in it; nothing was measured, so nothing can pass",
+  );
+  process.exit(1);`,
+    `    "coverage gate: the report has no ranges in it; nothing was measured, so nothing can pass",
+  );
+  process.exit(0);`,
+    "a report that measured nothing fails instead of reading as 100%",
+  ],
 ];
 for (const [file, from, to, wanted] of BREAKS) {
   const name = `a case that fails says which case it was: ${wanted}`;

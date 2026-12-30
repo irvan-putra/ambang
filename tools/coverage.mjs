@@ -44,6 +44,8 @@ const COMMANDS = [
   // The sentences a failing case prints, driven by breaking the gate in a copy. Its own
   // file, so the meta-cases do not inflate the denominator of the harness they measure.
   ["tools/check-tests-selftest.mjs"],
+  // The builder cases' own failure sentences, the same way and for the same reason.
+  ["tools/builder-tests-selftest.mjs"],
   // The twin library loaded where there is no window: the arm of its guard that a page
   // never reaches, and the one a reader with JavaScript off depends on not throwing.
   ["assets/twin.js"],
