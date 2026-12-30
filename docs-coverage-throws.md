@@ -67,3 +67,15 @@ point in the history file, not a line in a log.
 
 The common sentence: when a measurement says a thing passed, ask what would have been different if it
 had failed. If the answer is nothing, the measurement is the defect.
+
+## Two more cases, in bayang's docs
+
+The shape here is that a measurement says less than the code earned, so a report that looks like a
+gap is a fault in the instrument. Two more cases live in
+[bayang's page on the same subject](https://github.com/irvan-putra/bayang/blob/main/docs/a-measurement-that-reports-less-than-it-earned.md):
+sahut's browser report counts blocks at zero while every range inside them ran, and bayang's kept
+only the last test's slice before it merged a run's slices by location.
+
+The page also records a case that was cut after a source check disproved it, which is the standard
+to hold these to: a case in a document needs a repository, a file and a commit behind it, the same
+way a sha in a comment needs to resolve.
