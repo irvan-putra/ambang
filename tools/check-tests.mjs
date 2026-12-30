@@ -790,6 +790,27 @@ case_(
       );
     }
 
+    // a report that measured nothing: an empty run must not read as a pass
+    writeFileSync(
+      report,
+      JSON.stringify({
+        ranges: { covered: 0, total: 0, pct: 100 },
+        files: [],
+      }),
+    );
+    const empty = gate("--report", report);
+    if (
+      empty.status === 1 &&
+      empty.stderr.includes("the report has no ranges in it")
+    ) {
+      ok("a report that measured nothing fails instead of reading as 100%");
+    } else {
+      bad(
+        "a report that measured nothing fails instead of reading as 100%",
+        `${empty.status} ${empty.stderr.trim()}`,
+      );
+    }
+
     // no report at all, and the default path when nobody names one
     const missing = gate("--report", join(dir, "not-there.json"));
     if (missing.status === 2 && missing.stderr.includes("no measurement at")) {

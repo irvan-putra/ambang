@@ -60,11 +60,18 @@ for (const entry of summary.vendored || []) {
 }
 
 const short = (summary.files || []).filter((file) => file.pct < 100);
+// A report with no ranges measured nothing, and a gate that reads that as 100% is a gate that
+// passes on an empty run. It fails instead, and says which it was.
+if (!summary.ranges.total) {
+  console.error(
+    "coverage gate: the report has no ranges in it; nothing was measured, so nothing can pass",
+  );
+  process.exit(1);
+}
+
 // the percentage is computed here from the counts, so a report cannot carry a percentage
 // that disagrees with its own totals
-const pct = summary.ranges.total
-  ? Math.floor((10000 * summary.ranges.covered) / summary.ranges.total) / 100
-  : 100;
+const pct = Math.floor((10000 * summary.ranges.covered) / summary.ranges.total) / 100;
 
 if (!short.length && pct === 100 && !stale.length) {
   console.log(
