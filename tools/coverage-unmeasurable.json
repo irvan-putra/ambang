@@ -66,16 +66,16 @@
   },
   {
    "file": "tools/check-tests.mjs",
-   "line": 797,
-   "start": 23132,
-   "end": 23289,
+   "line": 818,
+   "start": 23745,
+   "end": 23902,
    "why": "the harness's own failure arm: it runs only when the case fails, and the run that makes it fail is a copy outside the repo root, which the measurement does not credit. The sentence it prints is asserted by name in tools/check-tests-selftest.mjs, case \"a case that fails says which case it was: a missing report is its own answer, not a coverage verdict\"."
   },
   {
    "file": "tools/check-tests.mjs",
-   "line": 1132,
-   "start": 33335,
-   "end": 33338,
+   "line": 1153,
+   "start": 33948,
+   "end": 33951,
    "why": "top of the ladder: the exit code this harness takes when one of its own cases failed. The self-test that drives a failing case runs a copy outside the repo root, and the measurement only credits files under the root, so this rung cannot be reached from inside."
   }
  ],
