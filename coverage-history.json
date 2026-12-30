@@ -464,6 +464,13 @@
    "lines": 99.12,
    "lines_covered": 907,
    "lines_total": 915
+  },
+  {
+   "run_id": "52758013398",
+   "run_at": "2026-12-30T13:18:24Z",
+   "ranges": 99.01,
+   "ranges_covered": 908,
+   "ranges_total": 917
   }
  ]
 }
