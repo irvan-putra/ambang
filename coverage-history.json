@@ -513,6 +513,15 @@
    "ranges": 100.0,
    "ranges_covered": 936,
    "ranges_total": 936
+  },
+  {
+   "run_id": "53013186341",
+   "run_at": "2026-12-31T18:03:22Z",
+   "ranges": 100.0,
+   "ranges_covered": 936,
+   "ranges_total": 936,
+   "commit": "054035518a1081d5bec0941c613cb3a82f854ece",
+   "tree": "5ee1565b22e1fc0a1da376d0f63c03566c1a345e"
   }
  ]
 }
