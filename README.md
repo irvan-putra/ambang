@@ -168,6 +168,19 @@ Open an issue with one of the templates:
   what it would take to get it there.
 - **Correction** - something here or on the Kaji page that is wrong.
 
+## Roadmap
+
+- [#2 Bring ambang onto the same footing: ci scripts, a coverage gate, and issue discipline](https://github.com/irvan-putra/ambang/issues/2)
+- [#5 a coverage point prints 100.0 while a count is short](https://github.com/irvan-putra/ambang/issues/5)
+- [#8 Docs: point at the page on measurements that report less than they earned](https://github.com/irvan-putra/ambang/issues/8)
+- [#9 The coverage summary reports one range count as four measures, so statements, branches, functions and lines are always identical](https://github.com/irvan-putra/ambang/issues/9)
+- [#10 Counting statements, branches, functions and lines for real, so the gate can ask for Irvan's bar](https://github.com/irvan-putra/ambang/issues/10)
+- [#11 The gate prints a percentage without naming the range set it judged, so a reader cannot tell a regression from a different measurement](https://github.com/irvan-putra/ambang/issues/11)
+- [#12 The gate's default report path cannot be credited from inside the measurement, so it needs an exclusion rather than a test](https://github.com/irvan-putra/ambang/issues/12)
+- [#13 Exclusions are keyed by byte range, so every edit above one produces a stale failure and trains people to paste new numbers](https://github.com/irvan-putra/ambang/issues/13)
+- [#14 The builder harness's own failure sentences have no test](https://github.com/irvan-putra/ambang/issues/14)
+
+
 ---
 
 Built with AI assistance (Instinct). Not everything has been reviewed by Irvan.
