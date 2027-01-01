@@ -549,6 +549,15 @@
    "ranges_total": 936,
    "commit": "0c4200a1b494cc22115685e5e406895778be6750",
    "tree": "e1e5cc31dbb0392a752662667a1a401ce044a9ca"
+  },
+  {
+   "run_id": "53152685672",
+   "run_at": "2027-01-01T14:43:00Z",
+   "ranges": 100.0,
+   "ranges_covered": 936,
+   "ranges_total": 936,
+   "commit": "986042524ef94d1c1721cab137f19cb9e37e5936",
+   "tree": "97f0d2e81197676a599c3de5503799b6b5a708c1"
   }
  ]
 }
